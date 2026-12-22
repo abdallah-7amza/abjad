@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF8EC" />
+<meta name="description" content="مغامرة الحروف — لعبة تعليم الحروف العربية للأطفال: ٢٨ حرفاً بأصوات بشرية، وألعاب تفاعلية، ومستويان." />
+<title>مغامرة الحروف — لعبة تعلم الأبجدية العربية للأطفال</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+<link rel="icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="css/fonts.css" />
+<link rel="stylesheet" href="css/tailwind.css" />
+<link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="css/games.css" />
+<link rel="stylesheet" href="css/level2.css" />
+<link rel="stylesheet" href="css/app-shell.css" />
+<link rel="stylesheet" href="css/adult-games.css" />
+</head>
+<body class="storybook-bg">
+<canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- شريط التطبيق العلوي -->
+<header class="app-bar" id="app-bar">
+  <button id="btn-home" type="button" class="ab-btn ab-home" aria-label="الرئيسية">🏠</button>
+  <button id="btn-back" type="button" class="ab-btn ab-back hidden" aria-label="رجوع">→</button>
+  <div class="ab-title">
+    <span id="app-bar-title">مُغَامَرَةُ الْحُرُوفِ</span>
+  </div>
+  <button id="btn-top-stickers" type="button" class="ab-stars" aria-label="نجومي وملصقاتي">
+    <span aria-hidden="true">⭐</span><span id="hud-stars">0</span>
+    <span class="ab-gift"><span aria-hidden="true">🎁</span><span id="hud-gift-progress">0/3</span></span>
+  </button>
+  <button id="btn-mute" type="button" role="switch" aria-checked="true" aria-label="الصوت" class="ab-btn ab-mute">🔊</button>
+  <button id="btn-parent" type="button" class="ab-btn ab-parent" aria-label="بوابة ولي الأمر">🔒</button>
+</header>
+
+<!-- منطقة الحالة لقارئ الشاشة -->
+<div id="aria-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+<!-- المسرح -->
+<main class="app-main">
+  <section id="screen-home" class="anim-pop">
+    <!-- ترحيب مصغّر: هوية + ماسكوت -->
+    <div class="home-hero">
+      <div id="home-mascot-slot" class="home-mascot" role="button" tabindex="0" aria-label="اضغط على نور البومة للتحية">
+        <svg id="mascot-svg" viewBox="0 0 240 240" class="w-full h-full drop-shadow-md" aria-hidden="true">
+            <ellipse id="owl-shadow" cx="120" cy="216" rx="58" ry="12" fill="rgba(46,34,27,0.16)" />
+            <!-- Feet -->
+            <g id="owl-feet" fill="#E05A47" stroke="#2E221B" stroke-width="3.5" stroke-linejoin="round">
+              <ellipse cx="94" cy="208" rx="14" ry="8" />
+              <ellipse cx="146" cy="208" rx="14" ry="8" />
+            </g>
+            <!-- Wings -->
+            <g id="owl-wing-left">
+              <path d="M68 122 C35 128, 30 170, 62 184 C74 172, 78 148, 76 126 Z" fill="#D48814" stroke="#2E221B" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M58 142 C48 150, 48 164, 58 172" fill="none" stroke="#F7B538" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g id="owl-wing-right">
+              <path d="M172 122 C205 128, 210 170, 178 184 C166 172, 162 148, 164 126 Z" fill="#D48814" stroke="#2E221B" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M182 142 C192 150, 192 164, 182 172" fill="none" stroke="#F7B538" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <!-- Body -->
+            <path id="owl-body" d="M120 42 C168 42, 188 86, 186 142 C184 188, 158 206, 120 206 C82 206, 56 188, 54 142 C52 86, 72 42, 120 42 Z" fill="#D48814" stroke="#2E221B" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- Ear tufts -->
+            <path d="M66 64 C56 42, 68 30, 86 48" fill="#D48814" stroke="#2E221B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M174 64 C184 42, 172 30, 154 48" fill="#D48814" stroke="#2E221B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Belly -->
+            <ellipse cx="120" cy="158" rx="44" ry="38" fill="#FFF8EC" stroke="#DFC9AD" stroke-width="3"/>
+            <path d="M98 150 Q106 156 114 150 M126 150 Q134 156 142 150 M112 168 Q120 174 128 168" fill="none" stroke="#DFC9AD" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Scarf -->
+            <path d="M74 124 Q120 144 166 124 Q162 138 120 150 Q78 138 74 124 Z" fill="#1A6B6A" stroke="#2E221B" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M140 138 L148 164 L132 160 Z" fill="#1A6B6A" stroke="#2E221B" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Face mask -->
+            <path d="M68 92 C68 62, 108 58, 120 76 C132 58, 172 62, 172 92 C172 118, 146 132, 120 124 C94 132, 68 118, 68 92 Z" fill="#F7B538" stroke="#2E221B" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Cheeks -->
+            <ellipse cx="78" cy="108" rx="9" ry="5.5" fill="#F29C8A" opacity="0.72"/>
+            <ellipse cx="162" cy="108" rx="9" ry="5.5" fill="#F29C8A" opacity="0.72"/>
+            <!-- Eyes Open -->
+            <g id="owl-eyes-open">
+              <circle cx="96" cy="94" r="19" fill="#FFFDF7" stroke="#2E221B" stroke-width="3.5"/>
+              <circle cx="144" cy="94" r="19" fill="#FFFDF7" stroke="#2E221B" stroke-width="3.5"/>
+              <circle cx="95" cy="94" r="9.5" fill="#2E221B"/>
+              <circle cx="143" cy="94" r="9.5" fill="#2E221B"/>
+              <circle cx="99" cy="89" r="3.5" fill="#FFFDF7"/>
+              <circle cx="147" cy="89" r="3.5" fill="#FFFDF7"/>
+            </g>
+            <!-- Eyes Happy -->
+            <g id="owl-eyes-happy" style="display:none;">
+              <path d="M80 96 Q96 80 112 96" fill="none" stroke="#2E221B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M128 96 Q144 80 160 96" fill="none" stroke="#2E221B" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- Beak -->
+            <path id="owl-beak" d="M111 103 L129 103 L120 121 Z" fill="#E05A47" stroke="#2E221B" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+      </div>
+      <div class="home-hero-text">
+        <div class="home-greet">أَهْلاً يَا بَطَل!</div>
+        <p id="mascot-bubble" class="home-sub">هَيَّا نُكْمِلُ مِنْ حَيْثُ وَقَفْنَا</p>
+        <div class="home-chips">
+          <button id="btn-test-sound" type="button" class="chip">🔊 اِخْتَبِرِ الصَّوْتَ</button>
+          <button id="btn-voice-toggle-home" type="button" class="chip chip-blue voice-toggle-btn">👩‍🏫 الصوت: المعلمة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الزر الأساسي الوحيد: كمّل التعلّم -->
+    <button id="btn-continue" type="button" class="home-cta">
+      <span class="cta-play" aria-hidden="true">▶</span>
+      <span class="cta-body">
+        <span class="cta-title">كَمِّلِ التَّعَلُّم</span>
+        <span class="cta-sub" id="continue-sub">حرف أَلِف</span>
+      </span>
+      <span class="cta-count" id="continue-count">٠/٢٨</span>
+    </button>
+
+    <!-- شريط الحروف بحالة كل حرف -->
+    <div class="home-strip-wrap">
+      <div class="home-strip-head">
+        <span>حُرُوفِي</span>
+        <button id="home-strip-all" type="button" class="strip-all">كُلُّ الْحُرُوفِ ›</button>
+      </div>
+      <div id="home-letter-strip" class="home-strip" aria-label="حالة الحروف"></div>
+    </div>
+
+    <!-- أقسام اللعبة -->
+    <div class="home-tiles">
+      <button id="nav-letters" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#1E7091;--btn-lip:#134E67;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">أ ب ت</span>
+          <span>تَعَلَّمِ الْحُرُوفَ</span>
+        </button>
+      <button id="nav-games" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#E87A1E;--btn-lip:#B55609;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">🎮</span>
+          <span>هَيَّا نَلْعَبْ</span>
+        </button>
+      <button id="nav-songs" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">📺</span>
+          <span>أَغَانِي الْحُرُوفِ</span>
+        </button>
+      <button id="nav-stickers" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#7B367B;--btn-lip:#541E54;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">🎁</span>
+          <span>أَلْبُومُ الْمُلْصَقَاتِ</span>
+        </button>
+    </div>
+
+      <button id="nav-numbers" type="button" class="home-wide" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
+        <span aria-hidden="true">١٢٣</span>
+        <span>الأَرْقَامُ وَالْحِسَاب</span>
+        <span class="home-wide-sub">من العدّ لـ٣ سنين لحد الحساب الذهني</span>
+      </button>
+
+    <div class="home-rows">
+      <button id="nav-harakat" type="button" class="sb-btn w-full py-5 px-6 text-2xl sm:text-3xl min-h-[100px] gap-4" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">🎶</span>
+          <span>أَصْوَاتُ الْحَرَكَاتِ وَالْمُدُودِ (28 حَرْفاً)</span>
+        </button>
+      <button id="nav-l2" type="button" class="sb-btn w-full py-5 px-6 text-xl sm:text-2xl min-h-[96px] gap-3" style="--btn-bg:#312E81;--btn-lip:#1E1B4B;--btn-ink:#FDE047;">
+          <span class="text-4xl leading-none" aria-hidden="true">🚀</span>
+          <span>الْمُسْتَوَى الثَّانِي: الْقِرَاءَةُ السَّرِيعَةُ وَالْإِمْلَاءُ</span>
+        </button>
+    </div>
+  </section>
+
+  <!-- SCREEN: الأرقام والحساب -->
+  <section id="screen-numbers" class="hidden anim-pop">
+    <div class="num-head">
+      <h2 class="num-title">الأَرْقَامُ وَالْحِسَاب</h2>
+      <button id="num-skin-btn" type="button" class="num-skin">أنا كبير</button>
+    </div>
+    <div id="num-map" class="num-map"></div>
+    <div id="num-stage" class="num-stage hidden">
+      <div class="num-stage-head">
+        <button type="button" class="num-btn" id="num-exit">→ المستويات</button>
+        <span id="num-progress" class="num-progress"></span>
+      </div>
+      <h3 id="num-q-title" class="num-q-title"></h3>
+      <div id="num-q-body" class="num-q-body"></div>
+      <div id="num-feedback" class="num-feedback" role="status" aria-live="polite"></div>
+      <div id="num-options" class="num-options"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: LETTER GRID (28 Arabic Letters) -->
+  <section id="screen-letters" class="hidden anim-pop">
+    <div class="flex items-center justify-between gap-3 mb-4 px-1">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">اِخْتَرْ حَرْفاً</h2>
+      <button id="btn-grid-speak" type="button" class="sb-btn px-4 py-2 text-lg min-h-[56px]" style="--btn-bg:#F7B538;--btn-lip:#D48814;">
+        <span>🔊</span>
+        <span>اسمع</span>
+      </button>
+    </div>
+    <div id="letter-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-3.5 sm:gap-4"></div>
+  </section>
+
+  <!-- SCREEN 3: LETTER DETAIL (Video + Card + Tracing) -->
+  <section id="screen-detail" class="hidden anim-pop">
+    <!-- 4-Step Visual Order Rail (RTL: Listen -> Watch -> Color -> Play) -->
+    <div id="detail-step-rail" class="step-rail max-w-md mx-auto" aria-label="خطوات تعلم الحرف">
+      <div class="step-pill is-active" data-step="1"><span class="text-2xl leading-none">🔊</span><span>اسمع</span></div>
+      <span class="step-arrow" aria-hidden="true">←</span>
+      <div class="step-pill" data-step="2"><span class="text-2xl leading-none">🎬</span><span>شاهد</span></div>
+      <span class="step-arrow" aria-hidden="true">←</span>
+      <div class="step-pill" data-step="3"><span class="text-2xl leading-none">✏️</span><span>لوّن</span></div>
+      <span class="step-arrow" aria-hidden="true">←</span>
+      <div class="step-pill" data-step="4"><span class="text-2xl leading-none">🎮</span><span>العب</span></div>
+    </div>
+
+    <!-- Top Letter Header Controls -->
+    <div class="flex items-center justify-between gap-2 mb-4">
+      <button id="btn-prev-letter" type="button" class="sb-btn px-4 py-2 min-h-[60px] text-lg" style="--btn-bg:#FFFDF7;--btn-lip:#DFC9AD;" aria-label="الحرف السابق">
+        → السابق
+      </button>
+      <div class="flex items-center gap-2">
+        <span id="detail-badge" class="inline-flex items-center gap-2 bg-[#FFFDF7] border-[3px] border-[#2E221B] rounded-full px-5 py-1.5 text-2xl sm:text-3xl font-extrabold shadow-sm">
+          <span id="detail-badge-letter">أ</span>
+          <span id="detail-badge-name" class="text-lg sm:text-xl text-[#5C4B3F]">أَلِف</span>
+        </span>
+      </div>
+      <button id="btn-next-letter" type="button" class="sb-btn px-4 py-2 min-h-[60px] text-lg" style="--btn-bg:#FFFDF7;--btn-lip:#DFC9AD;" aria-label="الحرف التالي">
+        التالي ←
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Right Column (in RTL): Big Word Card + Embedded YouTube Video -->
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <!-- Giant Letter & Anchor Word Card -->
+        <div id="detail-word-card" class="sb-card p-5 text-center cursor-pointer transition-transform active:scale-[0.98]" role="button" tabindex="0" aria-label="اضغط لسماع الحرف والكلمة">
+          <div class="flex items-center justify-around gap-4">
+            <div class="flex flex-col items-center">
+              <div id="detail-hero-letter" class="text-8xl sm:text-9xl font-extrabold leading-none py-2">أ</div>
+              <span id="detail-letter-name" class="text-2xl font-bold text-[#5C4B3F]">أَلِف</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div id="detail-emoji" class="text-7xl sm:text-8xl leading-none mb-2">🐰</div>
+              <div id="detail-word" class="text-3xl sm:text-4xl font-extrabold arabic-word">أَرْنَبٌ</div>
+              <div id="detail-phrase" class="text-lg font-bold text-[#5C4B3F] arabic-word">أَرْنَبٌ يَقْفِزُ فَرِحًا</div>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-center">
+            <button id="btn-detail-speak" type="button" class="sb-btn px-6 py-2.5 text-xl min-h-[60px]" style="--btn-bg:#1E7091;--btn-lip:#134E67;--btn-ink:#FFFDF7;">
+              <span>🔊</span>
+              <span>اِسْمَعِ الْحَرْفَ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Embedded YouTube Video Zone -->
+        <div class="sb-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xl font-extrabold">
+              <span>🎬</span>
+              <span id="video-title-label">فيديو الحرف</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-toggle-playlist" type="button" class="sb-btn px-3 py-1.5 text-sm min-h-[48px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;" aria-label="تشغيل قائمتك الأساسية">
+                📺 قائمتي
+              </button>
+              <button id="btn-video-star" type="button" class="sb-btn px-3 py-1.5 text-base min-h-[48px]" style="--btn-bg:#2E6E3C;--btn-lip:#1D4A27;--btn-ink:#FFFDF7;">
+                <span>✓</span>
+                <span>شَاهَدْتُ!</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Poster Facade / Iframe Container -->
+          <div id="video-stage" class="relative w-full aspect-video rounded-2xl overflow-hidden border-[3px] border-[#2E221B] bg-[#1E293B]">
+            <!-- Filled dynamically -->
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-2 text-sm font-bold text-[#5C4B3F]">
+            <span id="video-channel-label">قناة تعليمية آمنة للأطفال</span>
+            <button id="btn-open-yt-gated" type="button" class="underline hover:text-[#2E221B] cursor-pointer font-bold">
+              🔒 للوالدين: فتح في يوتيوب
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Column (in RTL): Upgraded Interactive Coloring & Tracing Studio -->
+      <div class="lg:col-span-6">
+        <div class="sb-card p-4 sm:p-5 h-full flex flex-col">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xl sm:text-2xl font-extrabold">
+              <span>✏️</span>
+              <span>لَوِّنِ الْحَرْفَ بِإِصْبَعِكَ</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-trace-hint" type="button" class="sb-btn px-3 py-1.5 text-sm sm:text-base min-h-[46px]" style="--btn-bg:#D9F0F7;--btn-lip:#87BDD0;" aria-label="أرني كيف ألون">
+                👀 أرني
+              </button>
+              <button id="btn-clear-trace" type="button" class="sb-btn px-3 py-1.5 text-sm sm:text-base min-h-[46px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;" aria-label="مسح الرسم">
+                🔄 امسح
+              </button>
+            </div>
+          </div>
+
+          <!-- Smart Controls Row: Magic Clip + Auto-Advance + Dot Counter -->
+          <div class="flex items-center justify-center flex-wrap gap-2 mb-2.5">
+            <button id="btn-trace-clip" type="button" class="sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#E3F5E8;--btn-lip:#74B586;">
+              🔒 داخل الحرف: مُفعَّل
+            </button>
+            <button id="btn-trace-auto" type="button" class="sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#E0F2FE;--btn-lip:#7DD3FC;">
+              ⏭️ انتقال تلقائي: مُفعَّل
+            </button>
+            <span id="trace-dots-pill" class="hidden inline-flex items-center gap-1 bg-[#FFF8EC] border-2 border-[#2E221B] rounded-full px-3 py-1 text-xs sm:text-sm font-extrabold text-[#2E221B]"></span>
+          </div>
+
+          <div class="relative w-full max-w-[440px] aspect-square mx-auto border-[3px] border-[#2E221B] rounded-[24px] overflow-hidden shadow-inner bg-[#FFFDF7]">
+            <canvas id="tracing-canvas" width="440" height="440" class="w-full h-full block"></canvas>
+            <!-- Smooth Auto-Advance Celebration Overlay -->
+            <div id="trace-win-overlay" class="hidden absolute inset-0 bg-[#FFFDF7]/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-5 text-center z-10 anim-pop">
+              <div class="text-6xl mb-2 animate-bounce">🌟⭐🌟</div>
+              <div id="trace-win-title" class="text-2xl sm:text-3xl font-extrabold text-[#2E6E3C] mb-1">مُمْتَاز! أَخَذْتَ نَجْمَةً!</div>
+              <div id="trace-win-sub" class="text-base sm:text-lg font-bold text-[#5C4B3F] mb-3">نَنْتَقِلُ لِلْحَرْفِ التَّالِي...</div>
+              <div class="w-4/5 h-3.5 bg-[#E2E8F0] border-2 border-[#2E221B] rounded-full overflow-hidden mb-4">
+                <div id="trace-win-countdown" class="h-full bg-[#2E6E3C] transition-all duration-100 ease-linear" style="width:100%"></div>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap justify-center">
+                <button id="btn-trace-next-now" type="button" class="sb-btn px-5 py-2.5 text-lg min-h-[52px]" style="--btn-bg:#2E6E3C;--btn-lip:#1D4A27;--btn-ink:#FFFDF7;">
+                  التالي الآن ⬅️
+                </button>
+                <button id="btn-trace-stay" type="button" class="sb-btn px-4 py-2.5 text-base min-h-[52px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;">
+                  ابقَ هُنَا ✏️
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Tracing Progress Meter with 3 Checkpoint Stars -->
+          <div class="max-w-[440px] w-full mx-auto mt-3">
+            <div class="flex items-center justify-between text-sm font-extrabold mb-1.5 px-1">
+              <span id="trace-pct-label" class="text-[#5C4B3F]">التلوين: 0%</span>
+              <span id="trace-acc-label" class="text-[#2E6E3C]">وضع التلوين الذكي ✨</span>
+            </div>
+            <div class="relative w-full h-5 bg-[#FFF8EC] border-2 border-[#2E221B] rounded-full overflow-visible">
+              <div id="trace-progress-bar" class="h-full bg-[#F7B538] rounded-full transition-all duration-150" style="width:0%"></div>
+              <span id="trace-star-1" class="absolute top-1/2 -translate-y-1/2 right-[25%] text-lg grayscale opacity-40 transition-all duration-300" aria-hidden="true">⭐</span>
+              <span id="trace-star-2" class="absolute top-1/2 -translate-y-1/2 right-[50%] text-lg grayscale opacity-40 transition-all duration-300" aria-hidden="true">⭐</span>
+              <span id="trace-star-3" class="absolute top-1/2 -translate-y-1/2 right-[70%] text-xl grayscale opacity-40 transition-all duration-300" aria-hidden="true">🌟</span>
+            </div>
+          </div>
+
+          <!-- Crayon Palette + Rainbow Magic Brush -->
+          <div class="flex items-center justify-center flex-wrap gap-2.5 mt-4">
+            <button type="button" data-color="rainbow" class="crayon-btn w-12 h-12 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer flex items-center justify-center text-2xl scale-110 ring-4 ring-[#F7B538]" style="background:conic-gradient(#FF595E,#FFCA3A,#8AC926,#1982C4,#6A4C93,#FF595E);" aria-label="فرشاة قوس قزح السحرية" title="قوس قزح">🌈</button>
+            <button type="button" data-color="stars" class="crayon-btn w-12 h-12 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer flex items-center justify-center text-2xl" style="background:linear-gradient(135deg,#FEF08A,#F59E0B);" aria-label="قلم النجوم السحري" title="قلم النجوم">✨</button>
+            <button type="button" data-color="#1E7091" class="crayon-btn w-11 h-11 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer" style="background:#1E7091;" aria-label="قلم أزرق"></button>
+            <button type="button" data-color="#C94938" class="crayon-btn w-11 h-11 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer" style="background:#C94938;" aria-label="قلم أحمر"></button>
+            <button type="button" data-color="#2E6E3C" class="crayon-btn w-11 h-11 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer" style="background:#2E6E3C;" aria-label="قلم أخضر"></button>
+            <button type="button" data-color="#7B367B" class="crayon-btn w-11 h-11 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer" style="background:#7B367B;" aria-label="قلم بنفسجي"></button>
+            <button type="button" data-color="#E87A1E" class="crayon-btn w-11 h-11 rounded-full border-[3px] border-[#2E221B] shadow-md cursor-pointer" style="background:#E87A1E;" aria-label="قلم برتقالي"></button>
+          </div>
+
+          <!-- Brush Size Selector -->
+          <div class="flex items-center justify-center gap-3 mt-3">
+            <span class="text-sm font-bold text-[#5C4B3F]">حجم الفرشاة:</span>
+            <button type="button" data-size="26" class="brush-size-btn w-10 h-10 rounded-full bg-[#FFF8EC] border-2 border-[#2E221B] flex items-center justify-center cursor-pointer" aria-label="فرشاة صغيرة"><span class="w-3 h-3 rounded-full bg-[#2E221B] block"></span></button>
+            <button type="button" data-size="40" class="brush-size-btn w-11 h-11 rounded-full bg-[#FFF8EC] border-2 border-[#2E221B] flex items-center justify-center cursor-pointer scale-110 ring-4 ring-[#F7B538]" aria-label="فرشاة متوسطة"><span class="w-5 h-5 rounded-full bg-[#2E221B] block"></span></button>
+            <button type="button" data-size="56" class="brush-size-btn w-12 h-12 rounded-full bg-[#FFF8EC] border-2 border-[#2E221B] flex items-center justify-center cursor-pointer" aria-label="فرشاة كبيرة"><span class="w-7 h-7 rounded-full bg-[#2E221B] block"></span></button>
+          </div>
+
+          <div class="mt-4 flex items-center justify-center gap-3">
+            <button id="btn-finish-trace" type="button" class="sb-btn px-7 py-3 text-xl min-h-[60px]" style="--btn-bg:#F7B538;--btn-lip:#D48814;">
+              <span>⭐</span>
+              <span>خَلَّصْتُ التَّلْوِينَ!</span>
+            </button>
+          </div>
+          <p id="trace-feedback" class="text-center text-lg font-bold text-[#2E6E3C] mt-2 min-h-[28px]"></p>
+        </div>
+      </div>
+    </div>
+    <!-- Illustrated Writing Forms Strip (Initial / Medial / Final) -->
+    <div id="detail-forms-card" class="sb-card p-4 sm:p-5 mt-4 bg-[#FFFDF7]">
+      <div class="flex items-center justify-center gap-2 text-lg sm:text-xl font-extrabold text-[#2E221B] mb-3">
+        <span>✍️</span>
+        <span>كِتَابَةُ الْحَرْفِ فِي أَوَّلِ وَوَسَطِ وَآخِرِ الْكَلَامِ</span>
+      </div>
+      <div id="detail-forms-grid" class="grid grid-cols-3 gap-2.5 sm:gap-4 text-center"></div>
+    </div>
+
+    <div class="mt-4">
+      <button id="btn-detail-harakat" type="button" class="sb-btn w-full py-4 px-6 text-xl sm:text-2xl min-h-[68px]" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
+        <span>🎶</span>
+        <span>اِسْمَعْ حَرَكَاتِ هَذَا الْحَرْفِ وَمُدُودَهُ (فَتْحَة · ضَمَّة · كَسْرَة · مَدّ · تَنْوِين)</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN: INTERACTIVE HARAKAT, MADD & TANWEEN BOARD (ALL 28 LETTERS) -->
+  <section id="screen-harakat" class="hidden anim-pop">
+    <div class="sb-card p-4 sm:p-6">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E221B]">🎶 أَصْوَاتُ الْحَرَكَاتِ وَالْمُدُودِ</h2>
+          <p class="text-sm sm:text-base font-bold text-[#5C4B3F]">اِضْغَطْ عَلَى أَيِّ بَطَاقَةٍ أَوْ شَغِّلِ الْإِيقَاعَ وَرَدِّدْ مَعِي!</p>
+        </div>
+        <button id="btn-harakat-chant" type="button" class="sb-btn px-5 py-2.5 text-lg sm:text-xl min-h-[56px]" style="--btn-bg:#E87A1E;--btn-lip:#B55609;--btn-ink:#FFFDF7;">
+          <span>▶️</span>
+          <span>هَيَّا نُرَدِّدُ الْكُلَّ!</span>
+        </button>
+      </div>
+
+      <!-- 28-Letter Selector Strip -->
+      <div id="harakat-letter-strip" class="flex gap-2 overflow-x-auto pb-2 mb-4" style="-webkit-overflow-scrolling:touch;"></div>
+
+      <!-- Chant Controls: Repeat ×2 + Speed -->
+      <div class="flex items-center justify-center flex-wrap gap-2 mb-3">
+        <button id="btn-voice-toggle-harakat" type="button" class="voice-toggle-btn sb-btn px-3 py-1.5 text-xs sm:text-sm min-h-[38px]" style="--btn-bg:#E0F2FE;--btn-lip:#0284C7;--btn-ink:#0C4A6E;">
+          👩‍🏫 الصوت: المعلمة
+        </button>
+        <button id="btn-haraka-spell-toggle" type="button" class="sb-btn px-3 py-1.5 text-xs sm:text-sm min-h-[38px]" style="--btn-bg:#E6F4F1;--btn-lip:#0F766E;--btn-ink:#0F766E;">
+          🗣️ النطق: بالاسم (باء فتحة)
+        </button>
+        <button id="btn-harakat-repeat" type="button" class="sb-btn px-3 py-1.5 text-xs sm:text-sm min-h-[38px]" style="--btn-bg:#FEF3C7;--btn-lip:#F59E0B;">
+          🔁 تكرار ×2: مُغلق
+        </button>
+        <select id="harakat-speed-sel" class="bg-[#FFF8EC] border-2 border-[#2E221B] rounded-xl px-2.5 py-1 text-xs sm:text-sm font-extrabold cursor-pointer min-h-[38px]">
+          <option value="slow">🐢 بطيء (3 سنوات)</option>
+          <option value="normal">🐇 عادي</option>
+        </select>
+        <button id="btn-harakat-quiz" type="button" class="sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[38px]" style="--btn-bg:#4F46E5;--btn-lip:#3730A3;--btn-ink:#FFFDF7;">
+          👂 اِخْتِبَارُ الْحَرَكَةِ
+        </button>
+      </div>
+
+      <!-- Built-in Harakat Listening Quiz Drawer -->
+      <div id="harakat-quiz-box" class="hidden bg-[#EEF2FF] border-[3px] border-[#4F46E5] rounded-2xl p-3 sm:p-4 mb-4 text-center anim-pop">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-base sm:text-lg font-extrabold text-[#3730A3]">👂 اِسْمَعْ وَاخْتَرِ الْحَرَكَةَ الصَّحِيحَةَ!</span>
+          <button id="btn-hq-close" type="button" class="text-sm font-extrabold text-[#5C4B3F] underline cursor-pointer">إِغْلَاق</button>
+        </div>
+        <button id="btn-hq-play" type="button" class="sb-btn px-5 py-2 text-base min-h-[46px] mb-3" style="--btn-bg:#F7B538;--btn-lip:#D48814;">
+          🔊 اِسْمَعِ الصَّوْتَ
+        </button>
+        <div id="hq-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="hq-feedback" class="text-base font-extrabold mt-2 min-h-[24px] text-[#2E6E3C]"></div>
+      </div>
+
+      <!-- Giant Teacher Stage + Visual Sound-Length Bar -->
+      <div class="bg-[#FFF8EC] border-[3px] border-[#2E221B] rounded-[24px] p-4 sm:p-5 text-center mb-3 shadow-inner">
+        <div class="flex items-center justify-center gap-4 sm:gap-8 flex-wrap">
+          <div id="harakat-stage-glyph" class="text-7xl sm:text-8xl font-extrabold text-[#0F766E] leading-normal min-w-[130px] transition-transform duration-200">بَ</div>
+          <div class="text-center">
+            <div id="harakat-stage-emoji" class="text-5xl sm:text-6xl mb-1" aria-hidden="true">☝️</div>
+            <div id="harakat-stage-label" class="text-xl sm:text-2xl font-extrabold text-[#2E221B]">فَتْحَة</div>
+            <div id="harakat-stage-hint" class="text-sm sm:text-base font-bold text-[#5C4B3F]">اِفْتَحْ فَمَكَ وَارْفَعْ يَدَكَ فَوْقَ الرَّأْسِ</div>
+          </div>
+        </div>
+        <!-- Visual Sound Length Bar (short vs long madd!) -->
+        <div class="max-w-xs mx-auto mt-3">
+          <div class="w-full h-3.5 bg-[#E2E8F0] border-2 border-[#2E221B] rounded-full overflow-hidden">
+            <div id="harakat-len-bar" class="h-full bg-[#0F766E] rounded-full transition-all duration-300" style="width:28%;"></div>
+          </div>
+          <div id="harakat-len-label" class="text-[11px] sm:text-xs font-extrabold text-[#5C4B3F] mt-1">صَوْتٌ قَصِيرٌ (حَرَكَةٌ وَاحِدَةٌ)</div>
+        </div>
+      </div>
+
+      <!-- Short vs Long Direct Comparison Buttons (بَ ↔ بَا) -->
+      <div class="mb-4">
+        <div class="text-center text-xs sm:text-sm font-extrabold text-[#5C4B3F] mb-1.5">🎧 اِسْمَعِ الْفَرْقَ بَيْنَ الْحَرَكَةِ وَالْمَدِّ:</div>
+        <div id="harakat-compare-row" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Group 1: Short Vowels -->
+      <div class="mb-4">
+        <h3 class="text-lg sm:text-xl font-extrabold text-[#1E7091] mb-2">1️⃣ الْحَرَكَاتُ الْقَصِيرَةُ</h3>
+        <div id="harakat-row-short" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Group 2: Long Vowels (Madd) -->
+      <div class="mb-4">
+        <h3 class="text-lg sm:text-xl font-extrabold text-[#C94938] mb-2">2️⃣ الْمُدُودُ الطَّوِيلَةُ</h3>
+        <div id="harakat-row-madd" class="grid grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Group 3: Tanween -->
+      <div class="mb-5">
+        <h3 class="text-lg sm:text-xl font-extrabold text-[#7B367B] mb-2">3️⃣ التَّنْوِينُ</h3>
+        <div id="harakat-row-tanween" class="grid grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Group 4: Positional Shapes -->
+      <div class="bg-[#F3FBF9] border-2 border-[#74B586] rounded-2xl p-3 sm:p-4">
+        <h3 class="text-lg sm:text-xl font-extrabold text-[#2E6E3C] mb-2 text-center">4️⃣ شَكْلُ الْحَرْفِ فِي الْكَلِمَةِ</h3>
+        <div id="harakat-positions" class="grid grid-cols-3 gap-3 text-center"></div>
+      </div>
+
+      <!-- Group 5: Classic Noor Al-Bayan Reading Examples Library -->
+      <div class="bg-[#FFFDF7] border-[3px] border-[#D48814] rounded-2xl p-3.5 sm:p-5 mt-5">
+        <div class="text-center mb-3">
+          <h3 id="nb-section-title" class="text-xl sm:text-2xl font-extrabold text-[#92400E]">📖 أَمْثِلَةُ نُورِ الْبَيَانِ وَفَتْحِ الرَّحْمٰنِ</h3>
+          <p id="nb-section-subtitle" class="text-xs sm:text-sm font-bold text-[#5C4B3F]">أَشْهَرُ كَلِمَاتِ نُورِ الْبَيَانِ وَفَتْحِ الرَّحْمٰنِ (161 كَلِمَةً) — بَدِّلْ إِلَى أَمْثِلَةِ الْقُرْآنِ الْكَرِيمِ فِي أَيِّ وَقْتٍ!</p>
+        </div>
+        <!-- Source Switcher: Books vs Quran -->
+        <div id="nb-source-switch" class="flex flex-wrap justify-center gap-2 mb-3">
+          <button type="button" data-src="books" class="nb-src-btn sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#FEF3C7;--btn-lip:#D97706;--btn-ink:#78350F;">📚 نُورُ الْبَيَانِ وَفَتْحُ الرَّحْمٰنِ (181)</button>
+          <button type="button" data-src="quran" class="nb-src-btn sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#DCFCE7;--btn-lip:#15803D;--btn-ink:#14532D;">🕌 أَمْثِلَةٌ مِنَ الْقُرْآنِ الْكَرِيمِ (48)</button>
+          <button id="nb-letter-filter-btn" type="button" class="sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#E0F2FE;--btn-lip:#0284C7;--btn-ink:#0C4A6E;">🌐 كل الكلمات</button>
+        </div>
+        <!-- Category Filter Tabs -->
+        <div id="nb-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-3">
+          <button type="button" data-cat="fatha" class="nb-tab sb-btn px-3 py-1 text-xs sm:text-sm min-h-[36px]" style="--btn-bg:#E0F2FE;--btn-lip:#0284C7;">الفتح</button>
+          <button type="button" data-cat="kd" class="nb-tab sb-btn px-3 py-1 text-xs sm:text-sm min-h-[36px]" style="--btn-bg:#FCE7F3;--btn-lip:#DB2777;">الكسر والضم</button>
+          <button type="button" data-cat="madd" class="nb-tab sb-btn px-3 py-1 text-xs sm:text-sm min-h-[36px]" style="--btn-bg:#FFEDD5;--btn-lip:#EA580C;">المدود</button>
+          <button type="button" data-cat="tanween" class="nb-tab sb-btn px-3 py-1 text-xs sm:text-sm min-h-[36px]" style="--btn-bg:#F3E8FF;--btn-lip:#9333EA;">التنوين</button>
+          <button type="button" data-cat="sukun" class="nb-tab sb-btn px-3 py-1 text-xs sm:text-sm min-h-[36px]" style="--btn-bg:#E2E8F0;--btn-lip:#475569;">السكون</button>
+          <button type="button" data-cat="shadda" class="nb-tab sb-btn px-3 py-1 text-xs sm:text-sm min-h-[36px]" style="--btn-bg:#DCFCE7;--btn-lip:#16A34A;">الشدة</button>
+        </div>
+        <!-- Examples Grid -->
+        <div id="nb-examples-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-center"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- L2_SCREEN_START -->
+  <section id="screen-l2" class="hidden anim-pop">
+    <div class="max-w-3xl mx-auto">
+      <div class="sb-card p-4 sm:p-6 bg-[#FFFDF7] border-4 border-[#312E81]">
+        <div class="text-center mb-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#312E81]">🚀 الْمُسْتَوَى الثَّانِي: أَكَادِيمِيَّةُ الْقِرَاءَةِ وَالْإِمْلَاءِ</h2>
+          <p class="text-xs sm:text-sm font-bold text-[#5C4B3F] mt-1">صَوْتٌ بَشَرِيٌّ عَالِي النَّقَاءِ (48kbps) • تَدَرُّجٌ ذَكِيٌّ فِي التَّشْكِيلِ • إِعَادَةُ الْكَلِمَاتِ الصَّعْبَةِ تِلْقَائِيّاً!</p>
+        </div>
+        <!-- L2P5_BADGE_START -->
+        <div id="l2-mastery-box" class="max-w-lg mx-auto mb-3 p-2.5 rounded-2xl bg-[#EEF2FF] border-2 border-[#312E81]">
+          <div class="flex justify-between items-center text-xs font-extrabold text-[#1E1B4B] mb-1">
+            <span id="l2-badge-label">🏆 وسام المستوى الثاني: مبتدئ</span>
+            <span id="l2-xp-text">0 / 10 نجمة</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-[#CBD5E1] overflow-hidden">
+            <div id="l2-xp-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#312E81,#0D9488);transition:width .35s ease;"></div>
+          </div>
+        </div>
+<!-- L2P5_BADGE_END -->
+        <!-- Level Switcher -->
+        <div id="l2-level-bar" class="flex flex-wrap justify-center gap-2 mb-3">
+          <button type="button" data-lvl="1" class="l2-pill">١. الدَّمْجُ السَّرِيعُ</button>
+          <button type="button" data-lvl="2" class="l2-pill">٢. الطُّولُ وَالسُّكُونُ</button>
+          <button type="button" data-lvl="3" class="l2-pill">٣. الْقَوَاعِدُ الذَّهَبِيَّةُ</button>
+          <button type="button" data-lvl="4" class="l2-pill">٤. الْاِحْتِرَافُ وَالطَّلَاقَةُ</button>
+        </div>
+        <!-- Quick Status & Placement Check -->
+        <div class="flex flex-wrap justify-center items-center gap-2 mb-4">
+          <button id="l2-btn-place" type="button" class="sb-btn px-3.5 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#FEF3C7;--btn-lip:#D97706;--btn-ink:#78350F;">🧭 تَحْدِيدُ الْمُسْتَوَى (٦٠ث)</button>
+          <span id="l2-sr-badge" class="px-3 py-1 rounded-full bg-[#EEF2FF] border-2 border-[#312E81] text-xs font-extrabold text-[#312E81]">🔁 كَلِمَاتُ الْمُرَاجَعَةِ: 0</span>
+        </div>
+        <!-- Phase 2 Active Modules -->
+        <div id="l2-hub-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button id="l2-open-curriculum" type="button" class="sb-btn sm:col-span-2 flex-col py-5 px-4 text-lg min-h-[118px]" style="--btn-bg:#0F766E;--btn-lip:#0B554F;--btn-ink:#FFFFFF;">
+            <span class="text-3xl">🗺️</span>
+            <span class="font-extrabold">خَرِيطَةُ الْمَنْهَجِ الْمُرَتَّبِ (٧ وَحْدَاتٍ • ١٧ دَرْسًا)</span>
+            <span class="text-xs font-bold opacity-90">مسار تعليمي متسلسل مع حفظ التقدّم وفتح الدروس بالتدريج</span>
+          </button>
+          <button id="l2-open-train" type="button" class="sb-btn flex-col py-5 px-4 text-lg min-h-[120px]" style="--btn-bg:#EEF2FF;--btn-lip:#312E81;--btn-ink:#1E1B4B;">
+            <span class="text-4xl">🚂</span>
+            <span class="font-extrabold">قِطَارُ الدَّمْجِ وَالطَّلَاقَةِ</span>
+            <span class="text-xs font-bold opacity-85">تقارب المقاطع تدريجياً لتسريع القراءة</span>
+          </button>
+          <button id="l2-open-reader" type="button" class="sb-btn flex-col py-5 px-4 text-lg min-h-[120px]" style="--btn-bg:#DCFCE7;--btn-lip:#15803D;--btn-ink:#14532D;">
+            <span class="text-4xl">📖</span>
+            <span class="font-extrabold">قَارِئُ الْجُمَلِ الْمُتَدَرِّجُ</span>
+            <span class="text-xs font-bold opacity-85">١٢ جملة بصوت نقي • كامل ← جزئي ← بلا تشكيل</span>
+          </button>
+        <!-- L2P3_CARDS_START -->
+          <button id="l2-open-dictation" type="button" class="sb-btn flex-col py-5 px-4 text-lg min-h-[120px]" style="--btn-bg:#FEF3C7;--btn-lip:#D97706;--btn-ink:#78350F;">
+            <span class="text-4xl">⌨️</span>
+            <span class="font-extrabold">لَوْحَةُ الْإِمْلَاءِ السَّمْعِيِّ</span>
+            <span class="text-xs font-bold opacity-85">اكتب ما تسمع • تصحيح ذكي وسبب الخطأ</span>
+          </button>
+          <button id="l2-open-traps" type="button" class="sb-btn flex-col py-5 px-4 text-lg min-h-[120px]" style="--btn-bg:#FCE7F3;--btn-lip:#DB2777;--btn-ink:#831843;">
+            <span class="text-4xl">🪤</span>
+            <span class="font-extrabold">صَيَّادُ فِخَاخِ الْإِمْلَاءِ</span>
+            <span class="text-xs font-bold opacity-85">النون/التنوين • ة/هـ/ت • الشمسية • المفخّم</span>
+          </button>
+<!-- L2P3_CARDS_END -->
+        <!-- L2P4_CARDS_START -->
+          <button id="l2-open-report" type="button" class="sb-btn flex-col py-4 px-4 text-base sm:text-lg min-h-[104px]" style="--btn-bg:#E0F2FE;--btn-lip:#0284C7;--btn-ink:#0C4A6E;">
+            <span class="text-3xl">📊</span>
+            <span class="font-extrabold">تَقْرِيرُ الْمُعَلِّمِ وَوَلِيِّ الْأَمْرِ</span>
+            <span class="text-xs font-bold opacity-85">تحليل نقاط الضعف وتوصيات فورية</span>
+          </button>
+          <button id="l2-open-remedial" type="button" class="sb-btn flex-col py-4 px-4 text-base sm:text-lg min-h-[104px]" style="--btn-bg:#FEE2E2;--btn-lip:#DC2626;--btn-ink:#7F1D1D;">
+            <span class="text-3xl">🎯</span>
+            <span class="font-extrabold">جَلْسَةٌ عِلَاجِيَّةٌ (٥ كَلِمَاتٍ)</span>
+            <span class="text-xs font-bold opacity-85">تدريب مكثف على أضعف قاعدة لديك</span>
+          </button>
+<!-- L2P4_CARDS_END -->
+        </div>
+        <!-- Active L2 Stage -->
+        <div id="l2-stage-wrap" class="hidden">
+          <div class="flex justify-between items-center mb-2">
+            <button id="l2-btn-back-hub" type="button" class="sb-btn px-4 py-2 text-sm min-h-[42px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;">→ قائمة المستوى الثاني</button>
+          </div>
+          <div id="l2-stage" class="rounded-2xl bg-[#FFF8EC] border-3 border-[#312E81] p-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- L2_SCREEN_END -->
+  <!-- SCREEN 4: MINI-GAMES HUB -->
+  <section id="screen-games" class="hidden anim-pop">
+    <div id="games-menu">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-4">اِخْتَرْ لُعْبَةً مُمْتِعَةً</h2>
+
+      <!-- Adaptive Control Panel (Difficulty, Letter Group & Weakness Focus) -->
+      <div class="max-w-3xl mx-auto mb-5">
+        <div class="sb-card p-3.5 sm:p-4 bg-[#FFFDF7]">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2 text-lg sm:text-xl font-extrabold text-[#2E221B]">
+              <span>⚙️</span>
+              <span>تَحَكُّمٌ فِي كُلِّ الْأَلْعَابِ</span>
+            </div>
+            <button id="btn-toggle-ctrl-panel" type="button" class="sb-btn px-3.5 py-1.5 text-sm min-h-[40px]" style="--btn-bg:#E0F2FE;--btn-lip:#7DD3FC;">
+              إِظْهَار / إِخْفَاء
+            </button>
+          </div>
+          <div id="games-ctrl-body" class="mt-3 pt-3 border-t-2 border-[#DFC9AD]/60 space-y-3 hidden">
+            <!-- Difficulty Row -->
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-sm font-extrabold text-[#5C4B3F] min-w-[90px]">المستوى:</span>
+              <button type="button" data-diff="easy" class="ctrl-diff-btn sb-btn px-3 py-1.5 text-sm min-h-[40px]" style="--btn-bg:#E3F5E8;--btn-lip:#74B586;">🟢 سهل (3 سنوات)</button>
+              <button type="button" data-diff="med" class="ctrl-diff-btn sb-btn px-3 py-1.5 text-sm min-h-[40px]" style="--btn-bg:#FEF3C7;--btn-lip:#FCD34D;">🟡 متوسط</button>
+              <button type="button" data-diff="hard" class="ctrl-diff-btn sb-btn px-3 py-1.5 text-sm min-h-[40px]" style="--btn-bg:#FEE2E2;--btn-lip:#FCA5A5;">🔴 متحدٍّ</button>
+            </div>
+            <!-- Letter Focus Row -->
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-sm font-extrabold text-[#5C4B3F] min-w-[90px]">الحروف:</span>
+              <select id="ctrl-focus-select" class="bg-[#FFF8EC] border-2 border-[#2E221B] rounded-xl px-3 py-1.5 text-sm sm:text-base font-extrabold text-[#2E221B] min-h-[42px] cursor-pointer">
+                <option value="all">كل الحروف (أ – ي)</option>
+                <option value="g1">المجموعة 1 (أ – خ)</option>
+                <option value="g2">المجموعة 2 (د – ض)</option>
+                <option value="g3">المجموعة 3 (ط – ك)</option>
+                <option value="g4">المجموعة 4 (ل – ي)</option>
+                <option value="weak">🎯 نقاط الضعف تلقائياً</option>
+              </select>
+              <button id="btn-reset-weakness" type="button" class="sb-btn px-3 py-1.5 text-xs sm:text-sm min-h-[40px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;">
+                🔄 تصفير الإحصائيات
+              </button>
+            </div>
+            <!-- Live Weakness Summary -->
+            <div class="bg-[#FFF8EC] border-2 border-[#DFC9AD] rounded-xl p-2.5">
+              <div class="text-xs sm:text-sm font-extrabold text-[#5C4B3F] mb-1.5">📊 نقاط الضعف (الحروف التي تحتاج تدريب):</div>
+              <div id="weakness-report" class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-extrabold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+        <button id="pick-find" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[150px]" style="--btn-bg:#1E7091;--btn-lip:#134E67;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">👂</span>
+          <span>أَيْنَ الْحَرْفُ؟</span>
+          <span class="text-base opacity-90 font-semibold">اسمع الصوت واختر البطاقة</span>
+        </button>
+        <button id="pick-balloons" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[150px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">🎈</span>
+          <span>فَرْقِعِ الْبَالُونَ</span>
+          <span class="text-base opacity-90 font-semibold">اضغط على بالون الحرف المطلوب</span>
+        </button>
+        <button id="pick-match" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[150px]" style="--btn-bg:#2E6E3C;--btn-lip:#1D4A27;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">🧩</span>
+          <span>صِلِ الصُّورَةَ بِالْحَرْفِ</span>
+          <span class="text-base opacity-90 font-semibold">اضغط الصورة ثم حرفها</span>
+        </button>
+        <button id="pick-trace-game" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[150px]" style="--btn-bg:#E87A1E;--btn-lip:#B55609;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">✨</span>
+          <span>سَبُّورَةُ التَّتَبُّعِ</span>
+          <span class="text-base opacity-90 font-semibold">ارسم حروفك بالألوان</span>
+        </button>
+        <button id="pick-memory" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[144px]" style="--btn-bg:#7B367B;--btn-lip:#541E54;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">🧠</span>
+          <span>ذَاكِرَةُ الْأَبْطَالِ</span>
+          <span class="text-base opacity-90 font-semibold">اقلب الكروت وتذكّر الحرف</span>
+        </button>
+        <button id="pick-train" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[144px]" style="--btn-bg:#0D9488;--btn-lip:#0F766E;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">🚂</span>
+          <span>قِطَارُ الْحُرُوفِ</span>
+          <span class="text-base opacity-90 font-semibold">أكمل الحرف الناقص في القطار</span>
+        </button>
+        <button id="pick-order" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[144px]" style="--btn-bg:#4F46E5;--btn-lip:#3730A3;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">🔢</span>
+          <span>تَرْتِيبُ الْحُرُوفِ</span>
+          <span class="text-base opacity-90 font-semibold">رتّب الحروف بالترتيب الأبجدي بتحكم كامل</span>
+        </button>
+        <button id="pick-twins" type="button" class="sb-btn flex-col py-7 px-5 text-2xl min-h-[144px]" style="--btn-bg:#EC4899;--btn-lip:#BE185D;--btn-ink:#FFFDF7;">
+          <span class="text-5xl">🔍</span>
+          <span>تَحَدِّي التَّوْأَمِ (النُّقَاطِ)</span>
+          <span class="text-base opacity-90 font-semibold">فرّق بين الحروف المتشابهة: ب/ت/ث • ج/ح/خ • س/ش!</span>
+        </button>
+        <button id="pick-word-pro" type="button" class="sb-btn sm:col-span-2 flex-col py-6 px-5 text-2xl min-h-[138px]" style="--btn-bg:#1E293B;--btn-lip:#0F172A;--btn-ink:#FDE047;">
+          <span class="text-5xl">⚡</span>
+          <span>تَحَدِّي الْكَلِمَاتِ (لِلْكِبَارِ)</span>
+          <span class="text-base opacity-95 font-semibold text-[#F8FAFC]">أكمل الحرف الناقص (أول / وسط / آخر الكلمة) • خيارات متشابهة • مؤقت!</span>
+        </button>
+      </div>
+    <!-- G10_HUB_START -->
+      <div class="max-w-3xl mx-auto mt-6">
+        <div class="sb-card p-4 sm:p-5 bg-[#FFFDF7] border-4 border-[#0F766E]">
+          <div class="text-center mb-4">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">🌟 ١٠ أَلْعَابٍ جَدِيدَةٍ (مِنْ ٣ سَنَوَاتٍ لِلْكِبَارِ)</h3>
+            <p class="text-xs sm:text-sm font-bold text-[#5C4B3F] mt-1">صُمِّمَتْ وَرُوجِعَتْ عَبْرَ ١٠ فِرَقِ تَطْوِيرٍ (٩ مُرَاجَعَاتٍ لِكُلِّ لُعْبَةٍ) — صُوَرٌ وَاضِحَةٌ وَأَصْوَاتٌ دَقِيقَةٌ!</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-2 gap-3" id="g10-hub-grid">
+            <button type="button" data-g10="1" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#FEF3C7;--btn-lip:#D97706;--btn-ink:#78350F;">
+              <span class="text-3xl">👤</span>
+              <span class="font-extrabold">١. ظِلُّ الْحَرْفِ</span>
+              <span class="text-xs font-bold opacity-85">٣+ → ٦ سنوات • بصري وصوتي</span>
+            </button>
+            <button type="button" data-g10="2" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#FCE7F3;--btn-lip:#DB2777;--btn-ink:#831843;">
+              <span class="text-3xl">🐰</span>
+              <span class="font-extrabold">٢. أَطْعِمِ الْحَيَوَانَ</span>
+              <span class="text-xs font-bold opacity-85">٣–٨ سنوات • مطابقة صوتية</span>
+            </button>
+            <button type="button" data-g10="3" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#E0F2FE;--btn-lip:#0284C7;--btn-ink:#0C4A6E;">
+              <span class="text-3xl">🧺</span>
+              <span class="font-extrabold">٣. سَلَّةُ الْحَرَكَاتِ</span>
+              <span class="text-xs font-bold opacity-85">٤+ → محترف • سرعة وتركيز</span>
+            </button>
+            <button type="button" data-g10="4" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#FFEDD5;--btn-lip:#EA580C;--btn-ink:#7C2D12;">
+              <span class="text-3xl">🧩</span>
+              <span class="font-extrabold">٤. مَصْنَعُ الْكَلِمَاتِ</span>
+              <span class="text-xs font-bold opacity-85">٥–٩+ سنوات • نور البيان والقرآن</span>
+            </button>
+            <button type="button" data-g10="5" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#CCFBF1;--btn-lip:#0D9488;--btn-ink:#134E4A;">
+              <span class="text-3xl">📏</span>
+              <span class="font-extrabold">٥. مِقْيَاسُ الْمَدِّ</span>
+              <span class="text-xs font-bold opacity-85">٥–٩+ سنوات • قصير أم طويل</span>
+            </button>
+            <button type="button" data-g10="6" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#EDE9FE;--btn-lip:#7C3AED;--btn-ink:#4C1D95;">
+              <span class="text-3xl">🃏</span>
+              <span class="font-extrabold">٦. ذَاكِرَةُ الْحُرُوفِ</span>
+              <span class="text-xs font-bold opacity-85">٣+ → محترف • بطاقات وربط</span>
+            </button>
+            <button type="button" data-g10="7" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#FEE2E2;--btn-lip:#DC2626;--btn-ink:#7F1D1D;">
+              <span class="text-3xl">🩺</span>
+              <span class="font-extrabold">٧. طَبِيبُ النُّقَاطِ</span>
+              <span class="text-xs font-bold opacity-85">٦+ → كبار • الحروف المتشابهة</span>
+            </button>
+            <button type="button" data-g10="8" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#DCFCE7;--btn-lip:#16A34A;--btn-ink:#14532D;">
+              <span class="text-3xl">🔎</span>
+              <span class="font-extrabold">٨. مُحَقِّقُ التَّشْكِيلِ</span>
+              <span class="text-xs font-bold opacity-85">٧–١٤ سنة • الكتب والمصحف</span>
+            </button>
+            <button type="button" data-g10="9" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#E2E8F0;--btn-lip:#334155;--btn-ink:#0F172A;">
+              <span class="text-3xl">⚡</span>
+              <span class="font-extrabold">٩. التَّهَجِّي السَّرِيعُ</span>
+              <span class="text-xs font-bold opacity-85">٩+ → كبار • سمعي فوري</span>
+            </button>
+            <button type="button" data-g10="10" class="g10-launch sb-btn flex-col py-4 px-3 text-base sm:text-lg min-h-[112px]" style="--btn-bg:#0F3D2E;--btn-lip:#C9A227;--btn-ink:#FDE68A;">
+              <span class="text-3xl">🏆</span>
+              <span class="font-extrabold">١٠. تَحَدِّي الْفُصَحَاءِ</span>
+              <span class="text-xs font-bold opacity-95">١٢+ → محترفون • القرآن الكريم</span>
+            </button>
+          </div>
+        </div>
+      </div>
+<!-- G10_HUB_END -->
+    </div>
+
+    <!-- Active Mini-Game Stage -->
+    <div id="game-stage" class="hidden sb-card p-5 sm:p-7 max-w-3xl mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <button id="btn-game-exit" type="button" class="sb-btn px-4 py-2 text-lg min-h-[54px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;">
+          → الألعاب
+        </button>
+        <div id="game-round-dots" class="flex items-center gap-2 text-2xl" aria-label="تقدم الجولة"></div>
+        <button id="btn-game-replay-audio" type="button" class="sb-btn px-4 py-2 text-xl min-h-[54px]" style="--btn-bg:#1E7091;--btn-lip:#134E67;--btn-ink:#FFFDF7;" aria-label="إعادة الصوت">
+          🔊
+        </button>
+      </div>
+      <div id="game-content"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: ALPHABET SONGS (YOUTUBE CINEMA) -->
+  <section id="screen-songs" class="hidden anim-pop">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-3">سِينَمَا أَغَانِي الْحُرُوفِ 🎵</h2>
+    <div class="flex justify-center mb-4">
+      <button id="btn-play-user-playlist" type="button" class="sb-btn px-6 py-3 text-xl min-h-[58px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
+        ⭐ شَغِّلْ قَائِمَتِي التَّعْلِيمِيَّةَ الْأَسَاسِيَّةَ (يوتيوب)
+      </button>
+    </div>
+    <div class="sb-card p-4 sm:p-5 max-w-4xl mx-auto mb-5">
+      <div id="cinema-player-box" class="relative w-full aspect-video rounded-2xl overflow-hidden border-[3px] border-[#2E221B] bg-[#1E293B] mb-3"></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <div id="cinema-title" class="text-xl sm:text-2xl font-extrabold"></div>
+          <div id="cinema-channel" class="text-base font-bold text-[#5C4B3F]"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-cinema-open-yt" type="button" class="sb-btn px-3 py-2 text-sm min-h-[50px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;">🔒 فتح في يوتيوب</button>
+          <button id="btn-cinema-star" type="button" class="sb-btn px-5 py-2.5 text-lg min-h-[54px]" style="--btn-bg:#F7B538;--btn-lip:#D48814;">
+            ⭐ أَخَذْتُ نَجْمَةَ الْغِنَاءِ
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="songs-playlist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto"></div>
+  </section>
+
+  <!-- SCREEN 6: STICKER BOOK -->
+  <section id="screen-stickers" class="hidden anim-pop">
+    <div class="sb-card p-5 max-w-4xl mx-auto text-center mb-5">
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-1">أَلْبُومُ الْمُلْصَقَاتِ 🎁</h2>
+      <p class="text-lg font-bold text-[#5C4B3F]">كل 3 نجوم تفتح لك هدية ملصق جديد!</p>
+      <div class="mt-3 max-w-md mx-auto bg-[#FFF8EC] border-2 border-[#2E221B] rounded-full h-6 overflow-hidden">
+        <div id="album-bar" class="h-full bg-[#F7B538] transition-all duration-300" style="width:0%"></div>
+      </div>
+    </div>
+    <div id="sticker-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4 max-w-4xl mx-auto"></div>
+  </section>
+
+</main>
+
+<!-- شريط التبويبات السفلي -->
+<nav class="tab-bar" id="tab-bar" aria-label="التنقل الرئيسي">
+  <button type="button" class="tab-item is-active" data-tab="home">
+    <span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">الرئيسية</span>
+  </button>
+  <button type="button" class="tab-item" data-tab="letters">
+    <span class="tab-ico tab-ico-ar" aria-hidden="true">أ</span><span class="tab-lbl">الحروف</span>
+  </button>
+  <button type="button" class="tab-item" data-tab="games">
+    <span class="tab-ico" aria-hidden="true">🎮</span><span class="tab-lbl">الألعاب</span>
+  </button>
+  <button type="button" class="tab-item" data-tab="stickers">
+    <span class="tab-ico" aria-hidden="true">🎁</span><span class="tab-lbl">ألبومي</span>
+  </button>
+  <button type="button" class="tab-item" data-tab="parent">
+    <span class="tab-ico" aria-hidden="true">🔒</span><span class="tab-lbl">ولي الأمر</span>
+  </button>
+</nav>
+
+
+<!-- Celebration Toast -->
+<div id="celebration-toast" class="fixed inset-x-0 top-24 z-50 flex justify-center pointer-events-none hidden">
+  <div class="bg-[#F7B538] border-[3px] border-[#2E221B] rounded-full px-7 py-3 text-2xl sm:text-3xl font-extrabold shadow-[0_8px_20px_rgba(46,34,27,0.22)] flex items-center gap-3 anim-pop">
+    <span id="toast-emoji">🎉</span>
+    <span id="toast-text">مُمْتَازٌ يَا بَطَلُ!</span>
+  </div>
+</div>
+
+<!-- Parental Gate Modal -->
+<div id="parent-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title">
+  <div class="sb-card p-6 max-w-sm w-full text-center anim-pop">
+    <h3 id="parent-modal-title" class="text-2xl font-extrabold mb-2">🔒 بَوَّابَةُ وَلِيِّ الْأَمْرِ</h3>
+    <p id="parent-modal-desc" class="text-base font-bold text-[#5C4B3F] mb-4">أجب على السؤال للمتابعة:</p>
+
+    <div id="parent-math-section">
+      <div id="parent-math-q" class="text-4xl font-extrabold bg-[#FFF8EC] border-2 border-[#2E221B] rounded-2xl py-3 mb-3">7 × 4 = ؟</div>
+      <input id="parent-math-input" type="number" inputmode="numeric" class="w-full text-center text-3xl font-extrabold border-[3px] border-[#2E221B] rounded-2xl py-2 mb-3 bg-white" placeholder="الإجابة" />
+      <p id="parent-math-err" class="text-sm font-bold text-[#C94938] min-h-[20px] mb-2"></p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="btn-parent-submit" type="button" class="sb-btn px-6 py-2.5 text-lg min-h-[54px]" style="--btn-bg:#2E6E3C;--btn-lip:#1D4A27;--btn-ink:#FFFDF7;">تأكيد</button>
+        <button id="btn-parent-cancel" type="button" class="sb-btn px-5 py-2.5 text-lg min-h-[54px]" style="--btn-bg:#FCEAD2;--btn-lip:#C9A882;">إلغاء</button>
+      </div>
+    </div>
+
+    <div id="parent-settings-section" class="hidden space-y-3">
+      <p class="text-base font-bold text-[#2E6E3C]">✓ تم فتح إعدادات ولي الأمر</p>
+      <button id="btn-mode-toggle" type="button" role="switch" aria-checked="false" class="parent-mode">
+        <span>شكل التطبيق</span>
+        <span data-mode-label>وضع الأطفال</span>
+      </button>
+      <div id="parent-stats" class="parent-stats"></div>
+      <p id="parent-weak" class="parent-weak"></p>
+      <button id="btn-reset-progress" type="button" class="sb-btn w-full py-3 text-lg min-h-[56px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
+        🗑️ إعادة ضبط النجوم والملصقات
+      </button>
+      <button id="btn-parent-close" type="button" class="sb-btn w-full py-3 text-lg min-h-[56px]" style="--btn-bg:#F7B538;--btn-lip:#D48814;">
+        العودة للعبة
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Reusable Animated Pointing-Hand Guide SVG (Shows 3yo exactly what to tap!) -->
+<div id="guide-hand-layer" class="guide-hand-layer" aria-hidden="true">
+  <svg width="80" height="92" viewBox="0 0 80 92" fill="none">
+    <circle class="guide-ripple" cx="18" cy="10" r="11" stroke="#F7B538" stroke-width="5" fill="none"/>
+    <g class="guide-hand-body">
+      <path d="M18 10 C22 10 25 13 25 17 L25 42 L28 38 C31 35 36 35 38 39 L40 37 C43 34 48 34 50 38 L52 37 C56 35 60 38 60 43 L60 58 C60 72 50 82 37 82 L31 82 C21 82 14 74 14 62 L14 50 C11 47 10 42 13 39 L14 38 L14 17 C14 13 15 10 18 10 Z"
+            fill="#FFE0B5" stroke="#2E221B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="18" y="76" width="38" height="11" rx="5.5" fill="#C94938" stroke="#2E221B" stroke-width="3"/>
+    </g>
+  </svg>
+</div>
+
+<!-- سكربتات اللعبة: البيانات أولاً، ثم النواة، ثم الشاشات والألعاب -->
+<script src="data/curriculum.js"></script>
+<script src="data/harakat.js"></script>
+<script src="data/games.js"></script>
+<script src="data/level2.js"></script>
+<script src="data/numbers.js"></script>
+<script src="data/adult.js"></script>
+<script src="data/names.js"></script>
+<script src="audio/voice-letters.js"></script>
+<script src="audio/voice-harakat.js"></script>
+<script src="audio/voice-words.js"></script>
+<script src="audio/voice-level2.js"></script>
+<script src="js/core-state.js"></script>
+<script src="js/core-audio.js"></script>
+<script src="js/core-ui.js"></script>
+<script src="js/core-guide.js"></script>
+<script src="js/core-nav.js"></script>
+<script src="js/screens/letters.js"></script>
+<script src="js/screens/detail.js"></script>
+<script src="js/screens/trace.js"></script>
+<script src="js/screens/harakat.js"></script>
+<script src="js/screens/songs.js"></script>
+<script src="js/screens/stickers.js"></script>
+<script src="js/screens/parent.js"></script>
+<script src="js/screens/numbers.js"></script>
+<script src="js/games/shared.js"></script>
+<script src="js/games/adaptive.js"></script>
+<script src="js/games/find-letter.js"></script>
+<script src="js/games/balloons.js"></script>
+<script src="js/games/match.js"></script>
+<script src="js/games/memory.js"></script>
+<script src="js/games/train.js"></script>
+<script src="js/games/twins.js"></script>
+<script src="js/games/order.js"></script>
+<script src="js/games/word-pro.js"></script>
+<script src="js/games/g10-shared.js"></script>
+<script src="js/games/g10-01-shadow.js"></script>
+<script src="js/games/g10-02-feed.js"></script>
+<script src="js/games/g10-03-haraka-catch.js"></script>
+<script src="js/games/g10-04-word-factory.js"></script>
+<script src="js/games/g10-05-madd-meter.js"></script>
+<script src="js/games/g10-06-memory.js"></script>
+<script src="js/games/g10-07-dot-doctor.js"></script>
+<script src="js/games/g10-08-rule-detective.js"></script>
+<script src="js/games/g10-09-sprint.js"></script>
+<script src="js/games/g10-10-pro-arena.js"></script>
+<script src="js/level2/core.js"></script>
+<script src="js/level2/train.js"></script>
+<script src="js/level2/reader.js"></script>
+<script src="js/level2/placement.js"></script>
+<script src="js/level2/dictation.js"></script>
+<script src="js/level2/traps.js"></script>
+<script src="js/level2/report.js"></script>
+<script src="js/level2/remedial.js"></script>
+<script src="js/level2/rewards.js"></script>
+<script src="js/level2/curriculum.js"></script>
+<script src="js/games/names.js"></script>
+<script src="js/games/adult-shared.js"></script>
+<script src="js/games/adult-01-haraka.js"></script>
+<script src="js/games/adult-02-build.js"></script>
+<script src="js/games/adult-03-read.js"></script>
+<script src="js/games/adult-04-proof.js"></script>
+<script src="js/games/adult-05-flash.js"></script>
+<script src="js/games/adult-hub.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/app-shell.js"></script>
+</body>
+</html>

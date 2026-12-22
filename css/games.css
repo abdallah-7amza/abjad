@@ -1,0 +1,24 @@
+/* ===== تنسيق الألعاب المتقدمة ===== */
+<!-- G10_CSS_START --><style>
+  .g10-ar { line-height: 2.1 !important; overflow: visible !important; }
+  .g10-card-btn { min-height: 82px; border: 3px solid #2E221B; border-radius: 20px; background: #FFFDF7; box-shadow: 0 5px 0 #C9A882; transition: transform .12s ease, background .15s ease, box-shadow .12s ease; cursor: pointer; }
+  .g10-card-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #C9A882; }
+  .g10-tier-pill { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 2px solid #2E221B; font-weight: 800; font-size: .82rem; cursor: pointer; background: #FFF8EC; color: #2E221B; }
+  .g10-tier-pill.active { background: #2E221B; color: #FDE047; }
+  .g10-shake { animation: g10Shake .32s ease; }
+  @keyframes g10Shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+  .g10-pop { animation: g10Pop .28s ease; }
+  @keyframes g10Pop { 0%{transform:scale(.92)} 60%{transform:scale(1.09)} 100%{transform:scale(1)} }
+  .g10-mem-card { aspect-ratio: 4/5; border-radius: 18px; border: 3px solid #0F2342; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 900; transition: transform .2s ease, background .2s ease; user-select: none; overflow: visible; padding: 6px 2px; }
+  .g10-mem-back { background: linear-gradient(145deg,#1E3A8A,#0F2342); color: #FDE047; box-shadow: 0 4px 0 #081224; }
+  .g10-mem-front { background: #FDF6E3; color: #0F2342; box-shadow: 0 4px 0 #C9A882; }
+  .g10-mem-matched { background: #DCFCE7; border-color: #15803D; color: #14532D; box-shadow: 0 4px 0 #15803D; }
+  .g10-arena { background: linear-gradient(180deg,#0F3D2E 0%,#14532D 100%); color: #FAF6EC; border: 4px solid #C9A227; border-radius: 24px; padding: 16px; }
+  .g10-beat { height: 22px; border-radius: 999px; border: 2px solid #2E221B; background: #E7DEC8; transition: background .18s, transform .18s; }
+  .g10-beat.on-short { background: #F59E0B; transform: scaleY(1.18); }
+  .g10-beat.on-long { background: #0D9488; transform: scaleY(1.18); }
+  .g10-drop-pill { position: absolute; min-width: 72px; padding: 6px 12px; border-radius: 999px; border: 3px solid #2E221B; font-weight: 900; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.75; text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.25); user-select: none; overflow: visible; will-change: transform; }
+  .g10-shadow-glyph { filter: brightness(0); opacity: .82; }
+  .g10-dot-btn { min-height: 68px; border: 3px solid #2E221B; border-radius: 18px; background: #FFFDF7; box-shadow: 0 4px 0 #C9A882; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+  .g10-dot-btn:active { transform: translateY(2px); }
+</style><!-- G10_CSS_END -->

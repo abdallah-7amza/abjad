@@ -1,0 +1,453 @@
+/* ============================================================
+   تنسيق ركن الكبار وألعاب الكبار
+   الملف: css/adult-games.css
+   ------------------------------------------------------------
+   فيه شكلين: طفولي (look-child) وهادئ للكبار (look-adult).
+   نفس المحتوى ونفس الألعاب، الاختلاف في الألوان والمسافات فقط.
+   لتغيير شكل الكبار: عدّل القيم داخل body.look-adult.
+   ============================================================ */
+
+/* ---------- ١) ركن الكبار: لوحة الألوان ---------- */
+.adult-hub {
+  --ah-paper: #FFFDF7;
+  --ah-paper-2: #FFF8EC;
+  --ah-ink: #2E221B;
+  --ah-muted: #6B5A4B;
+  --ah-line: #2E221B;
+  --ah-accent: #1E7091;
+  --ah-accent-2: #B55609;
+  --ah-radius: 22px;
+  --ah-border: 3px;
+  --ah-shadow: 0 6px 0 rgba(46, 34, 27, .16);
+  --ah-font: 'Baloo Bhaijaan 2', system-ui, sans-serif;
+  --ah-lh: 1.75;
+  margin: 26px auto 0;
+  max-width: 720px;
+  background: var(--ah-paper);
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: var(--ah-radius);
+  box-shadow: var(--ah-shadow);
+  padding: 16px 14px 18px;
+  font-family: var(--ah-font);
+  color: var(--ah-ink);
+}
+body.look-adult .adult-hub {
+  --ah-paper: #F7F4EC;
+  --ah-paper-2: #EFEAE0;
+  --ah-ink: #1D2A2C;
+  --ah-muted: #5B6A68;
+  --ah-line: #C9C0AE;
+  --ah-accent: #0F5C55;
+  --ah-accent-2: #8A6A2F;
+  --ah-radius: 6px;
+  --ah-border: 1.5px;
+  --ah-shadow: 0 1px 0 rgba(29, 42, 44, .10);
+  --ah-lh: 1.95;
+}
+
+/* ---------- ٢) رأس الركن وشريطه ---------- */
+.adult-hub__head { text-align: center; padding: 2px 4px 10px; }
+.adult-hub__eyebrow {
+  display: inline-block;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  font-weight: 700;
+  color: var(--ah-muted);
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin-bottom: 8px;
+}
+.adult-hub__title { font-size: clamp(1.15rem, 5vw, 1.5rem); font-weight: 800; margin: 0 0 4px; }
+.adult-hub__sub { font-size: .84rem; color: var(--ah-muted); margin: 0; line-height: var(--ah-lh); }
+
+.adult-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 14px;
+  padding-top: 12px;
+  border-top: var(--ah-border) solid var(--ah-line);
+}
+.adult-bar__label { font-size: .76rem; font-weight: 800; color: var(--ah-muted); }
+.adult-chip {
+  font-family: var(--ah-font);
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--ah-ink);
+  background: var(--ah-paper-2);
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.adult-chip.is-on { background: var(--ah-ink); color: var(--ah-paper); border-color: var(--ah-ink); }
+body.look-adult .adult-chip { border-radius: 4px; }
+body.look-adult .adult-chip.is-on { background: var(--ah-accent); border-color: var(--ah-accent); color: #F7F4EC; }
+
+/* ---------- ٣) بطاقات الألعاب ---------- */
+.adult-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 560px) { .adult-grid { grid-template-columns: 1fr 1fr; } }
+
+.adult-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  text-align: right;
+  width: 100%;
+  background: var(--ah-paper-2);
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: calc(var(--ah-radius) - 6px);
+  padding: 12px 12px 12px 10px;
+  cursor: pointer;
+  font-family: var(--ah-font);
+  color: var(--ah-ink);
+  transition: transform .12s ease, background .15s ease;
+}
+.adult-card:active { transform: translateY(2px); }
+.adult-card__icon {
+  flex: 0 0 auto;
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  border: var(--ah-border) solid var(--ah-line);
+  background: var(--ah-paper);
+  color: var(--ah-accent);
+}
+body.look-adult .adult-card__icon { border-radius: 3px; }
+.adult-card__icon svg { width: 26px; height: 26px; display: block; }
+.adult-card__body { display: block; flex: 1 1 auto; min-width: 0; }
+.adult-card__title { display: block; font-size: 1rem; font-weight: 800; margin: 0 0 3px; }
+.adult-card__sub { display: block; font-size: .78rem; color: var(--ah-muted); margin: 0; line-height: 1.65; }
+.adult-card__meta {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 7px;
+  font-size: .68rem; font-weight: 800; color: var(--ah-muted);
+}
+.adult-card__meta span {
+  border: 1px solid var(--ah-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+body.look-adult .adult-card__meta span { border-radius: 3px; border-style: dashed; }
+
+/* ---------- ٤) لوحة الأسماء ---------- */
+.adult-names { margin-top: 12px; border-top: var(--ah-border) solid var(--ah-line); padding-top: 12px; }
+.adult-names__hint { font-size: .78rem; color: var(--ah-muted); line-height: var(--ah-lh); margin: 0 0 10px; }
+.adult-names__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adult-input {
+  flex: 1 1 150px;
+  min-height: 44px;
+  font-family: var(--ah-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ah-ink);
+  background: #FFF;
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+body.look-adult .adult-input { border-radius: 3px; background: #FCFAF5; }
+.adult-select {
+  min-height: 44px;
+  font-family: var(--ah-font);
+  font-size: .9rem;
+  font-weight: 800;
+  color: var(--ah-ink);
+  background: #FFF;
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+body.look-adult .adult-select { border-radius: 3px; }
+.adult-btn {
+  min-height: 44px;
+  font-family: var(--ah-font);
+  font-size: .9rem;
+  font-weight: 800;
+  color: #FFFDF7;
+  background: var(--ah-accent);
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+body.look-adult .adult-btn { border-radius: 3px; color: #F7F4EC; }
+.adult-btn--ghost { background: var(--ah-paper-2); color: var(--ah-ink); }
+.adult-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.adult-name {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: var(--ah-border) solid var(--ah-line);
+  border-radius: 999px;
+  background: var(--ah-paper-2);
+  padding: 4px 6px 4px 12px;
+  font-size: .85rem; font-weight: 800;
+}
+body.look-adult .adult-name { border-radius: 3px; }
+.adult-name.is-active { background: var(--ah-accent); color: #FFFDF7; border-color: var(--ah-accent); }
+.adult-name__pick { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 6px 2px; }
+.adult-name__del {
+  background: none; border: 0; cursor: pointer;
+  color: inherit; opacity: .65; font-size: 1rem; line-height: 1;
+  padding: 6px;
+}
+.adult-empty { font-size: .8rem; color: var(--ah-muted); font-style: normal; }
+
+/* ============================================================
+   ٥) شاشة اللعبة (تُرسم داخل #game-content)
+   ============================================================ */
+.ag {
+  --ag-paper: #FFFDF7;
+  --ag-ink: #2E221B;
+  --ag-muted: #6B5A4B;
+  --ag-line: #2E221B;
+  --ag-accent: #1E7091;
+  --ag-good: #2E6E3C;
+  --ag-bad: #C94938;
+  --ag-radius: 18px;
+  --ag-border: 3px;
+  font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif;
+  color: var(--ag-ink);
+  direction: rtl;
+  text-align: center;
+}
+body.look-adult .ag {
+  --ag-paper: #F7F4EC;
+  --ag-ink: #1D2A2C;
+  --ag-muted: #5B6A68;
+  --ag-line: #C9C0AE;
+  --ag-accent: #0F5C55;
+  --ag-good: #2C6B4F;
+  --ag-bad: #9E3B2E;
+  --ag-radius: 6px;
+  --ag-border: 1.5px;
+}
+body.look-adult #game-stage {
+  background: #F7F4EC;
+  border-color: #C9C0AE;
+  box-shadow: none;
+  border-radius: 8px;
+}
+body.look-adult #game-stage .sb-btn { border-radius: 4px; box-shadow: none; border-width: 1.5px; }
+
+.ag__title { font-size: clamp(1.05rem, 4.6vw, 1.3rem); font-weight: 800; margin: 0 0 2px; }
+.ag__sub { font-size: .78rem; color: var(--ag-muted); margin: 0 0 10px; line-height: 1.7; }
+.ag__tiers { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ag__tier {
+  font-family: inherit; font-size: .76rem; font-weight: 800;
+  color: var(--ag-ink); background: var(--ag-paper);
+  border: var(--ag-border) solid var(--ag-line);
+  border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer;
+}
+.ag__tier.is-on { background: var(--ag-ink); color: var(--ag-paper); }
+body.look-adult .ag__tier { border-radius: 3px; }
+body.look-adult .ag__tier.is-on { background: var(--ag-accent); border-color: var(--ag-accent); color: #F7F4EC; }
+
+.ag__stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ag__stat {
+  font-size: .72rem; font-weight: 800; color: var(--ag-muted);
+  border: 1px solid var(--ag-line); border-radius: 999px; padding: 3px 10px;
+  background: var(--ag-paper);
+}
+body.look-adult .ag__stat { border-radius: 3px; border-style: dashed; }
+
+.ag__meter { height: 6px; background: rgba(0,0,0,.10); border-radius: 999px; overflow: hidden; margin: 0 0 12px; }
+.ag__meter > i { display: block; height: 100%; background: var(--ag-accent); transition: width .25s ease; }
+
+.ag__card {
+  background: var(--ag-paper);
+  border: var(--ag-border) solid var(--ag-line);
+  border-radius: var(--ag-radius);
+  padding: 14px 12px;
+  margin-bottom: 12px;
+}
+
+/* السؤال / الجملة */
+.ag__sentence {
+  font-size: clamp(1.38rem, 6.5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 2.05;
+  margin: 0;
+}
+.ag__gap {
+  display: inline-block;
+  min-width: 3.2em;
+  border-bottom: 3px dashed var(--ag-accent);
+  color: var(--ag-accent);
+  margin: 0 .18em;
+}
+.ag__hint { font-size: .78rem; color: var(--ag-muted); margin: 8px 0 0; }
+
+/* الخيارات */
+.ag__opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 460px) { .ag__opts--2 { grid-template-columns: 1fr 1fr; } }
+.ag__opt {
+  font-family: inherit;
+  font-size: clamp(1.42rem, 6.6vw, 1.9rem);
+  font-weight: 800;
+  color: var(--ag-ink);
+  background: var(--ag-paper);
+  border: var(--ag-border) solid var(--ag-line);
+  border-radius: 14px;
+  padding: 12px 10px;
+  min-height: 62px;
+  cursor: pointer;
+  line-height: 1.8;
+}
+body.look-adult .ag__opt { border-radius: 4px; }
+.ag__opt:active { transform: translateY(1px); }
+.ag__opt.is-right { background: #DCF3E4; border-color: var(--ag-good); color: #1D4A27; }
+.ag__opt.is-wrong { background: #FBE3DF; border-color: var(--ag-bad); color: #7F2419; }
+body.look-adult .ag__opt.is-right { background: #E6EFE4; color: #2C6B4F; }
+body.look-adult .ag__opt.is-wrong { background: #F3E4E0; color: #9E3B2E; }
+.ag__opt:disabled { cursor: default; }
+.ag__opts--2 .ag__opt { font-size: clamp(1.75rem, 8.2vw, 2.35rem); }
+
+/* مقارنة الكلمتين بعد الإجابة: الحرف المختلف ملوّن */
+.ag__compare {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 8px 0 2px; font-size: clamp(1.3rem, 6vw, 1.6rem); font-weight: 800;
+}
+.ag__cmp { color: var(--ag-ink); }
+.ag__cmp--dim { color: var(--ag-muted); }
+.ag__cmp-sep { font-size: .72rem; font-weight: 800; color: var(--ag-muted); }
+.ag__mark {
+  background: #FDE68A; color: #7C2D12;
+  border-radius: 5px; padding: 0 .1em;
+}
+body.look-adult .ag__mark { background: #EADFC4; color: #5A4419; }
+
+/* ملاحظة التصحيح */
+.ag__note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-right: 4px solid var(--ag-accent);
+  background: rgba(0,0,0,.035);
+  border-radius: 8px;
+  font-size: .9rem;
+  line-height: 1.9;
+  text-align: right;
+}
+.ag__note b { color: var(--ag-accent); }
+.ag__note.is-bad { border-right-color: var(--ag-bad); }
+
+/* أزرار أسفل اللعبة */
+.ag__actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.ag__btn {
+  font-family: inherit; font-size: .9rem; font-weight: 800;
+  min-height: 48px; padding: 8px 18px;
+  color: var(--ag-paper); background: var(--ag-accent);
+  border: var(--ag-border) solid var(--ag-line);
+  border-radius: 12px; cursor: pointer;
+}
+body.look-adult .ag__btn { border-radius: 3px; }
+.ag__btn--ghost { background: var(--ag-paper); color: var(--ag-ink); }
+
+/* ---------- ٦) رَكِّبِ الْجُمْلَةَ ---------- */
+.ag__slots {
+  min-height: 78px;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center;
+  border: var(--ag-border) dashed var(--ag-line);
+  border-radius: var(--ag-radius);
+  padding: 10px;
+  background: rgba(0,0,0,.02);
+  margin-bottom: 12px;
+}
+.ag__slot-token, .ag__token {
+  font-family: inherit; font-weight: 800;
+  font-size: clamp(1rem, 4.6vw, 1.2rem);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: var(--ag-border) solid var(--ag-line);
+  background: var(--ag-paper);
+  color: var(--ag-ink);
+  cursor: pointer;
+  line-height: 1.7;
+}
+.ag__slot-token { background: var(--ag-accent); color: var(--ag-paper); border-color: var(--ag-accent); }
+.ag__tokens { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ag__token.is-used { opacity: .28; }
+body.look-adult .ag__slot-token, body.look-adult .ag__token { border-radius: 3px; }
+
+/* ---------- ٧) قِرَاءَةٌ وَفَهْمٌ ---------- */
+.ag__passage {
+  font-size: clamp(1.02rem, 4.4vw, 1.2rem);
+  line-height: 2.15;
+  text-align: right;
+  margin: 0;
+}
+.ag__passage-title { font-size: .78rem; font-weight: 800; color: var(--ag-muted); text-align: right; margin: 0 0 6px; }
+.ag__timer {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 800; color: var(--ag-muted);
+}
+
+/* ---------- ٨) تَصْحِيحُ النَّصِّ ---------- */
+.ag__words { display: flex; flex-wrap: wrap; gap: 4px 6px; justify-content: flex-start; text-align: right; }
+.ag__word {
+  font-family: inherit;
+  font-size: clamp(1.18rem, 5.4vw, 1.5rem);
+  font-weight: 800;
+  line-height: 2.05;
+  color: var(--ag-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.ag__word.is-right { border-bottom-color: var(--ag-good); color: var(--ag-good); }
+.ag__word.is-wrong { border-bottom-color: var(--ag-bad); color: var(--ag-bad); }
+.ag__word.is-fixed { color: var(--ag-good); }
+
+/* ---------- ٩) اللَّمْحَةُ ---------- */
+.ag__flash {
+  min-height: 132px;
+  display: grid; place-items: center;
+  border: var(--ag-border) solid var(--ag-line);
+  border-radius: var(--ag-radius);
+  background: var(--ag-paper);
+  margin-bottom: 12px;
+  padding: 10px;
+}
+.ag__flash-word {
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.9;
+  opacity: 0;
+  transition: opacity .06s linear;
+}
+.ag__flash-word.is-on { opacity: 1; }
+.ag__flash-idle { font-size: .86rem; color: var(--ag-muted); line-height: 1.8; }
+
+/* ---------- ١٠) شاشة النتيجة ---------- */
+.ag__done { text-align: center; padding: 6px 2px 2px; }
+.ag__done-title { font-size: clamp(1.15rem, 5vw, 1.45rem); font-weight: 800; margin: 0 0 6px; }
+.ag__done-line { font-size: .9rem; color: var(--ag-muted); margin: 0 0 12px; line-height: 1.9; }
+.ag__score {
+  font-size: clamp(1.7rem, 8vw, 2.3rem);
+  font-weight: 800;
+  color: var(--ag-accent);
+  line-height: 1.4;
+}
+.ag__best { font-size: .84rem; font-weight: 800; color: var(--ag-muted); }
+
+/* شريحة الاسم في رأس شاشة اللعبة (تظهر في كل الألعاب) */
+#stage-learner-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .7rem; font-weight: 800;
+  border: 2px solid #2E221B; border-radius: 999px;
+  background: #FFF8EC; color: #2E221B;
+  padding: 3px 9px; max-width: 42vw;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+body.look-adult #stage-learner-chip {
+  border-width: 1.5px; border-style: dashed; border-radius: 3px;
+  background: #EFEAE0; color: #1D2A2C; border-color: #C9C0AE;
+}
