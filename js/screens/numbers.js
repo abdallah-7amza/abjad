@@ -177,9 +177,24 @@ function numOptions(answer, spread, lo) {
   while (set.size < 4) set.add(answer + set.size * 3 + 1);
   return numShuffle([...set]);
 }
+/* ---------- صور حقيقية بدل الرموز في مستويات العدّ ---------- */
+const NUM_ART = {
+  '\u{1F34E}': 'obj-apple', '\u{1F34F}': 'obj-greenapple', '\u{1F34A}': 'obj-orange',
+  '\u{1F41F}': 'obj-fish', '\u{2B50}': 'obj-star', '\u{1F338}': 'obj-flower',
+  '\u{1F98B}': 'obj-butterfly', '\u{1F697}': 'obj-car', '\u{1F424}': 'obj-chick',
+  '\u{1F423}': 'obj-egg', '\u{1F95A}': 'obj-egg', '\u{26BD}': 'obj-ball',
+  '\u{1F36A}': 'obj-cookie', '\u{1F388}': 'obj-balloon'
+};
+function numArt(emoji) {
+  const f = NUM_ART[emoji];
+  if (!f) return `<span>${emoji}</span>`;
+  return `<img class="num-obj" src="assets/art/${f}.webp" alt="" width="52" height="52" aria-hidden="true" loading="eager" decoding="async">`;
+}
 function numItems(n, emoji, cls) {
-  const one = numIsAdult() ? '<span class="num-counter">●</span>' : `<span>${emoji}</span>`;
-  return `<div class="num-items${cls ? ' ' + cls : ''}">${Array.from({ length: n }, () => one).join('')}</div>`;
+  const one = numIsAdult() ? '<span class="num-counter">●</span>' : numArt(emoji);
+  /* عنصر واحد أو عنصرين في مسرح واسع بيبانوا صغيرين — بنكبّرهم لما العدد قليل */
+  const few = cls ? '' : (n === 1 ? ' is-one' : (n <= 3 ? ' is-few' : ''));   // groups keep one size
+  return `<div class="num-items${cls ? ' ' + cls : ''}${few}">${Array.from({ length: n }, () => one).join('')}</div>`;
 }
 /* مجموعتان واضحتان للجمع: ٢ تفاح + ٣ تفاح، مش خمسة مع بعض */
 function numAddPicture(a, b, emoji) {
@@ -187,9 +202,9 @@ function numAddPicture(a, b, emoji) {
 }
 /* الطرح: العناصر المطروحة مشطوبة وواضحة */
 function numSubPicture(a, b, emoji) {
-  const one = n => numIsAdult() ? '<span class="num-counter">●</span>' : `<span>${emoji}</span>`;
+  const one = () => numIsAdult() ? '<span class="num-counter">●</span>' : numArt(emoji);
   const kept = Array.from({ length: a - b }, () => one()).join('');
-  const gone = Array.from({ length: b }, () => `<span class="is-gone">${numIsAdult() ? '●' : emoji}</span>`).join('');
+  const gone = Array.from({ length: b }, () => `<span class="is-gone">${numIsAdult() ? '●' : numArt(emoji)}</span>`).join('');
   return `<div class="num-items is-group">${kept}${gone}</div><div class="num-sub-note">المَشْطُوبُ هُوَ الَّذِي طَرَحْنَاه</div>`;
 }
 
@@ -364,7 +379,7 @@ function nextNumRound() {
     const isNum = q.type === 'compareNum';
     body.innerHTML = `<div class="num-compare">${q.groups || q.nums ? (q.groups || q.nums).map((g, i) => `
       <button type="button" class="num-group ${isNum ? 'is-numeral' : ''}" data-g="${i}">
-        ${isNum ? `<span class="num-big-num">${ar(g)}</span>` : Array.from({ length: g }, () => numIsAdult() ? '<span class="num-counter">●</span>' : `<span>${q.emoji}</span>`).join('')}
+        ${isNum ? `<span class="num-big-num">${ar(g)}</span>` : Array.from({ length: g }, () => numIsAdult() ? '<span class="num-counter">●</span>' : numArt(q.emoji)).join('')}
       </button>`).join('') : ''}</div>`;
     body.querySelectorAll('.num-group').forEach(el => el.addEventListener('click', () => {
       const val = (q.groups || q.nums)[+el.dataset.g];

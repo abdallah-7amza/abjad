@@ -593,3 +593,30 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   line-height: 1.45;
   margin-top: 2px;
 }
+
+/* ============================================================
+   صور حقيقية بدل الرموز — عناصر العدّ في مستويات الأرقام
+   ============================================================ */
+.num-obj {
+  width: 52px; height: 52px;
+  display: block; object-fit: contain;
+}
+.num-items.is-group .num-obj { width: 44px; height: 44px; }
+.num-group .num-obj { width: 46px; height: 46px; }
+.num-items .is-gone .num-obj { filter: grayscale(.5); }
+
+/* عدّ قليل: الصورة بتكبر عشان متبقاش طوابع بريد في مسرح واسع */
+.num-items.is-one { gap: 0; }
+.num-items.is-one .num-obj { width: 150px; height: 150px; }
+.num-items.is-few { gap: 10px; }
+.num-items.is-few .num-obj { width: 84px; height: 84px; }
+.num-items.is-one .num-counter { font-size: 54px; }
+.num-items.is-few .num-counter { font-size: 32px; }
+
+@media (max-width: 360px) {
+  .num-obj { width: 46px; height: 46px; }
+  .num-items.is-group .num-obj { width: 40px; height: 40px; }
+  .num-group .num-obj { width: 42px; height: 42px; }
+  .num-items.is-one .num-obj { width: 128px; height: 128px; }
+  .num-items.is-few .num-obj { width: 72px; height: 72px; }
+}

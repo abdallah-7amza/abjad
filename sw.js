@@ -1,8 +1,21 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v8';
+const CACHE = 'maghamra-v9';
 const ASSETS = [
+  "./assets/art/obj-apple.webp",
+  "./assets/art/obj-ball.webp",
+  "./assets/art/obj-balloon.webp",
+  "./assets/art/obj-butterfly.webp",
+  "./assets/art/obj-car.webp",
+  "./assets/art/obj-chick.webp",
+  "./assets/art/obj-cookie.webp",
+  "./assets/art/obj-egg.webp",
+  "./assets/art/obj-fish.webp",
+  "./assets/art/obj-flower.webp",
+  "./assets/art/obj-greenapple.webp",
+  "./assets/art/obj-orange.webp",
+  "./assets/art/obj-star.webp",
   "./assets/fonts/baloo-arabic.woff2",
   "./assets/fonts/baloo-latin.woff2",
   "./assets/icons/apple-touch-icon.png",
