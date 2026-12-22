@@ -1,0 +1,5 @@
+lame.min.js — lamejs 1.2.1 (https://github.com/zhuker/lamejs)
+Pure-JavaScript MP3 encoder (port of LAME). Licence: LGPL-3.0.
+Unmodified copy, used only by tools/record-numbers.html to turn the recorded
+voice into the same 32 kbps / 22.05 kHz mono MP3 that the existing voice banks
+in audio/ use. The app itself does not load this file.

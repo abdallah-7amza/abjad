@@ -172,6 +172,7 @@
       <div class="num-stage-head">
         <button type="button" class="num-btn" id="num-exit">→ المستويات</button>
         <span id="num-progress" class="num-progress"></span>
+        <button type="button" class="num-btn" id="num-hear">🔊 اسمع تاني</button>
       </div>
       <h3 id="num-q-title" class="num-q-title"></h3>
       <div id="num-q-body" class="num-q-body"></div>
@@ -861,6 +862,10 @@
         <span>شكل التطبيق</span>
         <span data-mode-label>وضع الأطفال</span>
       </button>
+      <button id="btn-echo-toggle" type="button" role="switch" aria-checked="true" class="parent-mode">
+        <span>الأطفال يكررون بعد المعلمة</span>
+        <span data-echo-label>مفعّل</span>
+      </button>
       <div id="parent-stats" class="parent-stats"></div>
       <p id="parent-weak" class="parent-weak"></p>
       <button id="btn-reset-progress" type="button" class="sb-btn w-full py-3 text-lg min-h-[56px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
@@ -891,12 +896,14 @@
 <script src="data/games.js"></script>
 <script src="data/level2.js"></script>
 <script src="data/numbers.js"></script>
+<script src="data/numbers-voice-list.js"></script>
 <script src="data/adult.js"></script>
 <script src="data/names.js"></script>
 <script src="audio/voice-letters.js"></script>
 <script src="audio/voice-harakat.js"></script>
 <script src="audio/voice-words.js"></script>
 <script src="audio/voice-level2.js"></script>
+<script src="audio/voice-numbers.js"></script>
 <script src="js/core-state.js"></script>
 <script src="js/core-audio.js"></script>
 <script src="js/core-ui.js"></script>

@@ -289,6 +289,48 @@
   applyMode(getMode());
 })();
 
+/* ============================================================
+   صدى الأطفال: المعلمة تقول، سكتة، الأطفال يكرروا
+   مفتوح افتراضياً في وضع الأطفال، مقفول في وضع الكبار، وبيتحفظ.
+   ============================================================ */
+(() => {
+  const ECHO_KEY = 'maghamra_echo';
+  function explicit() {
+    try { const v = localStorage.getItem(ECHO_KEY); return v === 'on' || v === 'off'; } catch (_) { return false; }
+  }
+  function getEcho() {
+    try {
+      const v = localStorage.getItem(ECHO_KEY);
+      if (v === 'on') return true;
+      if (v === 'off') return false;
+    } catch (_) {}
+    return (window.HUIMode ? window.HUIMode.get() : 'child') === 'child';
+  }
+  function applyEcho() {
+    const on = getEcho();
+    const b = document.getElementById('btn-echo-toggle');
+    if (b) {
+      b.setAttribute('aria-checked', String(on));
+      const lbl = b.querySelector('[data-echo-label]');
+      if (lbl) lbl.textContent = on ? 'مفعّل' : 'مقفول';
+    }
+  }
+  function setEcho(on) {
+    try { localStorage.setItem(ECHO_KEY, on ? 'on' : 'off'); } catch (_) {}
+    applyEcho();
+  }
+  window.EchoMode = { get: getEcho, set: setEcho, apply: applyEcho };
+  const btn = document.getElementById('btn-echo-toggle');
+  if (btn) btn.addEventListener('click', () => {
+    const next = !getEcho();
+    setEcho(next);
+    try { AudioEngine.play('pop'); } catch (_) {}
+    try { showToast(next ? 'الأطفال بيكرروا بعد المعلمة' : 'المعلمة لوحدها', next ? '👧👦' : '👩‍🏫'); } catch (_) {}
+  });
+  document.addEventListener('lookchange', () => { if (!explicit()) applyEcho(); });
+  applyEcho();
+})();
+
 /* فتح شاشة مباشرة من الرابط، مثال: index.html#numbers */
 (() => {
   const map = { numbers: 'numbers', letters: 'letters', games: 'games', stickers: 'stickers', songs: 'songs', harakat: 'harakat', l2: 'l2' };

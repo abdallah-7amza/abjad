@@ -169,53 +169,8 @@
     }
 
     function speak(text) {
+      // مفيش أي تحويل نص لكلام في المتصفح: كل اللي بيتسمع من التسجيلات المسجلة
       announce(text);
-      if (state.muted) return;
-      ensureCtx();
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-        play('chime');
-        return;
-      }
-      const voice = resolveVoice();
-      if (!voice && !warnedNoArabicVoice) {
-        warnedNoArabicVoice = true;
-        showToast('لا يوجد صوت عربي بالمتصفح — تم تفعيل النغمات الموسيقية 🎵', '🔊');
-      }
-      const myToken = ++speechToken;
-      const wasActive = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-      if (wasActive) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
-      const delayMs = wasActive ? 50 : 0;
-      setTimeout(() => {
-        if (myToken !== speechToken || state.muted) return;
-        try {
-          // Strip Arabic diacritics (tashkeel) so Android/Linux TTS voices don't choke or stay silent
-          const cleanSpeechText = String(text || '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\.\.\./g, '، ');
-          const u = new SpeechSynthesisUtterance(cleanSpeechText);
-          u.lang = voice ? voice.lang : 'ar-EG';
-          if (voice) u.voice = voice;
-          u.rate = 0.85;
-          u.pitch = 1.05;
-          u.volume = 1;
-          u.onstart = () => {
-            if (ctx && masterGain) {
-              masterGain.gain.setTargetAtTime(0.45, ctx.currentTime, 0.03);
-            }
-            clearTimeout(duckTimer);
-            duckTimer = setTimeout(restoreGain, 3500);
-          };
-          u.onend = u.onerror = () => {
-            restoreGain();
-          };
-          window.speechSynthesis.speak(u);
-          // Fallback: if browser silently ignores speak(), play soft note so user gets audio feedback
-          if (!voice) play('pop');
-        } catch (_) {
-          restoreGain();
-          play('pop');
-        }
-      }, delayMs);
     }
 
     const decodedParts = {};
@@ -273,17 +228,18 @@
       if (!info) { if (onDone) setTimeout(onDone, 120); return; }
       const c = ensureCtx();
       if (!c) { if (onDone) setTimeout(onDone, 120); return; }
+      const afterTeacher = withChorusAfter('lnc', letterCh, onDone);
       const run = () => {
         const buf = decodedParts[String(info.p)];
         if (!buf) {
           preloadVoices().then(() => {
             const ready = decodedParts[String(info.p)];
-            if (ready && !state.muted) startSlice(c, ready, info, onDone);
+            if (ready && !state.muted) startSlice(c, ready, info, afterTeacher);
             else if (onDone) onDone();
           });
           return;
         }
-        startSlice(c, buf, info, onDone);
+        startSlice(c, buf, info, afterTeacher);
       };
       if (c.state === 'suspended') {
         c.resume().then(run).catch(() => { if (onDone) onDone(); });
@@ -528,6 +484,8 @@
 
     function playNBWord(word, onDone = null) {
       if (state.muted) { if (onDone) setTimeout(onDone, 180); return; }
+      // تصحيح: الكلمة دي ليها تسجيل جديد في بنك الإصلاحات
+      if (bankHas('nb', word)) { playBankClip('nb', word, onDone); return; }
       const entry = NB_WORDS_MAP[word];
       if (!entry) { if (onDone) setTimeout(onDone, 120); return; }
       const [partIdx, s_t, e_t] = entry;
@@ -588,6 +546,11 @@
     function getVoiceMode() { return activeVoiceMode; }
 
     function playLetterOnlySmart(letterCh, onDone = null) {
+      // أسماء الحروف المصححة (صوت طفل) بتحل محل البنك القديم لو موجودة
+      if (activeVoiceMode === 'child' && bankHas('lnk', letterCh) && !state.muted) {
+        playBankClip('lnk', letterCh, onDone);
+        return;
+      }
       if (activeVoiceMode === 'child' && CHILD_LN_MAP[letterCh] && !state.muted) {
         const c = ensureCtx();
         if (!c) { playLetterOnly(letterCh, onDone); return; }
@@ -631,7 +594,7 @@
       if (harakatNamesBuf) return Promise.resolve(harakatNamesBuf);
       const c = ensureCtx();
       if (!c) return Promise.resolve(null);
-      return c.decodeAudioData(b64ToArrayBuffer(HARAKAT_NAMES_B64)).then(b => { harakatNamesBuf = b; return b; }).catch(() => null);
+      return c.decodeAudioData(base64ToArrayBuffer(HARAKAT_NAMES_B64)).then(b => { harakatNamesBuf = b; return b; }).catch(() => null);
     }
     function playHarakaName(formKey, onDone = null) {
       if (state.muted) { if (onDone) setTimeout(onDone, 160); return; }
@@ -641,7 +604,7 @@
       if (!c) { if (onDone) setTimeout(onDone, 120); return; }
       const run = () => ensureHarakatNames().then(buf => {
         if (!buf || state.muted) { if (onDone) setTimeout(onDone, 120); return; }
-        startSlice(c, buf, { s: ent[0], e: ent[1] }, onDone);
+        startSlice(c, buf, { s: ent[0], e: ent[1] }, withChorusAfter('hk', formKey, onDone));
       });
       if (c.state === 'suspended') c.resume().then(run).catch(() => { if (onDone) onDone(); });
       else run();
@@ -665,13 +628,139 @@
       });
     }
 
+
+    /* ============================================================
+       بنوك صوت الأرقام + صدى الأطفال (تسجيلات بشرية/توليد بشري التوجيه)
+       الملف اللي فيه البنوك: audio/voice-numbers.js
+       ============================================================ */
+    const ECHO_GAP_MS = 1100;   // السكتة اللي الطفل بيقول فيها بنفسه
+
+    function echoOn() {
+      try {
+        const v = localStorage.getItem('maghamra_echo');
+        if (v === 'on') return true;
+        if (v === 'off') return false;
+      } catch (_) {}
+      try { if (window.HUIMode && window.HUIMode.get) return window.HUIMode.get() === 'child'; } catch (_) {}
+      return true;
+    }
+    function setEcho(on) { try { localStorage.setItem('maghamra_echo', on ? 'on' : 'off'); } catch (_) {} }
+
+    const NUM_BANKS = {
+      t:   { b64: () => (typeof NUM_VOICE_B64 !== 'undefined' ? NUM_VOICE_B64 : ''),     map: () => (typeof NUM_VOICE_MAP !== 'undefined' ? NUM_VOICE_MAP : null),     buf: null, p: null },
+      c:   { b64: () => (typeof NUM_CHORUS_B64 !== 'undefined' ? NUM_CHORUS_B64 : ''),   map: () => (typeof NUM_CHORUS_MAP !== 'undefined' ? NUM_CHORUS_MAP : null),   buf: null, p: null },
+      lnk: { b64: () => (typeof LN_KID_B64 !== 'undefined' ? LN_KID_B64 : ''),           map: () => (typeof LN_KID_MAP !== 'undefined' ? LN_KID_MAP : null),           buf: null, p: null },
+      lnc: { b64: () => (typeof LN_CHORUS_B64 !== 'undefined' ? LN_CHORUS_B64 : ''),     map: () => (typeof LN_CHORUS_MAP !== 'undefined' ? LN_CHORUS_MAP : null),     buf: null, p: null },
+      hk:  { b64: () => (typeof HK_KID_B64 !== 'undefined' ? HK_KID_B64 : ''),           map: () => (typeof HK_KID_MAP !== 'undefined' ? HK_KID_MAP : null),           buf: null, p: null },
+      nb:  { b64: () => (typeof NB_FIX_B64 !== 'undefined' ? NB_FIX_B64 : ''),           map: () => (typeof NB_FIX_MAP !== 'undefined' ? NB_FIX_MAP : null),           buf: null, p: null }
+    };
+
+    function bankMap(key) { const b = NUM_BANKS[key]; return b ? b.map() : null; }
+    function bankHas(key, id) {
+      const m = bankMap(key);
+      return !!(m && m[id]);
+    }
+    function bankReady(key) {
+      const b = NUM_BANKS[key];
+      if (!b) return false;
+      const m = b.map();
+      return !!(m && Object.keys(m).length && b.b64());
+    }
+    function ensureBank(key) {
+      const b = NUM_BANKS[key];
+      if (!b || !bankReady(key)) return Promise.resolve(null);
+      if (b.buf) return Promise.resolve(b.buf);
+      if (b.p) return b.p;
+      const c = ensureCtx();
+      if (!c) return Promise.resolve(null);
+      b.p = c.decodeAudioData(base64ToArrayBuffer(b.b64()))
+        .then((buf) => { b.buf = buf; return buf; })
+        .catch((err) => { console.warn('Bank decode error', key, err); return null; });
+      return b.p;
+    }
+
+    let echoSeq = 0;
+    let echoTimer = null;
+    function cancelEcho() {
+      echoSeq++;
+      if (echoTimer) { clearTimeout(echoTimer); echoTimer = null; }
+    }
+
+    function playBankClip(key, id, onDone) {
+      if (state.muted) { if (onDone) setTimeout(onDone, 90); return; }
+      const info = bankHas(key, id) ? bankMap(key)[id] : null;
+      if (!info) { if (onDone) setTimeout(onDone, 60); return; }
+      const c = ensureCtx();
+      if (!c) { if (onDone) setTimeout(onDone, 60); return; }
+      const run = () => {
+        ensureBank(key).then((buf) => {
+          if (!buf || state.muted) { if (onDone) setTimeout(onDone, 60); return; }
+          startSlice(c, buf, { s: info.s, e: info.e }, onDone);
+        });
+      };
+      if (c.state === 'suspended') c.resume().then(run).catch(() => { if (onDone) onDone(); });
+      else run();
+    }
+
+    function playBankSeq(key, ids, onDone, gapMs) {
+      const my = echoSeq;
+      const list = (ids || []).filter((id) => bankHas(key, id));
+      if (!list.length) { if (onDone) setTimeout(onDone, 60); return; }
+      let i = 0;
+      const step = () => {
+        if (my !== echoSeq) return;
+        if (i >= list.length) { if (onDone) onDone(); return; }
+        const id = list[i++];
+        playBankClip(key, id, () => {
+          if (my !== echoSeq) return;
+          echoTimer = setTimeout(step, gapMs == null ? 80 : gapMs);
+        });
+      };
+      ensureBank(key).then(() => { if (my === echoSeq) step(); });
+    }
+
+    // بعد ما المعلمة تقول، الأطفال يكرروا بعد سكتة — لو المفتاح مفتوح والبنك موجود
+    function withChorusAfter(bankKey, id, onDone) {
+      return function () {
+        if (!echoOn() || !bankHas(bankKey, id)) { if (onDone) onDone(); return; }
+        const my = echoSeq;
+        echoTimer = setTimeout(() => {
+          if (my !== echoSeq) return;
+          playBankSeq(bankKey, [id], onDone, 0);
+        }, ECHO_GAP_MS);
+      };
+    }
+
+    function numHasBank() { return bankReady('t'); }
+    function numHasClip(id) { return bankHas('t', id); }
+    function numCancel() { cancelEcho(); cancelSequence(); }
+
+    // ids: مقاطع المعلمة. لو الصدى مفتوح، نفس المقاطع بتتقال بصوت الأطفال بعد سكتة
+    function numSay(ids, onDone = null) {
+      if (state.muted) { if (onDone) setTimeout(onDone, 90); return; }
+      cancelEcho();
+      cancelSequence();
+      const teacher = (ids || []).filter((id) => bankHas('t', id));
+      const chorus = (ids || []).filter((id) => bankHas('c', id));
+      if (!teacher.length) { if (onDone) setTimeout(onDone, 60); return; }
+      const my = echoSeq;
+      playBankSeq('t', teacher, () => {
+        if (my !== echoSeq) return;
+        if (!echoOn() || !chorus.length) { if (onDone) onDone(); return; }
+        echoTimer = setTimeout(() => {
+          if (my !== echoSeq) return;
+          playBankSeq('c', chorus, onDone, 70);
+        }, ECHO_GAP_MS);
+      }, 80);
+    }
+
     // لا صوت آلي: أي نص كان بيتقرأ بالـTTS بيظهر مكتوب على الشاشة بدلاً منه.
     // الصوت المسموع في التطبيق هو التسجيلات البشرية فقط.
     const speakTextOnly = (text) => {
       if (!text) return;
       try { if (typeof showToast === 'function') showToast(text, '💬'); } catch (_) {}
     };
-    return { ensureCtx, setMuted, play, speak: speakTextOnly, playLetterVoice, playLetterOnly: playLetterOnlySmart, playNBWord: playNBWordSmart, playOrder, playHarakat, playHarakaName, playHarakaWithName, playSequence, cancelSequence, preloadVoices, resolveVoice, ensureHarakatPart, setVoiceMode, getVoiceMode };
+    return { ensureCtx, setMuted, play, speak: speakTextOnly, numSay, numCancel, numHasBank, numHasClip, playBankClip, bankHas, setEcho, getEcho: echoOn, withChorusAfter, playLetterVoice, playLetterOnly: playLetterOnlySmart, playNBWord: playNBWordSmart, playOrder, playHarakat, playHarakaName, playHarakaWithName, playSequence, cancelSequence, preloadVoices, resolveVoice, ensureHarakatPart, setVoiceMode, getVoiceMode };
   })();
 
   ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {

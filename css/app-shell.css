@@ -489,3 +489,51 @@ body.mode-adult .home-strip-wrap { background: #F7F4EE; }
 body.mode-adult .strip-tile { background: #F7F4EE; }
 body.mode-adult .app-bar { background: rgba(244,241,234,.97); }
 body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
+
+/* ---------- إخفاء مضمون ----------
+   .num-map/.num-stage بيحددوا display، فقاعدة .hidden من Tailwind (ملف قبل ده)
+   كانت بتخسر. القاعدة دي بتمنع تكرار نفس الغلطة في أي عنصر تاني. */
+.num-map.hidden,
+.num-stage.hidden,
+#games-menu.hidden,
+#game-stage.hidden,
+#screen-numbers.hidden,
+#screen-numbers .hidden { display: none !important; }
+
+/* صور الجمع والطرح */
+.num-add-pic { display: flex; align-items: center; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.num-items.is-group {
+  background: #FFF8EC; border: 2px solid #DFC9AD; border-radius: 14px;
+  padding: 6px 8px; min-height: 44px;
+}
+.num-op { font-size: 26px; font-weight: 800; color: #2E221B; }
+.num-items .is-gone { opacity: .35; text-decoration: line-through; text-decoration-thickness: 3px; }
+.num-sub-note { font-size: 11px; font-weight: 800; color: #6B5A4C; text-align: center; margin-top: 4px; }
+.num-ten { position: relative; display: inline-flex; align-items: flex-end; justify-content: center; }
+.num-ten b { position: absolute; bottom: 2px; font-size: 9px; color: #FFFDF7; font-weight: 800; }
+.num-example {
+  font-size: 12.5px; font-weight: 800; color: #0C4A6E;
+  background: #E0F2FE; border: 2px solid #7DD3FC; border-radius: 12px;
+  padding: 7px 10px; margin-bottom: 8px; text-align: center;
+}
+
+/* ============================================================
+   أرقام أوضح: ٣ / ٤ / ٥ / ٠ كانت متشابهة في الحجم الصغير
+   الخيارات بقت 2x2 والرقم 42px بدل 22px
+   ============================================================ */
+.num-options { grid-template-columns: 1fr 1fr; gap: 14px; }
+.num-options.is-single { grid-template-columns: 1fr; }
+.num-opt {
+  min-height: 88px; padding: 8px 6px;
+  font-size: 42px; line-height: 1.1; font-weight: 800; letter-spacing: 3px;
+}
+.num-q-title.is-eq { font-size: 40px; letter-spacing: 4px; line-height: 1.35; }
+.num-big-num { font-size: 52px; letter-spacing: 3px; }
+.num-group.is-numeral { min-height: 112px; }
+.num-items { font-size: 34px; gap: 8px; }
+.num-op { font-size: 32px; }
+.num-add-pic { gap: 12px; }
+@media (max-width: 360px) {
+  .num-opt { font-size: 36px; min-height: 76px; letter-spacing: 2px; }
+  .num-q-title.is-eq { font-size: 34px; letter-spacing: 3px; }
+}

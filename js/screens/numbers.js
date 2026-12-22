@@ -6,22 +6,92 @@
 'use strict';
 
 const NUM_KEY = 'maghamra_numbers_v1';
-let numProgress = { done: {}, skin: 'child' };
+let numProgress = { done: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(NUM_KEY) || 'null');
   if (saved && typeof saved === 'object') {
     numProgress.done = saved.done && typeof saved.done === 'object' ? saved.done : {};
-    numProgress.skin = saved.skin === 'adult' ? 'adult' : 'child';
   }
 } catch (_) {}
 function numSave() { try { localStorage.setItem(NUM_KEY, JSON.stringify(numProgress)); } catch (_) {} }
 function numIsAdult() {
-  try {
-    if (window.HUIMode) return window.HUIMode.get() === 'adult';
-  } catch (_) {}
-  return numProgress.skin === 'adult';
+  try { if (window.HUIMode) return window.HUIMode.get() === 'adult'; } catch (_) {}
+  return document.body.classList.contains('mode-adult');
 }
 function numCopy() { return NUM_COPY[numIsAdult() ? 'adult' : 'child']; }
+/* ---------- الصوت: تسجيلات من البنك (مفيش أي TTS) ---------- */
+const NUM_PHRASE = {
+  count: 'ask_count', compare: 'ask_compare', compareNum: 'ask_compare_num',
+  numline: 'ask_numline', after: 'ask_after', before: 'ask_before',
+  cubes: 'ask_cubes', cubes2: 'ask_cubes2', word: 'ask_word', opsHint: 'hint_ops',
+  ok: 'fb_ok', no: 'fb_no', done: 'fb_done', retry: 'fb_retry', locked: 'fb_locked',
+  equal: 'fb_equal',
+  okAdult: 'fb_ok_adult', noAdult: 'fb_no_adult', doneAdult: 'fb_done_adult',
+  retryAdult: 'fb_retry_adult', lockedAdult: 'fb_locked_adult', equalAdult: 'fb_equal_adult',
+  plus: 'op_plus', minus: 'op_minus', times: 'op_times', div: 'op_div', equals: 'op_equals'
+};
+function numPhrase(k) {
+  if (numIsAdult() && NUM_PHRASE[k + 'Adult']) return NUM_PHRASE[k + 'Adult'];
+  return NUM_PHRASE[k];
+}
+/* رقم مكتوب → مقاطع البنك: ٠–٢٠، ثم العشرات، ثم التركيب بحرف الوصل */
+function numClipIds(n) {
+  n = Math.round(Number(n));
+  if (!isFinite(n) || n < 0) return [];
+  if (n <= 20) return ['n' + n];
+  if (n < 100) {
+    const u = n % 10, t = n - u;
+    if (u === 0) return [t === 20 ? 'n20' : 't' + t];
+    return ['n' + u, 'and', t === 20 ? 'n20' : 't' + t];
+  }
+  if (n === 100) return ['t100'];
+  if (n < 200) return ['t100', 'and'].concat(numClipIds(n - 100));
+  if (n === 200) return ['h200'];
+  if (n < 300) return ['h200', 'and'].concat(numClipIds(n - 200));
+  return [];
+}
+function numSay(ids, onDone) {
+  const list = (ids || []).filter(Boolean);
+  try {
+    if (window.AudioEngine && AudioEngine.numSay) { AudioEngine.numSay(list, onDone); return; }
+  } catch (_) {}
+  if (onDone) setTimeout(onDone, 60);
+}
+function numSayHasBank() {
+  try { return !!(window.AudioEngine && AudioEngine.numHasBank && AudioEngine.numHasBank()); } catch (_) { return false; }
+}
+/* المعادلة: ٤ + ٣ = ؟  →  [٤، زائد، ٣، يساوي، ٧] */
+function numExprSpeech(expr, total) {
+  const out = [];
+  (expr || []).forEach(part => {
+    if (typeof part === 'number') out.push(...numClipIds(part));
+    else if (part !== '?') out.push(NUM_PHRASE[part]);
+  });
+  out.push(NUM_PHRASE.equals);
+  if (typeof total === 'number') out.push(...numClipIds(total));
+  return out;
+}
+/* اللي الشاشة بتقوله مع كل سؤال — من strings القسم نفسها */
+function numQuestionSpeech(q, s) {
+  const out = [];
+  switch (q.type) {
+    case 'count': out.push(numPhrase('count')); break;
+    case 'compare': out.push(numPhrase('compare')); break;
+    case 'compareNum': out.push(numPhrase('compareNum')); break;
+    case 'numline': out.push(numPhrase('numline')); break;
+    case 'before': out.push(numPhrase(q.after ? 'after' : 'before'), ...numClipIds(q.spoken)); break;
+    case 'teen': out.push(numPhrase('cubes')); break;
+    case 'tens': out.push(numPhrase('cubes2')); break;
+    case 'word': out.push(numPhrase('word')); break;
+    case 'ops': out.push(...numExprSpeech(q.expr, q.total), numPhrase('opsHint')); break;
+    case 'missing': out.push(...numExprSpeech(q.expr, q.total)); break;
+    default: out.push(...numExprSpeech(q.expr, q.total));
+  }
+  return out;
+}
+
+
+
 function numLevelUnlocked(idx) {
   if (numIsAdult()) return true;                 // الكبير مش هيعدّ من الأول
   if (idx === 0) return true;
@@ -59,7 +129,7 @@ function renderNumbersScreen() {
       </span>
       <span class="num-level-go">${unlocked ? '›' : '🔒'}</span>`;
     b.addEventListener('click', () => {
-      if (!unlocked) { showToast(numCopy().locked, '🔒'); return; }
+      if (!unlocked) { showToast(numCopy().locked, '🔒'); numSay([numPhrase('locked')]); return; }
       AudioEngine.play('pop');
       startNumLevel(idx);
     });
@@ -80,9 +150,20 @@ function numOptions(answer, spread, lo) {
   while (set.size < 4) set.add(answer + set.size * 3 + 1);
   return numShuffle([...set]);
 }
-function numItems(n, emoji) {
-  if (numIsAdult()) return `<div class="num-items">${Array.from({ length: n }, () => '<span class="num-counter">●</span>').join('')}</div>`;
-  return `<div class="num-items">${Array.from({ length: n }, () => `<span>${emoji}</span>`).join('')}</div>`;
+function numItems(n, emoji, cls) {
+  const one = numIsAdult() ? '<span class="num-counter">●</span>' : `<span>${emoji}</span>`;
+  return `<div class="num-items${cls ? ' ' + cls : ''}">${Array.from({ length: n }, () => one).join('')}</div>`;
+}
+/* مجموعتان واضحتان للجمع: ٢ تفاح + ٣ تفاح، مش خمسة مع بعض */
+function numAddPicture(a, b, emoji) {
+  return `<div class="num-add-pic">${numItems(a, emoji, 'is-group')}<span class="num-op">+</span>${numItems(b, emoji, 'is-group')}</div>`;
+}
+/* الطرح: العناصر المطروحة مشطوبة وواضحة */
+function numSubPicture(a, b, emoji) {
+  const one = n => numIsAdult() ? '<span class="num-counter">●</span>' : `<span>${emoji}</span>`;
+  const kept = Array.from({ length: a - b }, () => one()).join('');
+  const gone = Array.from({ length: b }, () => `<span class="is-gone">${numIsAdult() ? '●' : emoji}</span>`).join('');
+  return `<div class="num-items is-group">${kept}${gone}</div><div class="num-sub-note">المَشْطُوبُ هُوَ الَّذِي طَرَحْنَاه</div>`;
 }
 
 function makeNumQuestion(lv) {
@@ -98,7 +179,9 @@ function makeNumQuestion(lv) {
     const equalChance = Math.random() < 0.25;
     const a = numRnd(lo, hi);
     const b = equalChance ? a : (() => { let v = a; while (v === a) v = numRnd(lo, hi); return v; })();
-    return { type, ask: 'أَيُّهُمَا أَكْثَر؟', groups: [a, b], emoji: em, answer: a === b ? 'equal' : Math.max(a, b), equal: a === b };
+    const fewer = Math.random() < 0.5;
+    return { type, ask: fewer ? 'أَيُّهُمَا أَقَلّ؟' : 'أَيُّهُمَا أَكْثَر؟', groups: [a, b], emoji: em, fewer,
+             answer: a === b ? 'equal' : (fewer ? Math.min(a, b) : Math.max(a, b)), equal: a === b };
   }
   if (type === 'compareNum') {
     const equalChance = Math.random() < 0.25;
@@ -113,19 +196,19 @@ function makeNumQuestion(lv) {
   if (type === 'before') {
     const n = numRnd(2, 10);
     const after = Math.random() < 0.5;
-    return { type, ask: after ? `مَا الْعَدَدُ الَّذِي بَعْدَ ${ar(n)}؟` : `مَا الْعَدَدُ الَّذِي قَبْلَ ${ar(n)}؟`, answer: after ? n + 1 : n - 1, options: numOptions(after ? n + 1 : n - 1, 2, 0) };
+    return { type, ask: after ? `مَا الْعَدَدُ الَّذِي بَعْدَ ${ar(n)}؟` : `مَا الْعَدَدُ الَّذِي قَبْلَ ${ar(n)}؟`, answer: after ? n + 1 : n - 1, options: numOptions(after ? n + 1 : n - 1, 2, 0), spoken: n, after };
   }
   if (type === 'add') {
     const a = numRnd(lo, Math.max(lo, Math.floor(hi / 2)));
     const b = numRnd(lo, Math.max(lo, Math.min(hi - a, hi)));
     const ans = a + b;
-    return { type, ask: `${ar(a)} + ${ar(b)} = ؟`, body: ans <= 20 ? numItems(a, em) + numItems(b, em) : '', answer: ans, options: numOptions(ans, 3, 1) };
+    return { type, ask: `${ar(a)} + ${ar(b)} = ؟`, body: ans <= 20 ? numAddPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'plus', b], total: ans, options: numOptions(ans, 3, 1) };
   }
   if (type === 'sub') {
     const a = numRnd(Math.max(lo, 2), hi);
     const b = numRnd(1, Math.max(1, a - 1));
     const ans = a - b;
-    return { type, ask: `${ar(a)} − ${ar(b)} = ؟`, body: a <= 20 ? numItems(a, em) : '', answer: ans, options: numOptions(ans, 3, 0) };
+    return { type, ask: `${ar(a)} − ${ar(b)} = ؟`, body: a <= 20 ? numSubPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'minus', b], total: ans, options: numOptions(ans, 3, 0) };
   }
   if (type === 'teen') {
     const ones = numRnd(1, 9);
@@ -137,40 +220,69 @@ function makeNumQuestion(lv) {
     const minus = Math.random() < 0.5;
     if (minus) {
       const ans = total - a;
-      return { type, ask: `${ar(total)} − ${ar(a)} = ؟`, answer: ans, options: numOptions(ans, 2, 0) };
+      return { type, ask: `${ar(total)} − ${ar(a)} = ؟`, answer: ans, expr: [total, 'minus', a], total: ans, options: numOptions(ans, 2, 0) };
     }
     const ans = total - a;
-    return { type, ask: `${ar(a)} + ؟ = ${ar(total)}`, answer: ans, options: numOptions(ans, 2, 1) };
+    return { type, ask: `${ar(a)} + ؟ = ${ar(total)}`, answer: ans, expr: [a, 'plus', '?'], total, options: numOptions(ans, 2, 1) };
   }
   if (type === 'tens') {
     const tens = numRnd(1, 9), ones = numRnd(0, 9);
-    return { type, ask: 'كَمْ عَدَدُ هَذِهِ الْمَكَعَّبَات؟', body: `<div class="num-blocks">${Array.from({ length: tens }, () => '<span class="num-ten"></span>').join('')}${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div>`, answer: tens * 10 + ones, options: numOptions(tens * 10 + ones, 11, 1) };
+    return { type, ask: 'كَمْ عَدَدُ هَذِهِ الْمَكَعَّبَات؟', body: `<div class="num-blocks">${Array.from({ length: tens }, () => '<span class="num-ten"><b>١٠</b></span>').join('')}${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div><div class="num-sub-note">كُلُّ عَمُودٍ = عَشَرَة</div>`, answer: tens * 10 + ones, options: numOptions(tens * 10 + ones, 11, 1) };
   }
   if (type === 'mul') {
     const a = numRnd(2, lv.range[1]), b = numRnd(2, 5);
-    return { type, ask: `${ar(a)} × ${ar(b)} = ؟`, body: `<div class="num-groups">${Array.from({ length: a }, () => `<div class="num-row">${Array.from({ length: b }, () => '<span class="num-dot"></span>').join('')}</div>`).join('')}</div>`, answer: a * b, options: numOptions(a * b, 4, 1) };
+    return { type, ask: `${ar(a)} × ${ar(b)} = ؟`, body: `<div class="num-groups">${Array.from({ length: a }, () => `<div class="num-row">${Array.from({ length: b }, () => '<span class="num-dot"></span>').join('')}</div>`).join('')}</div>`, answer: a * b, expr: [a, 'times', b], total: a * b, options: numOptions(a * b, 4, 1) };
   }
   if (type === 'word') {
-    const p = NUM_WORD_PROBLEMS[numRnd(0, NUM_WORD_PROBLEMS.length - 1)];
-    let ans = 0;
-    if (p.op === '+') ans = p.a + p.b;
-    else if (p.op === '-') ans = p.a - p.b;
-    else if (p.op === '*') ans = p.a * p.b;
-    else ans = Math.round(p.a / p.b);
-    return { type, ask: 'اِقْرَأِ الْمَسْأَلَة', body: `<div class="num-word">${p.text}</div>`, answer: ans, options: numOptions(ans, Math.max(3, Math.round(ans * 0.2)), 0) };
+    // المسألة لازم تكون دقيقة: في القسمة بنختار المقسوم عليه والناتج والمقسوم = حاصل ضربهما،
+    // وفي الطرح لازم المطروح أصغر، وإلا منعرضش المسألة أصلاً
+    let p = null, ans = 0;
+    for (let tries = 0; tries < 30; tries++) {
+      const cand = Object.assign({}, NUM_WORD_PROBLEMS[numRnd(0, NUM_WORD_PROBLEMS.length - 1)]);
+      if (cand.op === '/') {
+        cand.b = numRnd(2, 9);
+        ans = numRnd(2, 9);
+        cand.a = cand.b * ans;
+        cand.text = (cand.tpl || '').replace('{a}', ar(cand.a)).replace('{b}', ar(cand.b));
+        if (!cand.text || cand.a % cand.b !== 0) continue;
+      } else if (cand.op === '-') {
+        if (!(cand.a > cand.b)) continue;
+        ans = cand.a - cand.b;
+      } else if (cand.op === '*') {
+        ans = cand.a * cand.b;
+      } else {
+        ans = cand.a + cand.b;
+      }
+      p = cand;
+      break;
+    }
+    if (!p) return { type, ask: '\u0627\u0650\u0642\u0652\u0631\u064e\u0623\u0650 \u0627\u0644\u0652\u0645\u064e\u0633\u0652\u0623\u064e\u0644\u064e\u0629', body: '', answer: 0, options: numOptions(0, 3, 0) };
+    return { type, ask: '\u0627\u0650\u0642\u0652\u0631\u064e\u0623\u0650 \u0627\u0644\u0652\u0645\u064e\u0633\u0652\u0623\u064e\u0644\u064e\u0629', body: `<div class="num-word">${p.text}</div>`, answer: ans, _p: p, options: numOptions(ans, Math.max(3, Math.round(ans * 0.2)), 0) };
   }
   if (type === 'ops') {
     const a = numRnd(2, 9), b = numRnd(2, 9), c = numRnd(2, 6);
     const ans = a + b * c;
-    return { type, ask: `${ar(a)} + ${ar(b)} × ${ar(c)} = ؟`, body: '<div class="num-hint">الضَّرْبُ قَبْلَ الْجَمْع</div>', answer: ans, options: numOptions(ans, 6, 1) };
+    return { type, ask: `${ar(a)} + ${ar(b)} × ${ar(c)} = ؟`, body: '<div class="num-hint">الضَّرْبُ قَبْلَ الْجَمْع</div>', answer: ans, expr: [a, 'plus', b, 'times', c], total: ans, options: numOptions(ans, 6, 1) };
   }
   // div
   const b = numRnd(2, 9);
   const ans = numRnd(2, 12);
-  return { type: 'div', ask: `${ar(b * ans)} ÷ ${ar(b)} = ؟`, answer: ans, options: numOptions(ans, 3, 1) };
+  return { type: 'div', ask: `${ar(b * ans)} ÷ ${ar(b)} = ؟`, answer: ans, _a: b * ans, _b: b, expr: [b * ans, 'div', b], total: ans, options: numOptions(ans, 3, 1) };
 }
 
 /* ---------- المسرح ---------- */
+/* زر «اسمع تاني» — الطفل اللي مايقراش يسمع السؤال براحته */
+function hearNumQuestion() {
+  if (!numSession || !numSession.q) return;
+  try { AudioEngine.play('pop'); } catch (_) {}
+  numSay(numQuestionSpeech(numSession.q, null));
+}
+function bindNumHear(root) {
+  const btn = (root || document).querySelector('#num-hear');
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
+  btn.addEventListener('click', hearNumQuestion);
+}
 function buildNumStageShell() {
   const stage = document.getElementById('num-stage');
   if (!stage) return;
@@ -178,21 +290,26 @@ function buildNumStageShell() {
     <div class="num-stage-head">
       <button type="button" class="num-btn" id="num-exit">→ المستويات</button>
       <span id="num-progress" class="num-progress"></span>
+      <button type="button" class="num-btn" id="num-hear">🔊 اسمع تاني</button>
     </div>
     <h3 id="num-q-title" class="num-q-title"></h3>
     <div id="num-q-body" class="num-q-body"></div>
     <div id="num-feedback" class="num-feedback" role="status" aria-live="polite"></div>
     <div id="num-options" class="num-options"></div>`;
   stage.querySelector('#num-exit').addEventListener('click', () => renderNumbersScreen());
+  bindNumHear(stage);
 }
 
 function startNumLevel(idx) {
   const lv = NUM_LADDER[idx];
+  if (!lv) return;
   numSession = { idx, lv, round: 0, right: 0 };
-  document.getElementById('num-map').classList.add('hidden');
+  const map = document.getElementById('num-map');
+  if (map) map.classList.add('hidden');
   const stage = document.getElementById('num-stage');
+  if (!stage) return;
   stage.classList.remove('hidden');
-  if (!document.getElementById('num-progress')) buildNumStageShell();   // لو الشاشة اتغيّرت
+  buildNumStageShell();          // دايماً: الشاشة ممكن تكون اتغيّرت (شاشة إنهاء/تبويب تاني)
   nextNumRound();
 }
 
@@ -201,17 +318,21 @@ function nextNumRound() {
   if (!s) return;
   if (s.round >= s.lv.rounds) return finishNumLevel();
   s.round++;
+  if (!document.getElementById('num-q-title')) buildNumStageShell();
   const q = makeNumQuestion(s.lv);
   s.q = q;
+  if (s.lv.example && s.round === 1) q.body = `<div class="num-example">${s.lv.example}</div>` + (q.body || '');
   const body = document.getElementById('num-q-body');
   const opts = document.getElementById('num-options');
   const title = document.getElementById('num-q-title');
   title.textContent = q.ask;
   title.classList.toggle('is-small', q.type === 'word');
+  title.classList.toggle('is-eq', ['add', 'sub', 'mul', 'div', 'ops', 'missing'].indexOf(q.type) >= 0);
   document.getElementById('num-progress').textContent = `${numCopy().progress} ${ar(s.round)} / ${ar(s.lv.rounds)}`;
   document.getElementById('num-feedback').textContent = '';
   opts.innerHTML = '';
   body.innerHTML = q.body || '';
+  numSay(numQuestionSpeech(q, s));
 
   if (q.type === 'compare' || q.type === 'compareNum') {
     const isNum = q.type === 'compareNum';
@@ -221,13 +342,13 @@ function nextNumRound() {
       </button>`).join('') : ''}</div>`;
     body.querySelectorAll('.num-group').forEach(el => el.addEventListener('click', () => {
       const val = (q.groups || q.nums)[+el.dataset.g];
-      answerNum(q.equal ? false : val === q.answer, el, q);
+      answerNum(q.equal ? false : val === q.answer, el, q, val);
     }));
     const eq = document.createElement('button');
     eq.type = 'button';
     eq.className = 'num-equal';
     eq.textContent = numCopy().equal;
-    eq.addEventListener('click', () => answerNum(q.equal, eq, q));
+    eq.addEventListener('click', () => answerNum(q.equal, eq, q, 'equal'));
     opts.appendChild(eq);
     opts.classList.add('is-single');
     return;
@@ -241,13 +362,13 @@ function nextNumRound() {
     b.type = 'button';
     b.className = 'num-opt';
     b.textContent = ar(v);
-    b.addEventListener('click', () => answerNum(v === q.answer, b, q));
+    b.addEventListener('click', () => answerNum(v === q.answer, b, q, v));
     opts.appendChild(b);
   });
 }
 
 /* محاولة واحدة لكل سؤال: الغلط بيتحسب غلط، والبنتقل بعدها */
-function answerNum(ok, el, q) {
+function answerNum(ok, el, q, chosen) {
   const s = numSession;
   if (!s) return;
   const fb = document.getElementById('num-feedback');
@@ -269,7 +390,14 @@ function answerNum(ok, el, q) {
     });
   }
   const mine = s;
-  setTimeout(() => { if (numSession === mine) nextNumRound(); }, ok ? 700 : 1300);
+  const said = [];
+  if (chosen === 'equal') said.push(numPhrase('equal'));
+  else if (typeof chosen === 'number') said.push(...numClipIds(chosen));
+  said.push(numPhrase(ok ? 'ok' : 'no'));
+  if (!ok && typeof q.answer === 'number') said.push(...numClipIds(q.answer));
+  const advance = (delay) => setTimeout(() => { if (numSession === mine) nextNumRound(); }, delay);
+  if (numSayHasBank()) numSay(said, () => advance(280));
+  else advance(ok ? 700 : 1300);
 }
 
 function finishNumLevel() {
@@ -280,6 +408,7 @@ function finishNumLevel() {
   const passed = score >= minScore;
   if (passed) { numProgress.done[lv.id] = true; numSave(); }
   AudioEngine.play(passed ? 'fanfare' : 'pop');
+  numSay([numPhrase(passed ? 'done' : 'retry')]);
   const stage = document.getElementById('num-stage');
   stage.innerHTML = `
     <div class="num-done">
@@ -294,15 +423,13 @@ function finishNumLevel() {
   document.getElementById('num-back-map').addEventListener('click', () => { buildNumStageShell(); renderNumbersScreen(); });
   document.getElementById('num-again').addEventListener('click', () => { buildNumStageShell(); startNumLevel(s.idx); });
   numSession = null;
-  if (passed && !numIsAdult()) { try { awardStar(null, null, 'أَحْسَنْتَ فِي الْأَرْقَام! +1 ⭐'); } catch (_) {} }
+  if (passed && !numIsAdult()) { try { awardStar(null, null, '', { quiet: true }); } catch (_) {} }
 }
 
 /* ---------- وضع العرض ---------- */
 function toggleNumSkin() {
   const next = numIsAdult() ? 'child' : 'adult';
-  if (window.HUIMode) window.HUIMode.set(next);
-  numProgress.skin = next;
-  numSave();
+  if (window.HUIMode) window.HUIMode.set(next);   // المفتاح الوحيد للتطبيق
   AudioEngine.play('pop');
   buildNumStageShell();
   renderNumbersScreen();

@@ -56,6 +56,7 @@
     }
     saveState();
     updateHUD();
+    if (opts && opts.quiet) return;   // نجمة هادئة: بلا احتفال ولا صوت ولا توست (قسم الأرقام)
     if (newGift || !(opts && opts.skipConfetti)) triggerConfetti(newGift ? 65 : 28);
     AudioEngine.play(newGift ? 'fanfare' : 'chime');
     showToast(newGift ? '🎁 فُتِحَتْ هَدِيَّةٌ فِي الأَلْبُومِ!' : (msg || 'أَحْسَنْتَ يَا بَطَلُ! +1 ⭐'), newGift ? '🎁' : '⭐');

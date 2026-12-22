@@ -1,10 +1,8 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v3';
+const CACHE = 'maghamra-v6';
 const ASSETS = [
-  "./README_ADULT_GAMES.txt",
-  "./README_AR.txt",
   "./assets/fonts/baloo-arabic.woff2",
   "./assets/fonts/baloo-latin.woff2",
   "./assets/icons/apple-touch-icon.png",
@@ -29,7 +27,6 @@ const ASSETS = [
   "./assets/thumbs/WKQWMOaAZLs.jpg",
   "./assets/thumbs/ZioWHsqIykY.jpg",
   "./assets/thumbs/ZnnPhPAWxg4.jpg",
-  "./assets/thumbs/_3J4UHk-xXk.jpg",
   "./assets/thumbs/cZaKFTsUOEM.jpg",
   "./assets/thumbs/fXvhdH1U9EY.jpg",
   "./assets/thumbs/gCfpfFcdDBI.jpg",
@@ -46,6 +43,7 @@ const ASSETS = [
   "./audio/voice-harakat.js",
   "./audio/voice-letters.js",
   "./audio/voice-level2.js",
+  "./audio/voice-numbers.js",
   "./audio/voice-words.js",
   "./css/adult-games.css",
   "./css/app-shell.css",
@@ -60,6 +58,7 @@ const ASSETS = [
   "./data/harakat.js",
   "./data/level2.js",
   "./data/names.js",
+  "./data/numbers-voice-list.js",
   "./data/numbers.js",
   "./index.html",
   "./js/app-shell.js",
