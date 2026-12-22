@@ -34,7 +34,7 @@
     const btn = document.getElementById('btn-trace-clip');
     if (!btn) return;
     if (traceClipInside) {
-      btn.textContent = '🔒 داخل الحرف: مُفعَّل';
+      btn.textContent = '✂️ داخل الحرف: مُفعَّل';
       btn.style.setProperty('--btn-bg', '#E3F5E8');
       btn.style.setProperty('--btn-lip', '#74B586');
     } else {

@@ -16,7 +16,8 @@
   const l2SaveCurr = () => localStorage.setItem(L2_CURR_KEY, JSON.stringify(l2CurrState));
 
   const l2FlatLessons = () => L2_CURRICULUM.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title })));
-  const l2IsLessonUnlocked = (flat, idx) => l2CurrState.freeMode || idx === 0 || !!l2CurrState.done[flat[idx - 1].id];
+  /* مفيش أقفال: كل الدروس مفتوحة من أول مرة */
+  const l2IsLessonUnlocked = () => true;
 
   function l2Shuffle(arr) {
     const a = arr.slice();
@@ -391,7 +392,6 @@
       <div dir="rtl" class="text-right">
         <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
           <span class="font-black text-[#1F2937] text-lg">🗺️ خَرِيطَةُ الْمَنْهَجِ الْمُرَتَّبِ</span>
-          <button id="l2c-free-toggle" type="button" class="l2t-speed-pill ${l2CurrState.freeMode ? 'active' : ''}">${l2CurrState.freeMode ? '🔓 فتح حر: مفعّل' : '🔒 التسلسل: مفعّل'}</button>
         </div>
         <div class="rounded-2xl bg-[#FFFBF2] border border-[#E5D9C3] p-3 mb-3">
           <div class="flex justify-between text-xs font-extrabold text-[#374151] mb-1.5">

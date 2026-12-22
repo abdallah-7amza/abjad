@@ -40,12 +40,12 @@
           AudioEngine.playLetterVoice(stk.letter);
         });
       } else {
-        card.style.opacity = '0.45';
+        card.style.opacity = '0.7';
         card.style.borderStyle = 'dashed';
-        card.innerHTML = `<span class="text-5xl grayscale">🔒</span><span class="text-sm font-bold mt-1 text-[#5C4B3F]">حرف ${stk.letter}</span>`;
+        card.innerHTML = `<span class="text-5xl font-extrabold text-[#CDBFA9]">${stk.letter}</span><span class="text-sm font-bold mt-1 text-[#5C4B3F]">حرف ${stk.letter}</span>`;
         card.addEventListener('click', () => {
           AudioEngine.play('boing');
-          showToast('اِجْمَعْ ثَلَاثَ نُجُومٍ لِتَفْتَحَ هَذَا الْمُلْصَق', '🎁');
+          showToast('لِسَّه فَاضِي — بِنْجَمَّعْ النُّجُوم ونِحُطُّه هِنَا', '✨');
         });
       }
       grid.appendChild(card);
