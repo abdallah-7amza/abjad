@@ -62,7 +62,8 @@ const NUM_VOICE_ITEMS = [
   { id: 'and', group: 'link', text: 'وَ', hint: 'حرف واحد قصير — الواو بس' },
 
   /* ---------- سطور الأسئلة (من strings الكود) ---------- */
-  { id: 'ask_count', group: 'ask', text: 'كَمْ عَدَدُ هَؤُلَاءِ؟', hint: 'سؤال العدّ' },
+  { id: 'ask_count', group: 'ask', text: 'كَمْ عَدَدُ هَؤُلَاءِ؟', hint: 'سؤال العدّ — للناس بس، مش مستخدم دلوقتي' },
+  { id: 'ask_count2', group: 'ask', text: 'كَمْ عَدَدُ هَذِهِ؟', hint: 'سؤال العدّ المستخدم في الشاشة' },
   { id: 'ask_compare', group: 'ask', text: 'أَيُّهُمَا أَكْثَر؟', hint: 'مقارنة مجموعتين' },
   { id: 'ask_compare_num', group: 'ask', text: 'أَيُّ الرَّقَمَيْنِ أَكْبَر؟', hint: 'مقارنة رقمين' },
   { id: 'ask_numline', group: 'ask', text: 'أَيُّ عَدَدٍ عِنْدَ الْعَلَامَة؟', hint: 'خط الأعداد' },

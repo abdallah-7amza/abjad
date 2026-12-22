@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v6';
+const CACHE = 'maghamra-v7';
 const ASSETS = [
   "./assets/fonts/baloo-arabic.woff2",
   "./assets/fonts/baloo-latin.woff2",
@@ -43,7 +43,7 @@ const ASSETS = [
   "./audio/voice-harakat.js",
   "./audio/voice-letters.js",
   "./audio/voice-level2.js",
-  "./audio/voice-numbers.js",
+  "./audio/voice-numbers.js?v=8b223c2851",
   "./audio/voice-words.js",
   "./css/adult-games.css",
   "./css/app-shell.css",

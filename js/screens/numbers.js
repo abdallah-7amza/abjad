@@ -21,7 +21,7 @@ function numIsAdult() {
 function numCopy() { return NUM_COPY[numIsAdult() ? 'adult' : 'child']; }
 /* ---------- الصوت: تسجيلات من البنك (مفيش أي TTS) ---------- */
 const NUM_PHRASE = {
-  count: 'ask_count', compare: 'ask_compare', compareNum: 'ask_compare_num',
+  count: 'ask_count2', compare: 'ask_compare', compareNum: 'ask_compare_num',
   numline: 'ask_numline', after: 'ask_after', before: 'ask_before',
   cubes: 'ask_cubes', cubes2: 'ask_cubes2', word: 'ask_word', opsHint: 'hint_ops',
   ok: 'fb_ok', no: 'fb_no', done: 'fb_done', retry: 'fb_retry', locked: 'fb_locked',
@@ -50,15 +50,22 @@ function numClipIds(n) {
   if (n < 300) return ['h200', 'and'].concat(numClipIds(n - 200));
   return [];
 }
+/* محرك الصوت معرّف بـconst في سكربت عادي: موجود كاسم، مش خاصية على window.
+   أي اختبار على window.AudioEngine بيرجع undefined ويسكت الصوت من غير أي خطأ. */
+function audioEngine() {
+  try { if (typeof AudioEngine !== 'undefined' && AudioEngine) return AudioEngine; } catch (_) {}
+  try { if (typeof window !== 'undefined' && window.AudioEngine) return window.AudioEngine; } catch (_) {}
+  return null;
+}
 function numSay(ids, onDone) {
   const list = (ids || []).filter(Boolean);
-  try {
-    if (window.AudioEngine && AudioEngine.numSay) { AudioEngine.numSay(list, onDone); return; }
-  } catch (_) {}
+  const eng = audioEngine();
+  if (eng && eng.numSay) { eng.numSay(list, onDone); return; }
   if (onDone) setTimeout(onDone, 60);
 }
 function numSayHasBank() {
-  try { return !!(window.AudioEngine && AudioEngine.numHasBank && AudioEngine.numHasBank()); } catch (_) { return false; }
+  const eng = audioEngine();
+  try { return !!(eng && eng.numHasBank && eng.numHasBank()); } catch (_) { return false; }
 }
 /* المعادلة: ٤ + ٣ = ؟  →  [٤، زائد، ٣، يساوي، ٧] */
 function numExprSpeech(expr, total) {
@@ -173,7 +180,7 @@ function makeNumQuestion(lv) {
 
   if (type === 'count') {
     const n = numRnd(lo, Math.min(hi, 10));
-    return { type, ask: 'كَمْ عَدَدُ هَؤُلَاءِ؟', body: numItems(n, em), answer: n, options: numOptions(n, 2, 1) };
+    return { type, ask: 'كَمْ عَدَدُ هَذِهِ؟', body: numItems(n, em), answer: n, options: numOptions(n, 2, 1) };
   }
   if (type === 'compare') {
     const equalChance = Math.random() < 0.25;
@@ -215,15 +222,16 @@ function makeNumQuestion(lv) {
     return { type, ask: 'كَمْ عَدَدُ الْمَكَعَّبَات؟', body: `<div class="num-blocks"><span class="num-ten"></span>${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div>`, answer: 10 + ones, options: numOptions(10 + ones, 3, 1) };
   }
   if (type === 'missing') {
+    // المستوى ده مش طرح: لازم معامل مخفي والناتج ظاهر
     const total = numRnd(5, 10);
     const a = numRnd(1, total - 1);
-    const minus = Math.random() < 0.5;
-    if (minus) {
-      const ans = total - a;
-      return { type, ask: `${ar(total)} − ${ar(a)} = ؟`, answer: ans, expr: [total, 'minus', a], total: ans, options: numOptions(ans, 2, 0) };
+    const b = total - a;
+    if (Math.random() < 0.5) {
+      // أ + ؟ = المجموع
+      return { type, ask: `${ar(a)} + ؟ = ${ar(total)}`, answer: b, expr: [a, 'plus', '?'], total, options: numOptions(b, 2, 1) };
     }
-    const ans = total - a;
-    return { type, ask: `${ar(a)} + ؟ = ${ar(total)}`, answer: ans, expr: [a, 'plus', '?'], total, options: numOptions(ans, 2, 1) };
+    // المجموع − ؟ = ب
+    return { type, ask: `${ar(total)} − ؟ = ${ar(b)}`, answer: a, expr: [total, 'minus', '?'], total: b, options: numOptions(a, 2, 0) };
   }
   if (type === 'tens') {
     const tens = numRnd(1, 9), ones = numRnd(0, 9);
@@ -390,9 +398,10 @@ function answerNum(ok, el, q, chosen) {
     });
   }
   const mine = s;
+  // الصدى بيكرر الإجابة الصح بس — مينفعش يردد الرقم الغلط اللي الطفل داس عليه
   const said = [];
-  if (chosen === 'equal') said.push(numPhrase('equal'));
-  else if (typeof chosen === 'number') said.push(...numClipIds(chosen));
+  if (ok && chosen === 'equal') said.push(numPhrase('equal'));
+  if (ok && typeof q.answer === 'number') said.push(...numClipIds(q.answer));
   said.push(numPhrase(ok ? 'ok' : 'no'));
   if (!ok && typeof q.answer === 'number') said.push(...numClipIds(q.answer));
   const advance = (delay) => setTimeout(() => { if (numSession === mine) nextNumRound(); }, delay);
