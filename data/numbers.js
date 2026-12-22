@@ -111,6 +111,32 @@ const NUM_LADDER = [
   }
 ];
 
+
+/* ---------- ترتيب المستويات على الشاشة: مجموعات + سطر واحد بالمصري ---------- */
+const NUM_GROUPS = [
+  { key: 'count', title: 'العدّ' },
+  { key: 'calc', title: 'الجمع والطرح' },
+  { key: 'big', title: 'أرقام أكبر' },
+  { key: 'pro', title: 'للكبار' }
+];
+
+const NUM_LEVEL_TEXT = {
+  count5:  { group: 'count', line: 'يعدّ التفاح والنجوم من ١ لـ ٥' },
+  count10: { group: 'count', line: 'يعدّ لحد ١٠ ويوصّل الرقم بالعدد' },
+  more:    { group: 'count', line: 'يقول مين أكتر ومين أقلّ، ولما يبقوا زي بعض' },
+  numline: { group: 'count', line: 'يلاقي الرقم على الخط، واللي قبله واللي بعده' },
+  add10:   { group: 'calc', line: 'يجمع مجموعتين ويطلّع الناتج' },
+  sub10:   { group: 'calc', line: 'يشيل من المجموعة ويعدّ اللي فَضَل' },
+  teens:   { group: 'calc', line: 'يفهم إن ١٤ = عشرة و٤' },
+  missing: { group: 'calc', line: 'يكمّل ٧ + ؟ = ١٠' },
+  tens:    { group: 'big', line: 'يفهم إن ٣٤ = ٣ عشرات و٤ آحاد' },
+  add100:  { group: 'big', line: 'يجمع ويطرح أرقام من خانتين في دماغه' },
+  mul:     { group: 'big', line: 'يفهم ٣ × ٤ يعني ٣ مجموعات فيهم ٤' },
+  div:     { group: 'pro', line: 'يقسم من غير باقي ويحسب بسرعة' },
+  words:   { group: 'pro', line: 'يقرا مسألة مكتوبة ويحلها بالترتيب الصح' }
+};
+NUM_LADDER.forEach(lv => { const m = NUM_LEVEL_TEXT[lv.id]; if (m) { lv.group = m.group; lv.line = m.line; } });
+
 /* بنك المسائل الكلامية: عدّله زي ما تحب. answer محسوب تلقائياً لو سيبته فاضي. */
 const NUM_WORD_PROBLEMS = [
   { text: 'مَعَ أَحْمَدَ ٢٤ قلماً، أَعْطَى ٩ أَقْلَامٍ لِصَدِيقِهِ. كَمْ قلماً بَقِيَ مَعَهُ؟', a: 24, b: 9, op: '-' },

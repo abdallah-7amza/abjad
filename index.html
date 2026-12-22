@@ -123,40 +123,38 @@
       <div id="home-letter-strip" class="home-strip" aria-label="حالة الحروف"></div>
     </div>
 
-    <!-- أقسام اللعبة -->
+    <!-- أقسام اللعبة: أربعة رئيسية والباقي تحتها -->
     <div class="home-tiles">
-      <button id="nav-letters" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#1E7091;--btn-lip:#134E67;--btn-ink:#FFFDF7;">
+      <button id="nav-letters" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#1E7091;--btn-lip:#134E67;--btn-ink:#FFFDF7;">
           <span class="text-5xl leading-none" aria-hidden="true">أ ب ت</span>
-          <span>تَعَلَّمِ الْحُرُوفَ</span>
+          <span>الحروف</span>
         </button>
-      <button id="nav-games" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#E87A1E;--btn-lip:#B55609;--btn-ink:#FFFDF7;">
+      <button id="nav-numbers" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">١٢٣</span>
+          <span>الأرقام والحساب</span>
+        </button>
+      <button id="nav-games" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#E87A1E;--btn-lip:#B55609;--btn-ink:#FFFDF7;">
           <span class="text-5xl leading-none" aria-hidden="true">🎮</span>
-          <span>هَيَّا نَلْعَبْ</span>
+          <span>الألعاب</span>
         </button>
-      <button id="nav-songs" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
-          <span class="text-5xl leading-none" aria-hidden="true">📺</span>
-          <span>أَغَانِي الْحُرُوفِ</span>
-        </button>
-      <button id="nav-stickers" type="button" class="sb-btn flex-col py-7 px-5 text-3xl min-h-[144px]" style="--btn-bg:#7B367B;--btn-lip:#541E54;--btn-ink:#FFFDF7;">
+      <button id="nav-stickers" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#7B367B;--btn-lip:#541E54;--btn-ink:#FFFDF7;">
           <span class="text-5xl leading-none" aria-hidden="true">🎁</span>
-          <span>أَلْبُومُ الْمُلْصَقَاتِ</span>
+          <span>الألبوم</span>
         </button>
     </div>
 
-      <button id="nav-numbers" type="button" class="home-wide" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
-        <span aria-hidden="true">١٢٣</span>
-        <span>الأَرْقَامُ وَالْحِسَاب</span>
-        <span class="home-wide-sub">من العدّ لـ٣ سنين لحد الحساب الذهني</span>
-      </button>
-
     <div class="home-rows">
-      <button id="nav-harakat" type="button" class="sb-btn w-full py-5 px-6 text-2xl sm:text-3xl min-h-[100px] gap-4" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
-          <span class="text-5xl leading-none" aria-hidden="true">🎶</span>
-          <span>أَصْوَاتُ الْحَرَكَاتِ وَالْمُدُودِ (28 حَرْفاً)</span>
+      <button id="nav-songs" type="button" class="sb-btn w-full py-5 px-6 text-2xl min-h-[96px] gap-3" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
+          <span class="text-4xl leading-none" aria-hidden="true">📺</span>
+          <span>أغاني الحروف</span>
         </button>
-      <button id="nav-l2" type="button" class="sb-btn w-full py-5 px-6 text-xl sm:text-2xl min-h-[96px] gap-3" style="--btn-bg:#312E81;--btn-lip:#1E1B4B;--btn-ink:#FDE047;">
+      <button id="nav-harakat" type="button" class="sb-btn w-full py-5 px-6 text-2xl min-h-[96px] gap-3" style="--btn-bg:#0D9488;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
+          <span class="text-4xl leading-none" aria-hidden="true">🎶</span>
+          <span>الحركات والمدود</span>
+        </button>
+      <button id="nav-l2" type="button" class="sb-btn w-full py-5 px-6 text-xl min-h-[96px] gap-3" style="--btn-bg:#312E81;--btn-lip:#1E1B4B;--btn-ink:#FDE047;">
           <span class="text-4xl leading-none" aria-hidden="true">🚀</span>
-          <span>الْمُسْتَوَى الثَّانِي: الْقِرَاءَةُ السَّرِيعَةُ وَالْإِمْلَاءُ</span>
+          <span>المستوى الثاني: قراءة وإملاء</span>
         </button>
     </div>
   </section>
@@ -184,7 +182,10 @@
   <!-- SCREEN 2: LETTER GRID (28 Arabic Letters) -->
   <section id="screen-letters" class="hidden anim-pop">
     <div class="flex items-center justify-between gap-3 mb-4 px-1">
-      <h2 class="text-3xl sm:text-4xl font-extrabold">اِخْتَرْ حَرْفاً</h2>
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">اِخْتَرْ حَرْفاً</h2>
+        <p class="sec-line">اضغط على أي حرف تشوفه وتسمعه وتكتبه</p>
+      </div>
       <button id="btn-grid-speak" type="button" class="sb-btn px-4 py-2 text-lg min-h-[56px]" style="--btn-bg:#F7B538;--btn-lip:#D48814;">
         <span>🔊</span>
         <span>اسمع</span>
@@ -602,6 +603,7 @@
   <section id="screen-games" class="hidden anim-pop">
     <div id="games-menu">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-4">اِخْتَرْ لُعْبَةً مُمْتِعَةً</h2>
+      <p class="sec-line text-center mb-4">كل الألعاب مفتوحة من أول يوم — اختار اللي يعجبك</p>
 
       <!-- Adaptive Control Panel (Difficulty, Letter Group & Weakness Focus) -->
       <div class="max-w-3xl mx-auto mb-5">
@@ -775,6 +777,7 @@
   <!-- SCREEN 5: ALPHABET SONGS (YOUTUBE CINEMA) -->
   <section id="screen-songs" class="hidden anim-pop">
     <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-3">سِينَمَا أَغَانِي الْحُرُوفِ 🎵</h2>
+    <p class="sec-line text-center mb-4">أغاني وفيديوهات لكل حرف</p>
     <div class="flex justify-center mb-4">
       <button id="btn-play-user-playlist" type="button" class="sb-btn px-6 py-3 text-xl min-h-[58px]" style="--btn-bg:#C94938;--btn-lip:#962E20;--btn-ink:#FFFDF7;">
         ⭐ شَغِّلْ قَائِمَتِي التَّعْلِيمِيَّةَ الْأَسَاسِيَّةَ (يوتيوب)

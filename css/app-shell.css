@@ -537,3 +537,59 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .num-opt { font-size: 36px; min-height: 76px; letter-spacing: 2px; }
   .num-q-title.is-eq { font-size: 34px; letter-spacing: 3px; }
 }
+
+
+/* ============================================================
+   ترتيب الأقسام: كروت واضحة + عناوين مجموعات
+   ============================================================ */
+.num-map { gap: 6px; }
+.num-group-head {
+  margin: 18px 4px 4px;
+  font-size: 17px;
+  font-weight: 900;
+  color: #4A3A2E;
+}
+.num-group-head:first-child { margin-top: 4px; }
+.num-group { display: grid; gap: 10px; }
+.num-level {
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 10px;
+  min-height: 84px;
+  border-radius: 20px;
+}
+.num-level-title { font-size: 20px; font-weight: 900; line-height: 1.25; }
+.num-level-goal {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #5A4A3C;
+  margin-top: 3px;
+}
+.num-level-tech {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8A7767;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.num-level-idx { width: 40px; height: 40px; font-size: 19px; }
+.num-level-go {
+  font-size: 13px;
+  font-weight: 900;
+  color: #FFFDF7;
+  background: #C94938;
+  border-radius: 999px;
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+.num-level.is-done .num-level-go { background: #2E6E3C; }
+
+/* سطر واحد تحت عنوان كل قسم */
+.sec-line {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #6B5A4C;
+  line-height: 1.45;
+  margin-top: 2px;
+}

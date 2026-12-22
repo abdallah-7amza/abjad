@@ -41,7 +41,7 @@
       document.getElementById('game-stage').classList.add('hidden');
       if (typeof syncControlPanelUI === 'function') syncControlPanelUI();
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);   // فوري: العنوان ميتقطعش تحت الشريط العلوي
   }
 
   document.getElementById('btn-home').addEventListener('click', () => { AudioEngine.play('pop'); showScreen('home'); });

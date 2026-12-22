@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v7';
+const CACHE = 'maghamra-v8';
 const ASSETS = [
   "./assets/fonts/baloo-arabic.woff2",
   "./assets/fonts/baloo-latin.woff2",

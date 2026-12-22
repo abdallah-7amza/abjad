@@ -99,11 +99,8 @@ function numQuestionSpeech(q, s) {
 
 
 
-function numLevelUnlocked(idx) {
-  if (numIsAdult()) return true;                 // الكبير مش هيعدّ من الأول
-  if (idx === 0) return true;
-  return !!numProgress.done[NUM_LADDER[idx - 1].id];
-}
+/* مفيش أقفال: كل المستويات مفتوحة من أول مرة، في الوضعين */
+function numLevelUnlocked() { return true; }
 
 /* أرقام عربية-هندية */
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -113,34 +110,57 @@ function numMark() { return numIsAdult() ? '<span class="num-counter">●</span>
 let numSession = null;
 
 /* ---------- خريطة المستويات ---------- */
-function renderNumbersScreen() {
+/* بنبدّل الشاشة بـstyle على العنصر نفسه كمان، مش بالكلاس بس:
+   لو المتصفح عنده نسخة CSS قديمة مخزّنة، الكلاس لوحده مش مضمون. */
+function numShowPane(showMap) {
   const map = document.getElementById('num-map');
   const stage = document.getElementById('num-stage');
+  if (map) { map.classList.toggle('hidden', !showMap); map.style.display = showMap ? '' : 'none'; }
+  if (stage) { stage.classList.toggle('hidden', showMap); stage.style.display = showMap ? 'none' : ''; }
+}
+
+function numLevelCard(lv, idx) {
+  const done = !!numProgress.done[lv.id];
+  const line = lv.line || lv.goal || '';
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'num-level' + (done ? ' is-done' : '');
+  b.innerHTML = `
+    <span class="num-level-idx">${done ? '✓' : ar(idx + 1)}</span>
+    <span class="num-level-body">
+      <span class="num-level-title">${lv.title}</span>
+      <span class="num-level-goal">${line}</span>
+      ${numIsAdult() && lv.adultHint ? `<span class="num-level-tech">${lv.adultHint}</span>` : ''}
+    </span>
+    <span class="num-level-go" aria-hidden="true">ابدأ ›</span>`;
+  b.addEventListener('click', () => {
+    try { AudioEngine.play('pop'); } catch (_) {}
+    try { startNumLevel(idx); } catch (e) { console.warn('startNumLevel failed', e); try { showToast('حصلت مشكلة، جرّب تاني', '⚠️'); } catch (_) {} }
+  });
+  return b;
+}
+
+function renderNumbersScreen() {
+  const map = document.getElementById('num-map');
   if (!map) return;
-  if (stage) stage.classList.add('hidden');
-  map.classList.remove('hidden');
+  numShowPane(true);
   const skinBtn = document.getElementById('num-skin-btn');
   if (skinBtn) skinBtn.textContent = numIsAdult() ? 'وضع الأطفال' : 'أنا كبير';
   map.innerHTML = '';
-  NUM_LADDER.forEach((lv, idx) => {
-    const unlocked = numLevelUnlocked(idx);
-    const done = !!numProgress.done[lv.id];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'num-level' + (done ? ' is-done' : '') + (unlocked ? '' : ' is-locked');
-    b.innerHTML = `
-      <span class="num-level-idx">${done ? '✓' : ar(idx + 1)}</span>
-      <span class="num-level-body">
-        <span class="num-level-title">${lv.title}</span>
-        <span class="num-level-goal">${numIsAdult() ? lv.adultHint : lv.goal}</span>
-      </span>
-      <span class="num-level-go">${unlocked ? '›' : '🔒'}</span>`;
-    b.addEventListener('click', () => {
-      if (!unlocked) { showToast(numCopy().locked, '🔒'); numSay([numPhrase('locked')]); return; }
-      AudioEngine.play('pop');
-      startNumLevel(idx);
-    });
-    map.appendChild(b);
+  const groups = (typeof NUM_GROUPS !== 'undefined' && NUM_GROUPS.length) ? NUM_GROUPS : [{ key: null, title: '' }];
+  groups.forEach(g => {
+    const items = NUM_LADDER.map((lv, idx) => ({ lv, idx })).filter(o => !g.key || (o.lv.group || 'count') === g.key);
+    if (!items.length) return;
+    if (g.title) {
+      const h = document.createElement('h3');
+      h.className = 'num-group-head';
+      h.textContent = g.title;
+      map.appendChild(h);
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'num-group';
+    items.forEach(o => wrap.appendChild(numLevelCard(o.lv, o.idx)));
+    map.appendChild(wrap);
   });
 }
 
@@ -312,11 +332,9 @@ function startNumLevel(idx) {
   const lv = NUM_LADDER[idx];
   if (!lv) return;
   numSession = { idx, lv, round: 0, right: 0 };
-  const map = document.getElementById('num-map');
-  if (map) map.classList.add('hidden');
   const stage = document.getElementById('num-stage');
   if (!stage) return;
-  stage.classList.remove('hidden');
+  numShowPane(false);
   buildNumStageShell();          // دايماً: الشاشة ممكن تكون اتغيّرت (شاشة إنهاء/تبويب تاني)
   nextNumRound();
 }
