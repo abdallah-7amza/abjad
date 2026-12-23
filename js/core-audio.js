@@ -754,13 +754,134 @@
       }, 80);
     }
 
+    // === صوت الأكل (تركيب مباشر بالمحرك، مفيش ملفات ولا تحويل نص لكلام) ===
+    // قضمة قصيرة مريحة للأذن (٠.٤–٠.٨ ثانية): كرنشة نضيفة من غير نقر عالي ولا ضجيج،
+    // وكل حيوان له بصمته (نطاق تردد/وزن/سرعة مختلفة) عشان ما يتكررش نفس الصوت.
+    const EAT_PROFILES = {
+      crunch: { bites: 3, grains: 2, bp: [1200, 2600], q: 1.00, decay: 0.055, thump: [140, 0.45], gap: 0.24, spread: 0.030, sweep: false },
+      crisp:  { bites: 3, grains: 2, bp: [1700, 2900], q: 1.10, decay: 0.045, thump: [170, 0.30], gap: 0.23, spread: 0.025, sweep: false },
+      soft:   { bites: 2, grains: 2, bp: [420, 900],  q: 0.70, decay: 0.095, thump: [100, 0.30], gap: 0.30, spread: 0.040, sweep: false },
+      slurp:  { bites: 2, grains: 1, bp: [260, 1050], q: 0.60, decay: 0.180, thump: [0, 0],      gap: 0.34, spread: 0,     sweep: true  },
+      lick:   { bites: 2, grains: 1, bp: [320, 850],  q: 0.60, decay: 0.140, thump: [0, 0],      gap: 0.32, spread: 0,     sweep: true  },
+      gnaw:   { bites: 2, grains: 2, bp: [340, 720],  q: 1.05, decay: 0.065, thump: [95, 0.60],  gap: 0.30, spread: 0.035, sweep: false },
+      peck:   { bites: 3, grains: 2, bp: [1700, 2800], q: 1.15, decay: 0.022, thump: [200, 0.14], gap: 0.20, spread: 0.030, sweep: false },
+      nibble: { bites: 3, grains: 2, bp: [1400, 2400], q: 1.10, decay: 0.020, thump: [190, 0.12], gap: 0.19, spread: 0.028, sweep: false },
+      heavy:  { bites: 2, grains: 2, bp: [200, 700],  q: 0.80, decay: 0.110, thump: [75, 0.80],  gap: 0.30, spread: 0.040, sweep: false }
+    };
+
+    function eatGrain(c, t0, p) {
+      if (!noiseBuffer) return;
+      const src = c.createBufferSource();
+      src.buffer = noiseBuffer;
+      // تغيير بسيط كل مرة (±٥٪) عشان الصوت ما يبقاش مكرر ومزعج بعد ٢٠ مرة
+      src.playbackRate.value = 0.95 + Math.random() * 0.10;
+      const bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      const f0 = p.bp[0] + Math.random() * Math.max(1, p.bp[1] - p.bp[0]);
+      bp.frequency.setValueAtTime(f0, t0);
+      if (p.sweep) bp.frequency.exponentialRampToValueAtTime(Math.min(4000, f0 * 2.4), t0 + p.decay);
+      bp.Q.value = p.q;
+      // تنعيم عالي التردد: من غير نقر حاد
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(4200, t0);
+      const g = c.createGain();
+      const peak = 0.16 + Math.random() * 0.07;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(peak, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0006, t0 + p.decay);
+      src.connect(bp);
+      bp.connect(lp);
+      lp.connect(g);
+      g.connect(masterGain);
+      src.start(t0, Math.random() * 0.6);
+      src.stop(t0 + p.decay + 0.03);
+      if (p.thump[1] > 0) {
+        scheduleTone(c, p.thump[0], p.thump[0] * 0.6, Math.max(0.05, p.decay * 1.3), 'sine', 0.10 * p.thump[1], Math.max(0, t0 - c.currentTime));
+      }
+    }
+
+    // قضمة واحدة كاملة (٢–٣ قضمات صغيرة جوه ٠.٤–٠.٨ ثانية). الأنواع:
+    // crunch, crisp, soft, slurp, lick, gnaw, peck, nibble, heavy
+    function playEat(profile = 'crunch', onDone = null) {
+      if (state.muted) { if (onDone) setTimeout(onDone, 70); return; }
+      const c = ensureCtx();
+      if (!c) { if (onDone) setTimeout(onDone, 70); return; }
+      const p = EAT_PROFILES[profile] || EAT_PROFILES.crunch;
+      const run = () => {
+        const t0 = c.currentTime + 0.02;
+        for (let b = 0; b < p.bites; b++) {
+          const bt = t0 + b * p.gap;
+          for (let i = 0; i < p.grains; i++) eatGrain(c, bt + i * p.spread, p);
+        }
+        const total = Math.round(((p.bites - 1) * p.gap + p.decay) * 1000) + 60;
+        if (onDone) setTimeout(onDone, total);
+      };
+      if (c.state === 'suspended') c.resume().then(run).catch(() => { if (onDone) onDone(); });
+      else run();
+    }
+
+    // تشغيل ملف صوتي من assets (mp3) مع تخزينه في الذاكرة بعد أول تحميل
+    const urlCache = new Map();
+    function playUrl(url, opts = {}, onDone = null) {
+      if (!url) { if (onDone) setTimeout(onDone, 60); return; }
+      if (state.muted) { if (onDone) setTimeout(onDone, 90); return; }
+      const c = ensureCtx();
+      if (!c) { if (onDone) setTimeout(onDone, 60); return; }
+      const gain = (typeof opts === 'number') ? opts : (opts.gain || 1);
+      const play = (buf) => {
+        try {
+          if (activeVoiceSrc) { try { activeVoiceSrc.onended = null; activeVoiceSrc.stop(); } catch (_) {} activeVoiceSrc = null; }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const g = c.createGain();
+          g.gain.value = gain;
+          src.connect(g);
+          g.connect(masterGain);
+          activeVoiceSrc = src;
+          src.onended = () => { if (activeVoiceSrc === src) activeVoiceSrc = null; if (onDone) onDone(); };
+          src.start();
+        } catch (_) { if (onDone) onDone(); }
+      };
+      const cached = urlCache.get(url);
+      if (cached) { play(cached); return; }
+      fetch(url)
+        .then(r => r.arrayBuffer())
+        .then(ab => c.decodeAudioData(ab))
+        .then(buf => { urlCache.set(url, buf); play(buf); })
+        .catch(() => { if (onDone) onDone(); });
+    }
+
+    // تشغيل مقطع صوتي جاهز (base64) — بيستخدمه بنك جمل التشجيع في audio/voice-feed.js
+    const rawClipCache = new Map();
+    function playClipData(b64, s = 0, e = 0, onDone = null) {
+      if (!b64) { if (onDone) setTimeout(onDone, 60); return; }
+      if (state.muted) { if (onDone) setTimeout(onDone, 90); return; }
+      const c = ensureCtx();
+      if (!c) { if (onDone) setTimeout(onDone, 60); return; }
+      const key = b64.length + ':' + b64.slice(0, 32) + ':' + b64.slice(-16);
+      const play = (buf) => {
+        const end = (!e || e <= 0) ? buf.duration : Math.min(e, buf.duration);
+        startSlice(c, buf, { s: Math.max(0, s), e: end }, onDone);
+      };
+      const cached = rawClipCache.get(key);
+      if (cached) { play(cached); return; }
+      const run = () => {
+        c.decodeAudioData(base64ToArrayBuffer(b64))
+          .then(buf => { rawClipCache.set(key, buf); play(buf); })
+          .catch(() => { if (onDone) onDone(); });
+      };
+      if (c.state === 'suspended') c.resume().then(run).catch(() => { if (onDone) onDone(); });
+      else run();
+    }
+
     // لا صوت آلي: أي نص كان بيتقرأ بالـTTS بيظهر مكتوب على الشاشة بدلاً منه.
     // الصوت المسموع في التطبيق هو التسجيلات البشرية فقط.
     const speakTextOnly = (text) => {
       if (!text) return;
       try { if (typeof showToast === 'function') showToast(text, '💬'); } catch (_) {}
     };
-    return { ensureCtx, setMuted, play, speak: speakTextOnly, numSay, numCancel, numHasBank, numHasClip, playBankClip, bankHas, setEcho, getEcho: echoOn, withChorusAfter, playLetterVoice, playLetterOnly: playLetterOnlySmart, playNBWord: playNBWordSmart, playOrder, playHarakat, playHarakaName, playHarakaWithName, playSequence, cancelSequence, preloadVoices, resolveVoice, ensureHarakatPart, setVoiceMode, getVoiceMode };
+    return { ensureCtx, setMuted, play, playEat, playClipData, playUrl, speak: speakTextOnly, numSay, numCancel, numHasBank, numHasClip, playBankClip, bankHas, setEcho, getEcho: echoOn, withChorusAfter, playLetterVoice, playLetterOnly: playLetterOnlySmart, playNBWord: playNBWordSmart, playOrder, playHarakat, playHarakaName, playHarakaWithName, playSequence, cancelSequence, preloadVoices, resolveVoice, ensureHarakatPart, setVoiceMode, getVoiceMode };
   })();
 
   ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {

@@ -1,0 +1,57 @@
+/* ===== لعبة أطعم الحيوان: رسم حقيقي + حركة طبيعية + لحظة الأكل ===== */
+.g2-stage { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 2px 0 6px; }
+
+/* الحيوان: دايرة ناعمة + تنفس خفيف مستمر */
+.g2-animal-btn { position: relative; width: 152px; height: 152px; border-radius: 50%; background: radial-gradient(circle at 50% 34%, #FFFFFF 0 60%, #FFF4E2 61% 100%); border: 4px solid #DB2777; box-shadow: 0 6px 0 #9D174D; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform .12s ease; }
+.g2-animal-btn:active { transform: scale(.97); }
+.g2-animal-frame { display: block; width: 106px; height: 106px; animation: g2Breathe 3.8s ease-in-out infinite; transform-origin: 50% 88%; }
+@keyframes g2Breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+.g2-face { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.g2-blink { animation: g2Blink .19s ease; }
+@keyframes g2Blink { 0%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.9); } }
+.g2-lean { animation: g2Lean .42s ease; }
+@keyframes g2Lean { 0% { transform: rotate(0) translateX(0); } 40% { transform: rotate(-7deg) translateX(-3px); } 100% { transform: rotate(0) translateX(0); } }
+.g2-bite { animation: g2Bite .26s ease; }
+@keyframes g2Bite { 0% { transform: scale(1); } 35% { transform: scale(1.07) translateY(3px) rotate(-3deg); } 100% { transform: scale(1); } }
+.g2-hop { animation: g2Hop .42s ease; }
+@keyframes g2Hop { 0% { transform: translateY(0); } 35% { transform: translateY(-10px); } 70% { transform: translateY(2px); } 100% { transform: translateY(0); } }
+.g2-listen { font-size: 11px; font-weight: 800; color: #9D174D; margin-top: 2px; }
+.g2-spark { position: absolute; top: 4px; right: 8px; font-size: 22px; opacity: 0; transform: scale(.4); transition: opacity .18s ease, transform .3s ease; }
+.g2-spark.show { opacity: 1; transform: scale(1.15) rotate(12deg); }
+
+/* طبق الأكل الطبيعي (ثابت وهادي قبل الإجابة، وبيتنور لحظة المكافأة) */
+.g2-dish { width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #FFFFFF 0 52%, #F1E3CE 53% 100%); border: 3px solid #C9A882; box-shadow: inset 0 0 0 7px #FFF8EC, 0 5px 0 #C9A882; display: flex; align-items: center; justify-content: center; opacity: .8; transition: opacity .2s ease; }
+.g2-dish-img { width: 66px; height: 66px; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.g2-serve { opacity: 1; animation: g2Serve .44s ease; }
+@keyframes g2Serve { 0% { transform: scale(.92); } 55% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.g2-title-icon { width: 30px; height: 30px; object-fit: contain; vertical-align: -7px; display: inline-block; }
+.g2-dish.g2-eaten .g2-dish-img { opacity: 0; transform: scale(.45); transition: opacity .25s ease, transform .25s ease; }
+.g2-food-line { font-size: 13px; font-weight: 800; color: #831843; margin: 6px 0 0; }
+.g2-food-line b { color: #0F766E; }
+
+/* الأكل الطاير + الفتافيت */
+.g2-fly { position: fixed; z-index: 90; width: 58px; height: 58px; object-fit: contain; pointer-events: none; transform: translate(-50%, -50%); transition: transform .42s cubic-bezier(.3, .85, .35, 1); will-change: transform; }
+.g2-crumb { position: fixed; width: 7px; height: 7px; border-radius: 50%; background: #D9A441; pointer-events: none; z-index: 95; transform: translate(-50%, -50%); animation: g2Crumb .62s ease-out forwards; }
+@keyframes g2Crumb {
+  0%   { opacity: .95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.35); }
+}
+
+/* أزرار الحروف: واضحة وبتستجيب للمس */
+.g2-card { position: relative; min-height: 96px; display: flex; align-items: center; justify-content: center; padding: 6px 4px; transition: transform .1s ease, box-shadow .15s ease; }
+.g2-card:active { transform: translateY(3px) scale(.98); }
+.g2-correct { background: #DCFCE7 !important; border-color: #15803D !important; animation: g2Glow .55s ease; }
+@keyframes g2Glow {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55), 0 5px 0 #15803D; }
+  60%  { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0), 0 5px 0 #15803D; }
+  100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, .28), 0 5px 0 #15803D; }
+}
+
+/* رجوع هادي للسؤال الجديد */
+.g2-round { animation: g2Round .28s ease; }
+@keyframes g2Round { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .g2-animal-frame, .g2-blink, .g2-lean, .g2-bite, .g2-hop, .g2-serve, .g2-crumb, .g2-round, .g2-correct { animation: none !important; }
+  .g2-fly { transition: none; }
+}
