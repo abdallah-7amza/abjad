@@ -829,16 +829,19 @@
       const c = ensureCtx();
       if (!c) { if (onDone) setTimeout(onDone, 60); return; }
       const gain = (typeof opts === 'number') ? opts : (opts.gain || 1);
+      const rate = (typeof opts === 'object' && opts.rate) ? opts.rate : 1;
+      const overlap = (typeof opts === 'object' && !!opts.overlap);
       const play = (buf) => {
         try {
-          if (activeVoiceSrc) { try { activeVoiceSrc.onended = null; activeVoiceSrc.stop(); } catch (_) {} activeVoiceSrc = null; }
+          if (!overlap && activeVoiceSrc) { try { activeVoiceSrc.onended = null; activeVoiceSrc.stop(); } catch (_) {} activeVoiceSrc = null; }
           const src = c.createBufferSource();
           src.buffer = buf;
+          src.playbackRate.value = rate;
           const g = c.createGain();
           g.gain.value = gain;
           src.connect(g);
           g.connect(masterGain);
-          activeVoiceSrc = src;
+          if (!overlap) activeVoiceSrc = src;
           src.onended = () => { if (activeVoiceSrc === src) activeVoiceSrc = null; if (onDone) onDone(); };
           src.start();
         } catch (_) { if (onDone) onDone(); }

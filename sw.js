@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v17';
+const CACHE = 'maghamra-v20';
 const ASSETS = [
   "./assets/art/obj-apple.webp",
   "./assets/art/obj-ball.webp",
@@ -76,7 +76,6 @@ const ASSETS = [
   "./assets/art/foods/honey.webp",
   "./assets/art/foods/seeds.webp",
   "./assets/art/foods/sugarcane.webp",
-  "./audio/voice-feed.js?v=1",
   "./audio/voice-harakat.js",
   "./audio/voice-letters.js",
   "./audio/voice-level2.js",
@@ -86,7 +85,9 @@ const ASSETS = [
   "./css/app-shell.css",
   "./css/app.css",
   "./css/fonts.css",
+  "./assets/art/animals/cow-sheet.webp",
   "./assets/sfx/cow-chew.mp3",
+  "./assets/sfx/cow-laugh.mp3",
   "./assets/sfx/cow-moo.mp3",
   "./css/games-feed.css?v=1",
   "./css/games.css",
