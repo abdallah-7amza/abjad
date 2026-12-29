@@ -396,7 +396,16 @@ function nextNumRound() {
   }
   opts.classList.remove('is-single');
   if (q.type === 'numline') {
-    body.innerHTML = `<div class="num-line">${Array.from({ length: q.line.max }, (_, i) => `<span class="num-line-cell ${i + 1 === q.line.at ? 'is-marked' : ''}">${i + 1 === q.line.at ? '📍' : ''}</span>`).join('')}<div class="num-line-base"></div></div>`;
+    /* خط الأعداد: علامة (شرطة) لكل عدد وتحتها رقمها، والدبوس فوق علامة واحدة بالظبط.
+       الاتجاه ltr عشان الطفل يعدّ من الشمال (١) لليمين، زي خط الأعداد في الرياضيات. */
+    body.innerHTML = `<div class="num-line" dir="ltr">${Array.from({ length: q.line.max }, (_, i) => {
+      const n = i + 1, marked = n === q.line.at;
+      return `<span class="num-line-cell${marked ? ' is-marked' : ''}">`
+        + `<span class="num-line-pin" aria-hidden="true">${marked ? '<span class="num-line-pin-head"></span><span class="num-line-pin-tail"></span>' : ''}</span>`
+        + `<span class="num-line-tick"></span>`
+        + `<span class="num-line-num">${ar(n)}</span>`
+        + `</span>`;
+    }).join('')}<div class="num-line-base"></div></div>`;
   }
   q.options.forEach(v => {
     const b = document.createElement('button');
