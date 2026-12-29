@@ -77,8 +77,10 @@
     const s = document.getElementById('hud-stars');
     const g = document.getElementById('hud-gift-progress');
     const bar = document.getElementById('album-bar');
-    if (s) s.textContent = String(state.totalStars);
+    /* أرقام عربية-هندية في شريط النجوم والهدية (arNum من core-ui) */
+    const num = (typeof arNum === 'function') ? arNum : (v => String(v));
+    if (s) s.textContent = num(state.totalStars);
     const mod = state.totalStars % 3;
-    if (g) g.textContent = `${mod}/3`;
+    if (g) g.textContent = `${num(mod)}/${num(3)}`;
     if (bar) bar.style.width = `${Math.round((mod / 3) * 100)}%`;
   }
