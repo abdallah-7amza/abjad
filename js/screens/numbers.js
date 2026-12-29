@@ -48,6 +48,15 @@ function numClipIds(n) {
   if (n < 200) return ['t100', 'and'].concat(numClipIds(n - 100));
   if (n === 200) return ['h200'];
   if (n < 300) return ['h200', 'and'].concat(numClipIds(n - 200));
+  /* ٣٠٠–٩٩٩: مقطع المئات (t300..t900) + «و» + الباقي.
+     البنك بيرشّح أي مقطع مش مسجّل، فمفيش صوت مخترع، وبس اللي مسجّل بيتقال. */
+  if (n < 1000) {
+    const h = Math.floor(n / 100) * 100;
+    const r = n - h;
+    const ids = ['t' + h];
+    if (r) { ids.push('and'); ids.push.apply(ids, numClipIds(r)); }
+    return ids;
+  }
   return [];
 }
 /* محرك الصوت معرّف بـconst في سكربت عادي: موجود كاسم، مش خاصية على window.
@@ -85,7 +94,11 @@ function numQuestionSpeech(q, s) {
   const out = [];
   switch (q.type) {
     case 'count': out.push(numPhrase('count')); break;
-    case 'compare': out.push(numPhrase('compare')); break;
+    case 'compare':
+      /* ask_compare معناه «أَيُّهُمَا أَكْثَر؟». لما السؤال يكون «أَقَلّ» مفيش تسجيل ليه،
+         فبنسكت عن السؤال بدل ما نسمّعه عكسه — المكتوب على الشاشة هو اللي بيقول أقلّ. */
+      if (!q.fewer) out.push(numPhrase('compare'));
+      break;
     case 'compareNum': out.push(numPhrase('compareNum')); break;
     case 'numline': out.push(numPhrase('numline')); break;
     case 'before': out.push(numPhrase(q.after ? 'after' : 'before'), ...numClipIds(q.spoken)); break;
