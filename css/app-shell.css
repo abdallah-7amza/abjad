@@ -214,6 +214,8 @@ body {
   border-radius: 20px;
 }
 .home-tiles .sb-btn > span:first-child { font-size: 30px !important; }
+.home-tiles > #nav-stickers { grid-column: 1 / -1; }
+@media (min-width: 640px) { .home-tiles > #nav-stickers { grid-column: auto; } }
 .home-rows { display: grid; gap: 8px; }
 .home-rows .sb-btn {
   min-height: 58px !important;
