@@ -1,7 +1,7 @@
-/* كورس الإنجليزي — دروس ١–١٠ (data/english-lessons.js) */
+/* كورس الإنجليزي — دروس ١–٢٠ (data/english-lessons.js) */
 'use strict';
 const ENGLISH_COURSE = {
- "id": "english-beginner-1",
+ "id": "en-kevin-liza",
  "title": "Kevin and Liza — English",
  "subtitle": "كورس النطق والقراءة الإنجليزية",
  "lang": "en",
@@ -71,6 +71,12 @@ const ENGLISH_COURSE = {
      "ar": "دي قطة.",
      "audio": "en/sent/en-l01-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a bed.",
+     "ar": "دي مش سرير.",
+     "audio": "en/sent/en-l01-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -169,6 +175,12 @@ const ENGLISH_COURSE = {
      "ar": "دي كورة.",
      "audio": "en/sent/en-l02-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not my pen.",
+     "ar": "ده مش قلمي.",
+     "audio": "en/sent/en-l02-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -252,6 +264,12 @@ const ENGLISH_COURSE = {
      "ar": "ده كوب.",
      "audio": "en/sent/en-l03-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a cat.",
+     "ar": "دي مش قطة.",
+     "audio": "en/sent/en-l03-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -335,6 +353,12 @@ const ENGLISH_COURSE = {
      "ar": "ده كلب.",
      "audio": "en/sent/en-l04-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a duck.",
+     "ar": "دي مش بطة.",
+     "audio": "en/sent/en-l04-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -424,6 +448,12 @@ const ENGLISH_COURSE = {
      "ar": "دي بيضة.",
      "audio": "en/sent/en-l05-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a red pen.",
+     "ar": "ده مش قلم أحمر.",
+     "audio": "en/sent/en-l05-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -513,6 +543,12 @@ const ENGLISH_COURSE = {
      "ar": "دي سمكة.",
      "audio": "en/sent/en-l06-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a van.",
+     "ar": "دي مش عربية.",
+     "audio": "en/sent/en-l06-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -596,6 +632,12 @@ const ENGLISH_COURSE = {
      "ar": "دي ماعز.",
      "audio": "en/sent/en-l07-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a girl.",
+     "ar": "دي مش بنت.",
+     "audio": "en/sent/en-l07-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -679,6 +721,12 @@ const ENGLISH_COURSE = {
      "ar": "دي قبعة.",
      "audio": "en/sent/en-l08-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a hand.",
+     "ar": "دي مش إيد.",
+     "audio": "en/sent/en-l08-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -768,6 +816,12 @@ const ENGLISH_COURSE = {
      "ar": "ده لبن.",
      "audio": "en/sent/en-l09-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a sheep.",
+     "ar": "ده مش خروف.",
+     "audio": "en/sent/en-l09-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -857,6 +911,12 @@ const ENGLISH_COURSE = {
      "ar": "ده مربى.",
      "audio": "en/sent/en-l10-s1.mp3",
      "kind": "statement"
+    },
+    {
+     "en": "It is not a jeep.",
+     "ar": "دي مش عربية جيب.",
+     "audio": "en/sent/en-l10-s2.mp3",
+     "kind": "negative"
     }
    ],
    "question": {
@@ -868,6 +928,968 @@ const ENGLISH_COURSE = {
     "en": "Yes, it is jam.",
     "ar": "أيوه، ده مربى.",
     "audio": "en/sent/en-l10-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l11",
+   "order": 11,
+   "title_ar": "الدرس ١١ — الصوت /aɪ/: I am",
+   "goal_ar": "الطفل ينطق /aɪ/ صح ويقدّم نفسه بـ I am",
+   "phoneme": "/aɪ/ مش /eɪ/",
+   "phoneme_audio": "en/phoneme/ai.mp3",
+   "key_words": [
+    {
+     "word": "I",
+     "ar": "أنا",
+     "emoji": "🙋",
+     "audio": "en/word/i.mp3"
+    },
+    {
+     "word": "five",
+     "ar": "خمسة",
+     "emoji": "5️⃣",
+     "audio": "en/word/five.mp3"
+    },
+    {
+     "word": "nine",
+     "ar": "تسعة",
+     "emoji": "9️⃣",
+     "audio": "en/word/nine.mp3"
+    },
+    {
+     "word": "bike",
+     "ar": "عجلة",
+     "emoji": "🚲",
+     "audio": "en/word/bike.mp3"
+    },
+    {
+     "word": "kite",
+     "ar": "طايرة",
+     "emoji": "🪁",
+     "audio": "en/word/kite.mp3"
+    },
+    {
+     "word": "fine",
+     "ar": "تمام",
+     "emoji": "👌",
+     "audio": "en/word/fine.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "my",
+     "b": "may",
+     "a_ar": "بتاعي",
+     "b_ar": "ممكن",
+     "audio_a": "en/word/my.mp3",
+     "audio_b": "en/word/may.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "bike",
+     "b": "back",
+     "a_ar": "عجلة",
+     "b_ar": "ضهر",
+     "audio_a": "en/word/bike.mp3",
+     "audio_b": "en/word/back.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "I am five.",
+     "ar": "أنا عندي خمس سنين.",
+     "audio": "en/sent/en-l11-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "I am not nine.",
+     "ar": "أنا مش تسعة.",
+     "audio": "en/sent/en-l11-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Are you five?",
+    "ar": "انت عندك خمس سنين؟",
+    "audio": "en/sent/en-l11-q1.mp3"
+   },
+   "answer": {
+    "en": "Yes, I am five.",
+    "ar": "أيوه، أنا عندي خمس سنين.",
+    "audio": "en/sent/en-l11-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l12",
+   "order": 12,
+   "title_ar": "الدرس ١٢ — الصوت /eɪ/: My name is",
+   "goal_ar": "الطفل ينطق /eɪ/ في الكلمات ويقول اسمه بجملة كاملة",
+   "phoneme": "/eɪ/ مش /e/",
+   "phoneme_audio": "en/phoneme/ei.mp3",
+   "key_words": [
+    {
+     "word": "name",
+     "ar": "اسم",
+     "emoji": "📛",
+     "audio": "en/word/name.mp3"
+    },
+    {
+     "word": "game",
+     "ar": "لعبة",
+     "emoji": "🎮",
+     "audio": "en/word/game.mp3"
+    },
+    {
+     "word": "day",
+     "ar": "يوم",
+     "emoji": "🌞",
+     "audio": "en/word/day.mp3"
+    },
+    {
+     "word": "eight",
+     "ar": "تمانية",
+     "emoji": "8️⃣",
+     "audio": "en/word/eight.mp3"
+    },
+    {
+     "word": "cake",
+     "ar": "كيكة",
+     "emoji": "🍰",
+     "audio": "en/word/cake.mp3"
+    },
+    {
+     "word": "play",
+     "ar": "يلعب",
+     "emoji": "⚽",
+     "audio": "en/word/play.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "pen",
+     "b": "pain",
+     "a_ar": "قلم",
+     "b_ar": "وجع",
+     "audio_a": "en/word/pen.mp3",
+     "audio_b": "en/word/pain.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "let",
+     "b": "late",
+     "a_ar": "يسيب",
+     "b_ar": "متأخر",
+     "audio_a": "en/word/let.mp3",
+     "audio_b": "en/word/late.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "My name is Sam.",
+     "ar": "اسمي سام.",
+     "audio": "en/sent/en-l12-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "It is not a game.",
+     "ar": "دي مش لعبة.",
+     "audio": "en/sent/en-l12-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "What is your name?",
+    "ar": "اسمك ايه؟",
+    "audio": "en/sent/en-l12-q1.mp3"
+   },
+   "answer": {
+    "en": "My name is Sam.",
+    "ar": "اسمي سام.",
+    "audio": "en/sent/en-l12-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l13",
+   "order": 13,
+   "title_ar": "الدرس ١٣ — الصوت /ð/: This is my family",
+   "goal_ar": "الطفل ينطق /ð/ (ث مجهورة) ويفرّقها عن /d/، ويقول جمل عن أسرته",
+   "phoneme": "/ð/ مش /d/",
+   "phoneme_audio": "en/phoneme/th-dh.mp3",
+   "key_words": [
+    {
+     "word": "this",
+     "ar": "ده",
+     "emoji": "👉",
+     "audio": "en/word/this.mp3"
+    },
+    {
+     "word": "that",
+     "ar": "ده هناك",
+     "emoji": "👈",
+     "audio": "en/word/that.mp3"
+    },
+    {
+     "word": "mother",
+     "ar": "ماما",
+     "emoji": "👩",
+     "audio": "en/word/mother.mp3"
+    },
+    {
+     "word": "father",
+     "ar": "بابا",
+     "emoji": "👨",
+     "audio": "en/word/father.mp3"
+    },
+    {
+     "word": "brother",
+     "ar": "أخويا",
+     "emoji": "👦",
+     "audio": "en/word/brother.mp3"
+    },
+    {
+     "word": "sister",
+     "ar": "أختي",
+     "emoji": "👧",
+     "audio": "en/word/sister.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "they",
+     "b": "day",
+     "a_ar": "هم",
+     "b_ar": "يوم",
+     "audio_a": "en/word/they.mp3",
+     "audio_b": "en/word/day.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "then",
+     "b": "den",
+     "a_ar": "بعدين",
+     "b_ar": "وكر",
+     "audio_a": "en/word/then.mp3",
+     "audio_b": "en/word/den.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "This is my mother.",
+     "ar": "دي ماما.",
+     "audio": "en/sent/en-l13-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "This is not my father.",
+     "ar": "ده مش بابا.",
+     "audio": "en/sent/en-l13-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Is this your mother?",
+    "ar": "دي مامتك؟",
+    "audio": "en/sent/en-l13-q1.mp3"
+   },
+   "answer": {
+    "en": "Yes, this is my mother.",
+    "ar": "أيوه، دي ماما.",
+    "audio": "en/sent/en-l13-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l14",
+   "order": 14,
+   "title_ar": "الدرس ١٤ — الصوت /ʃ/ مش /tʃ/",
+   "goal_ar": "الطفل يفرّق بين شين /ʃ/ وصوت /tʃ/ (تش)",
+   "phoneme": "/ʃ/ مش /tʃ/",
+   "phoneme_audio": "en/phoneme/sh.mp3",
+   "key_words": [
+    {
+     "word": "she",
+     "ar": "هي",
+     "emoji": "👧",
+     "audio": "en/word/she.mp3"
+    },
+    {
+     "word": "chair",
+     "ar": "كرسي",
+     "emoji": "🪑",
+     "audio": "en/word/chair.mp3"
+    },
+    {
+     "word": "shop",
+     "ar": "دكان",
+     "emoji": "🏪",
+     "audio": "en/word/shop.mp3"
+    },
+    {
+     "word": "cheese",
+     "ar": "جبنة",
+     "emoji": "🧀",
+     "audio": "en/word/cheese.mp3"
+    },
+    {
+     "word": "shoe",
+     "ar": "جزمة",
+     "emoji": "👟",
+     "audio": "en/word/shoe.mp3"
+    },
+    {
+     "word": "teacher",
+     "ar": "مدرسة",
+     "emoji": "👩‍🏫",
+     "audio": "en/word/teacher.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "chair",
+     "b": "share",
+     "a_ar": "كرسي",
+     "b_ar": "يشارك",
+     "audio_a": "en/word/chair.mp3",
+     "audio_b": "en/word/share.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "ship",
+     "b": "chip",
+     "a_ar": "سفينة",
+     "b_ar": "شيبسي",
+     "audio_a": "en/word/ship.mp3",
+     "audio_b": "en/word/chip.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "She is a teacher.",
+     "ar": "هي مدرسة.",
+     "audio": "en/sent/en-l14-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "She is not a teacher.",
+     "ar": "هي مش مدرسة.",
+     "audio": "en/sent/en-l14-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Is she a teacher?",
+    "ar": "هي مدرسة؟",
+    "audio": "en/sent/en-l14-q1.mp3"
+   },
+   "answer": {
+    "en": "Yes, she is a teacher.",
+    "ar": "أيوه، هي مدرسة.",
+    "audio": "en/sent/en-l14-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l15",
+   "order": 15,
+   "title_ar": "الدرس ١٥ — الصوت /ŋ/: He is hungry",
+   "goal_ar": "الطفل ينطق /ŋ/ (غنّة من الآخر) ويفرّقها عن /n/، ويوصف حالته",
+   "phoneme": "/ŋ/ مش /n/",
+   "phoneme_audio": "en/phoneme/ng.mp3",
+   "key_words": [
+    {
+     "word": "hungry",
+     "ar": "جعان",
+     "emoji": "😋",
+     "audio": "en/word/hungry.mp3"
+    },
+    {
+     "word": "angry",
+     "ar": "غضبان",
+     "emoji": "😠",
+     "audio": "en/word/angry.mp3"
+    },
+    {
+     "word": "thirsty",
+     "ar": "عطشان",
+     "emoji": "🥤",
+     "audio": "en/word/thirsty.mp3"
+    },
+    {
+     "word": "tired",
+     "ar": "تعبان",
+     "emoji": "😴",
+     "audio": "en/word/tired.mp3"
+    },
+    {
+     "word": "happy",
+     "ar": "مبسوط",
+     "emoji": "😀",
+     "audio": "en/word/happy.mp3"
+    },
+    {
+     "word": "sad",
+     "ar": "زعلان",
+     "emoji": "😢",
+     "audio": "en/word/sad.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "thin",
+     "b": "thing",
+     "a_ar": "رفيع",
+     "b_ar": "حاجة",
+     "audio_a": "en/word/thin.mp3",
+     "audio_b": "en/word/thing.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "ban",
+     "b": "bang",
+     "a_ar": "منع",
+     "b_ar": "خبطة",
+     "audio_a": "en/word/ban.mp3",
+     "audio_b": "en/word/bang.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "He is hungry.",
+     "ar": "هو جعان.",
+     "audio": "en/sent/en-l15-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "He is not angry.",
+     "ar": "هو مش غضبان.",
+     "audio": "en/sent/en-l15-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Is he hungry?",
+    "ar": "هو جعان؟",
+    "audio": "en/sent/en-l15-q1.mp3"
+   },
+   "answer": {
+    "en": "No, he is thirsty.",
+    "ar": "لأ، هو عطشان.",
+    "audio": "en/sent/en-l15-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l16",
+   "order": 16,
+   "title_ar": "الدرس ١٦ — الصوت /ʌ/ وفين الحاجة",
+   "goal_ar": "الطفل ينطق /ʌ/ ويقول فين الحاجة: in / on / under",
+   "phoneme": "/ʌ/ مش /æ/",
+   "phoneme_audio": "en/phoneme/uh.mp3",
+   "key_words": [
+    {
+     "word": "in",
+     "ar": "جوه",
+     "emoji": "📥",
+     "audio": "en/word/in.mp3"
+    },
+    {
+     "word": "on",
+     "ar": "على",
+     "emoji": "⬆️",
+     "audio": "en/word/on.mp3"
+    },
+    {
+     "word": "under",
+     "ar": "تحت",
+     "emoji": "⬇️",
+     "audio": "en/word/under.mp3"
+    },
+    {
+     "word": "box",
+     "ar": "صندوق",
+     "emoji": "📦",
+     "audio": "en/word/box.mp3"
+    },
+    {
+     "word": "table",
+     "ar": "ترابيزة",
+     "emoji": "🪑",
+     "audio": "en/word/table.mp3"
+    },
+    {
+     "word": "sun",
+     "ar": "شمس",
+     "emoji": "☀️",
+     "audio": "en/word/sun.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "cup",
+     "b": "cap",
+     "a_ar": "كوب",
+     "b_ar": "كاب",
+     "audio_a": "en/word/cup.mp3",
+     "audio_b": "en/word/cap.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "hut",
+     "b": "hot",
+     "a_ar": "كوخ",
+     "b_ar": "سخن",
+     "audio_a": "en/word/hut.mp3",
+     "audio_b": "en/word/hot.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "The ball is under the table.",
+     "ar": "الكورة تحت الترابيزة.",
+     "audio": "en/sent/en-l16-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "The ball is not in the box.",
+     "ar": "الكورة مش جوه الصندوق.",
+     "audio": "en/sent/en-l16-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Where is the ball?",
+    "ar": "الكورة فين؟",
+    "audio": "en/sent/en-l16-q1.mp3"
+   },
+   "answer": {
+    "en": "It is under the table.",
+    "ar": "هي تحت الترابيزة.",
+    "audio": "en/sent/en-l16-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l17",
+   "order": 17,
+   "title_ar": "الدرس ١٧ — الصوت /θ/: three",
+   "goal_ar": "الطفل ينطق /θ/ (ث) ويفرّقها عن /s/، ويعد لـ ١٣",
+   "phoneme": "/θ/ مش /s/",
+   "phoneme_audio": "en/phoneme/th.mp3",
+   "key_words": [
+    {
+     "word": "three",
+     "ar": "تلاتة",
+     "emoji": "3️⃣",
+     "audio": "en/word/three.mp3"
+    },
+    {
+     "word": "thirteen",
+     "ar": "تلاتاشر",
+     "emoji": "1️⃣3️⃣",
+     "audio": "en/word/thirteen.mp3"
+    },
+    {
+     "word": "thank you",
+     "ar": "شكرًا",
+     "emoji": "🙏",
+     "audio": "en/word/thank_you.mp3"
+    },
+    {
+     "word": "think",
+     "ar": "يفكر",
+     "emoji": "🤔",
+     "audio": "en/word/think.mp3"
+    },
+    {
+     "word": "mouth",
+     "ar": "بق",
+     "emoji": "👄",
+     "audio": "en/word/mouth.mp3"
+    },
+    {
+     "word": "math",
+     "ar": "حساب",
+     "emoji": "➗",
+     "audio": "en/word/math.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "three",
+     "b": "tree",
+     "a_ar": "تلاتة",
+     "b_ar": "شجرة",
+     "audio_a": "en/word/three.mp3",
+     "audio_b": "en/word/tree.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "mouth",
+     "b": "mouse",
+     "a_ar": "بق",
+     "b_ar": "فار",
+     "audio_a": "en/word/mouth.mp3",
+     "audio_b": "en/word/mouse.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "think",
+     "b": "sink",
+     "a_ar": "يفكر",
+     "b_ar": "يغرق",
+     "audio_a": "en/word/think.mp3",
+     "audio_b": "en/word/sink.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "I think it is three.",
+     "ar": "أنا فاكر إنها تلاتة.",
+     "audio": "en/sent/en-l17-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "It is not thirteen.",
+     "ar": "دي مش تلاتاشر.",
+     "audio": "en/sent/en-l17-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Is it three?",
+    "ar": "دي تلاتة؟",
+    "audio": "en/sent/en-l17-q1.mp3"
+   },
+   "answer": {
+    "en": "Yes, I think it is three.",
+    "ar": "أيوه، أنا فاكر إنها تلاتة.",
+    "audio": "en/sent/en-l17-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l18",
+   "order": 18,
+   "title_ar": "الدرس ١٨ — الجمع: books و bags",
+   "goal_ar": "الطفل يعرف إن الجمع بآخره /s/ أو /z/ ويقول They are",
+   "phoneme": "/z/ مش /s/ في الجمع",
+   "phoneme_audio": "en/phoneme/z.mp3",
+   "key_words": [
+    {
+     "word": "books",
+     "ar": "كتب",
+     "emoji": "📚",
+     "audio": "en/word/books.mp3"
+    },
+    {
+     "word": "bags",
+     "ar": "شنط",
+     "emoji": "👜",
+     "audio": "en/word/bags.mp3"
+    },
+    {
+     "word": "cats",
+     "ar": "قطط",
+     "emoji": "🐱",
+     "audio": "en/word/cats.mp3"
+    },
+    {
+     "word": "dogs",
+     "ar": "كلاب",
+     "emoji": "🐶",
+     "audio": "en/word/dogs.mp3"
+    },
+    {
+     "word": "cars",
+     "ar": "عربيات",
+     "emoji": "🚗",
+     "audio": "en/word/cars.mp3"
+    },
+    {
+     "word": "pens",
+     "ar": "أقلام",
+     "emoji": "✏️",
+     "audio": "en/word/pens.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "price",
+     "b": "prize",
+     "a_ar": "سعر",
+     "b_ar": "جايزة",
+     "audio_a": "en/word/price.mp3",
+     "audio_b": "en/word/prize.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "back",
+     "b": "bag",
+     "a_ar": "ضهر",
+     "b_ar": "شنطة",
+     "audio_a": "en/word/back.mp3",
+     "audio_b": "en/word/bag.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "They are books.",
+     "ar": "دول كتب.",
+     "audio": "en/sent/en-l18-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "They are not cats.",
+     "ar": "دول مش قطط.",
+     "audio": "en/sent/en-l18-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Are they books?",
+    "ar": "دول كتب؟",
+    "audio": "en/sent/en-l18-q1.mp3"
+   },
+   "answer": {
+    "en": "Yes, they are books.",
+    "ar": "أيوه، دول كتب.",
+    "audio": "en/sent/en-l18-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l19",
+   "order": 19,
+   "title_ar": "الدرس ١٩ — أدوات السؤال: what / where / who",
+   "goal_ar": "الطفل يسأل بـ what و where و who ويجاوب",
+   "phoneme": "/w/ في أدوات السؤال",
+   "phoneme_audio": "en/phoneme/w.mp3",
+   "key_words": [
+    {
+     "word": "what",
+     "ar": "ايه",
+     "emoji": "🙀",
+     "audio": "en/word/what.mp3"
+    },
+    {
+     "word": "where",
+     "ar": "فين",
+     "emoji": "📍",
+     "audio": "en/word/where.mp3"
+    },
+    {
+     "word": "who",
+     "ar": "مين",
+     "emoji": "🧑",
+     "audio": "en/word/who.mp3"
+    },
+    {
+     "word": "when",
+     "ar": "امتى",
+     "emoji": "⏰",
+     "audio": "en/word/when.mp3"
+    },
+    {
+     "word": "how",
+     "ar": "إزاي",
+     "emoji": "🤷",
+     "audio": "en/word/how.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "what",
+     "b": "wet",
+     "a_ar": "ايه",
+     "b_ar": "مبلول",
+     "audio_a": "en/word/what.mp3",
+     "audio_b": "en/word/wet.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "where",
+     "b": "wear",
+     "a_ar": "فين",
+     "b_ar": "يلبس",
+     "audio_a": "en/word/where.mp3",
+     "audio_b": "en/word/wear.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "My bag is on the table.",
+     "ar": "شنطتي على الترابيزة.",
+     "audio": "en/sent/en-l19-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "It is not on the table.",
+     "ar": "هي مش على الترابيزة.",
+     "audio": "en/sent/en-l19-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Where is my bag?",
+    "ar": "شنطتي فين؟",
+    "audio": "en/sent/en-l19-q1.mp3"
+   },
+   "answer": {
+    "en": "It is on the table.",
+    "ar": "هي على الترابيزة.",
+    "audio": "en/sent/en-l19-a1.mp3"
+   },
+   "drill": [
+    "repeat",
+    "respond",
+    "question"
+   ]
+  },
+  {
+   "id": "en-l20",
+   "order": 20,
+   "title_ar": "الدرس ٢٠ — الصوت /oʊ/: I go home",
+   "goal_ar": "الطفل ينطق /oʊ/ في go و home ويفرّقها عن /ɔː/",
+   "phoneme": "/oʊ/ مش /ɔː/",
+   "phoneme_audio": "en/phoneme/oh.mp3",
+   "key_words": [
+    {
+     "word": "home",
+     "ar": "بيت",
+     "emoji": "🏠",
+     "audio": "en/word/home.mp3"
+    },
+    {
+     "word": "go",
+     "ar": "يروح",
+     "emoji": "🚶",
+     "audio": "en/word/go.mp3"
+    },
+    {
+     "word": "open",
+     "ar": "يفتح",
+     "emoji": "🔓",
+     "audio": "en/word/open.mp3"
+    },
+    {
+     "word": "close",
+     "ar": "يقفل",
+     "emoji": "🔒",
+     "audio": "en/word/close.mp3"
+    },
+    {
+     "word": "door",
+     "ar": "باب",
+     "emoji": "🚪",
+     "audio": "en/word/door.mp3"
+    },
+    {
+     "word": "nose",
+     "ar": "مناخير",
+     "emoji": "👃",
+     "audio": "en/word/nose.mp3"
+    }
+   ],
+   "minimal_pairs": [
+    {
+     "a": "not",
+     "b": "note",
+     "a_ar": "مش",
+     "b_ar": "ملاحظة",
+     "audio_a": "en/word/not.mp3",
+     "audio_b": "en/word/note.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "coat",
+     "b": "cot",
+     "a_ar": "بالطو",
+     "b_ar": "سرير صغير",
+     "audio_a": "en/word/coat.mp3",
+     "audio_b": "en/word/cot.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "hop",
+     "b": "hope",
+     "a_ar": "ينط",
+     "b_ar": "أمل",
+     "audio_a": "en/word/hop.mp3",
+     "audio_b": "en/word/hope.mp3",
+     "contrast": ""
+    }
+   ],
+   "sentences": [
+    {
+     "en": "I go home.",
+     "ar": "أنا بروح البيت.",
+     "audio": "en/sent/en-l20-s1.mp3",
+     "kind": "statement"
+    },
+    {
+     "en": "The door is not open.",
+     "ar": "الباب مش مفتوح.",
+     "audio": "en/sent/en-l20-s2.mp3",
+     "kind": "negative"
+    }
+   ],
+   "question": {
+    "en": "Do you go home?",
+    "ar": "انت بتروح البيت؟",
+    "audio": "en/sent/en-l20-q1.mp3"
+   },
+   "answer": {
+    "en": "Yes, I go home.",
+    "ar": "أيوه، أنا بروح البيت.",
+    "audio": "en/sent/en-l20-a1.mp3"
    },
    "drill": [
     "repeat",
