@@ -1017,3 +1017,47 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 @media print {
   .sayable::after { content: none !important; background: none !important; width: 0 !important; height: 0 !important; }
 }
+
+/* ---------- قسم الكورسات ---------- */
+.course-body { padding: 6px 2px 20px; }
+.course-head { text-align: center; margin: 0 0 12px; }
+.course-title { font-size: 24px; font-weight: 800; color: #2E221B; margin: 0 0 4px; }
+.course-sub { font-size: 13px; font-weight: 800; color: #5C4B3F; margin: 0; }
+.course-list { display: flex; flex-direction: column; gap: 8px; }
+.course-card { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; font-family: inherit;
+  background: #FFFDF7; border: 3px solid #DFC9AD; border-radius: 16px; padding: 10px 12px; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(46,34,27,.14); }
+.course-card:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.2); }
+.course-card-num { width: 34px; height: 34px; border-radius: 50%; background: #1F6F5C; color: #FFF;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex: 0 0 auto; }
+.course-card-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.course-card-title { font-size: 16px; font-weight: 800; color: #2E221B; }
+.course-card-goal { font-size: 12px; font-weight: 700; color: #6B5A4C; }
+.course-card-stars { font-size: 14px; }
+.lesson-body { padding: 4px 2px 18px; display: flex; flex-direction: column; gap: 10px; }
+.lesson-dots { display: flex; gap: 6px; justify-content: center; }
+.lesson-dot { width: 12px; height: 12px; border-radius: 50%; background: #E7DCCB; }
+.lesson-dot.is-on { background: #1F6F5C; }
+.lesson-board { background: #FFFDF7; border: 3px solid #DFC9AD; border-radius: 18px; padding: 14px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 190px; justify-content: center; }
+.lesson-pic { font-size: 54px; line-height: 1; }
+.lesson-line { font-size: 30px; font-weight: 800; color: #2E221B; text-align: center; line-height: 1.5; direction: ltr; }
+.lesson-target { color: #1F6F5C; }
+.lesson-word { color: #2E221B; }
+.lesson-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lesson-btn { font-size: 26px; padding: 12px 0; border-radius: 16px; border: 3px solid #2E221B;
+  background: #FFF; cursor: pointer; box-shadow: 0 3px 0 rgba(46,34,27,.5); }
+.lesson-btn.is-play { background: #F7B538; }
+.lesson-btn.is-next { background: #1F6F5C; color: #FFF; }
+.lesson-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.5); }
+.lesson-strip { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+.ph-chip { font-size: 10px; font-weight: 800; padding: 5px 0; border-radius: 8px; border: 2px solid #DFC9AD;
+  background: #FFF; color: #5C4B3F; cursor: pointer; direction: ltr; }
+.ph-chip.is-lesson { border-color: #1F6F5C; background: #DCFCE7; color: #124B3E; animation: phPulse 1.4s ease-in-out infinite; }
+.ph-chip.no-audio { opacity: .5; }
+@keyframes phPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.lesson-count { text-align: center; font-size: 14px; font-weight: 800; color: #5C4B3F; }
+.nav-courses-hot { position: relative; }
+.nav-courses-hot::after { content: 'جديد ✨'; position: absolute; top: 6px; inset-inline-end: 8px; font-size: 10px;
+  font-weight: 800; background: #2E221B; color: #FFF; padding: 2px 7px; border-radius: 999px; }
+@media print { .nav-courses-hot::after { content: none !important; } }

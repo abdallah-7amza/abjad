@@ -333,7 +333,7 @@
 
 /* فتح شاشة مباشرة من الرابط، مثال: index.html#numbers */
 (() => {
-  const map = { numbers: 'numbers', letters: 'letters', games: 'games', stickers: 'stickers', songs: 'songs', harakat: 'harakat', l2: 'l2', book: 'book' };
+  const map = { numbers: 'numbers', letters: 'letters', games: 'games', stickers: 'stickers', songs: 'songs', harakat: 'harakat', l2: 'l2', book: 'book', courses: 'courses' };
   function fromHash() {
     const key = (location.hash || '').replace('#', '').trim();
     if (map[key] && currentScreen !== map[key]) { try { showScreen(map[key]); } catch (_) {} }
