@@ -333,10 +333,10 @@
 
 /* فتح شاشة مباشرة من الرابط، مثال: index.html#numbers */
 (() => {
-  const map = { numbers: 'numbers', letters: 'letters', games: 'games', stickers: 'stickers', songs: 'songs', harakat: 'harakat', l2: 'l2' };
+  const map = { numbers: 'numbers', letters: 'letters', games: 'games', stickers: 'stickers', songs: 'songs', harakat: 'harakat', l2: 'l2', book: 'book' };
   function fromHash() {
     const key = (location.hash || '').replace('#', '').trim();
-    if (map[key]) { try { showScreen(map[key]); } catch (_) {} }
+    if (map[key] && currentScreen !== map[key]) { try { showScreen(map[key]); } catch (_) {} }
   }
   window.addEventListener('hashchange', fromHash);
   if (location.hash) setTimeout(fromHash, 60);

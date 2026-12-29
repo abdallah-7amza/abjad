@@ -130,9 +130,9 @@
           <span class="text-5xl leading-none" aria-hidden="true">أ ب ت</span>
           <span>الحروف</span>
         </button>
-      <button id="nav-book" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#8A5A2B;--btn-lip:#5E3C1B;--btn-ink:#FFFDF7;">
+      <button id="nav-book" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px] nav-book-hot" style="--btn-bg:#F7B538;--btn-lip:#B5820E;--btn-ink:#2E221B;">
           <span class="text-5xl leading-none" aria-hidden="true">📖</span>
-          <span>الكتاب</span>
+          <span>الْكِتَاب النَّاطِق</span>
         </button>
       <button id="nav-numbers" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
           <span class="text-5xl leading-none" aria-hidden="true">١٢٣</span>
@@ -167,18 +167,19 @@
   <!-- SCREEN: الأرقام والحساب -->
   <section id="screen-book" class="hidden anim-pop">
     <div class="book-print-head" aria-hidden="true">
-      <h2 class="book-print-title">كِتَابُ الْحُرُوفِ</h2>
-      <p class="book-print-sub">الْحُرُوفُ وَأَشْكَالُهَا وَالْحَرَكَاتُ وَالْكَلِمَاتُ بِتَرْتِيبِ نُورِ الْبَيَان</p>
+      <h2 class="book-print-title">كِتَابُ الْقِرَاءَةِ وَالْإِمْلَاء</h2>
+      <p class="book-print-sub">بِتَرْتِيبِ نُورِ الْبَيَانِ وَفَتْحِ الرَّحْمَنِ — الْحُرُوفُ وَالْحَرَكَاتُ وَالْمُدُودُ وَالتَّنْوِينُ وَالشَّدَّةُ وَالْقِرَاءَةُ وَالْإِمْلَاء</p>
     </div>
     <div class="book-head">
       <h2 class="book-title">الْكِتَابُ النَّاطِق</h2>
-      <p class="book-sub">كُلُّ الْحُرُوفِ وَأَشْكَالِهَا وَالْحَرَكَاتِ وَالْكَلِمَاتِ بِتَرْتِيبِ نُورِ الْبَيَان — اِلْمَسْ أَيَّ شَيْءٍ تَسْمَعْهُ.</p>
+      <p class="book-sub">الْحُرُوفُ وَالْأَشْكَالُ وَالْحَرَكَاتُ وَالْمُدُودُ وَالسُّكُونُ وَالتَّنْوِينُ وَالشَّدَّةُ وَاللَّامُ وَالْهَمْزَةُ وَالْقِرَاءَةُ وَالْإِمْلَاءُ وَالْكَلِمَاتُ — بِتَرْتِيبِ نُورِ الْبَيَانِ وَفَتْحِ الرَّحْمَنِ. اِلْمَسْ أَيَّ شَيْءٍ تَسْمَعْهُ.</p>
       <button type="button" id="book-print" class="book-print">🖨️ اِطْبَعِ الْكِتَابَ / PDF</button>
       <div class="book-jump" id="book-jump">
+        <button type="button" data-sec="index">📑 الفهرس</button>
         <button type="button" data-sec="letters">الحروف</button>
-        <button type="button" data-sec="forms">أشكال الحرف</button>
         <button type="button" data-sec="harakat">الحركات</button>
-        <button type="button" data-sec="words">الكلمات</button>
+        <button type="button" data-sec="reading">القراءة</button>
+        <button type="button" data-sec="dictation">الإملاء</button>
       </div>
     </div>
     <div id="book-body" class="book-body"></div>
