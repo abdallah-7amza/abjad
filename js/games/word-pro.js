@@ -77,6 +77,7 @@
     stopWordProTimer();
     let score = 0;
     let combo = 0;
+    const correctLetters = new Set();
     let maxCombo = 0;
     let hearts = 3;
     let round = 0;
@@ -94,7 +95,7 @@
           <div class="text-7xl mb-2">${won ? '🏆⚡👑' : '💪🔄'}</div>
           <h3 class="text-3xl font-extrabold mb-3 ${won ? 'text-[#15803D]' : 'text-[#C94938]'}">${won ? 'عَبْقَرِيُّ الْكَلِمَاتِ!' : 'مُحَاوَلَةٌ رَائِعَةٌ! حَاوِلْ ثَانِيَةً'}</h3>
           <div class="flex items-center justify-center gap-3 mb-5 flex-wrap">
-            <span class="bg-[#FEF3C7] border-2 border-[#D97706] rounded-2xl px-4 py-2 text-xl font-extrabold">🎯 النِّقَاط: ${score}</span>
+            <span class="bg-[#FEF3C7] border-2 border-[#D97706] rounded-2xl px-4 py-2 text-xl font-extrabold">🎯 النِّقَاط: ${arNum(score)}</span>
             <span class="bg-[#FEE2E2] border-2 border-[#DC2626] rounded-2xl px-4 py-2 text-xl font-extrabold">🔥 أَقْوَى سِلْسِلَة: ×${maxCombo}</span>
           </div>
           <button id="btn-wp-replay" type="button" class="sb-btn px-8 py-4 text-2xl" style="--btn-bg:#1E293B;--btn-lip:#0F172A;--btn-ink:#FDE047;">⚡ تَحَدٍّ جَدِيدٌ</button>
@@ -106,7 +107,13 @@
     function renderRound() {
       stopWordProTimer();
       if (hearts <= 0) { showGameOver(false); return; }
-      if (round >= totalRounds) { awardStar('أ', 'game', `بطل تحدي الكلمات! ${score} نقطة`); showGameOver(true); return; }
+      if (round >= totalRounds) {
+        /* النجمة للحروف اللي الطفل جاوبها صح في الجولة دي، مش لحرف «أ» ثابت */
+        const won = Array.from(correctLetters);
+        won.forEach((ch, i) => awardStar(ch, 'game', `بطل تحدي الكلمات! ${arNum(score)} نقطة`, { quiet: i < won.length - 1 }));
+        showGameOver(true);
+        return;
+      }
 
       const item = buildWordProItem();
       const posLabel = item.pos === 'i' ? 'أَوَّلُ الْكَلِمَةِ' : (item.pos === 'm' ? 'وَسَطُ الْكَلِمَةِ' : 'آخِرُ الْكَلِمَةِ');
@@ -119,7 +126,7 @@
       startGameStage(speakPrompt);
 
       const dots = document.getElementById('game-round-dots');
-      if (dots) dots.innerHTML = `<span class="text-lg font-extrabold">${'❤️'.repeat(hearts)}${'🤍'.repeat(3 - hearts)}</span> <span class="text-sm font-extrabold text-[#5C4B3F] mr-1">${round + 1}/${totalRounds}</span>`;
+      if (dots) dots.innerHTML = `<span class="text-lg font-extrabold">${'❤️'.repeat(hearts)}${'🤍'.repeat(3 - hearts)}</span> <span class="text-sm font-extrabold text-[#5C4B3F] mr-1">${arNum(round + 1)}/${arNum(totalRounds)}</span>`;
 
       const content = document.getElementById('game-content');
       content.innerHTML = `
@@ -146,9 +153,9 @@
 
         <!-- Score & Timer Row -->
         <div class="flex items-center justify-between gap-2 mb-2 px-1">
-          <span class="bg-[#FEF3C7] border-2 border-[#D97706] rounded-full px-3 py-0.5 text-sm sm:text-base font-extrabold">🎯 ${score}</span>
+          <span class="bg-[#FEF3C7] border-2 border-[#D97706] rounded-full px-3 py-0.5 text-sm sm:text-base font-extrabold">🎯 ${arNum(score)}</span>
           <span class="bg-[#EEF2FF] border-2 border-[#4F46E5] rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold text-[#3730A3]">${posLabel}</span>
-          <span class="bg-[#FEE2E2] border-2 border-[#DC2626] rounded-full px-3 py-0.5 text-sm sm:text-base font-extrabold">🔥 ×${combo}</span>
+          <span class="bg-[#FEE2E2] border-2 border-[#DC2626] rounded-full px-3 py-0.5 text-sm sm:text-base font-extrabold">🔥 ×${arNum(combo)}</span>
         </div>
 
         ${wpCfg.level === 'expert' ? '<div class="w-full h-3 bg-[#E2E8F0] border-2 border-[#1E293B] rounded-full overflow-hidden mb-3"><div id="wp-timer-bar" class="h-full bg-[#16A34A] transition-all duration-100 ease-linear" style="width:100%"></div></div>' : ''}
@@ -224,6 +231,7 @@
             score += bonus;
             round++;
             recordLetterResult(item.ch, true);
+            correctLetters.add(item.ch);   // النجمة بتروح للحروف اللي اتجاوبت صح فعلاً
             btn.style.setProperty('--btn-bg', '#DCFCE7');
             btn.style.setProperty('--btn-lip', '#15803D');
             const wd = document.getElementById('wp-word-display');
@@ -248,7 +256,7 @@
             btn.style.setProperty('--btn-bg', '#FEE2E2');
             btn.style.setProperty('--btn-lip', '#DC2626');
             btn.disabled = true;
-            if (dots) dots.innerHTML = `<span class="text-lg font-extrabold">${'❤️'.repeat(Math.max(0, hearts))}${'🤍'.repeat(Math.max(0, 3 - hearts))}</span> <span class="text-sm font-extrabold text-[#5C4B3F] mr-1">${round + 1}/${totalRounds}</span>`;
+            if (dots) dots.innerHTML = `<span class="text-lg font-extrabold">${'❤️'.repeat(Math.max(0, hearts))}${'🤍'.repeat(Math.max(0, 3 - hearts))}</span> <span class="text-sm font-extrabold text-[#5C4B3F] mr-1">${arNum(round + 1)}/${arNum(totalRounds)}</span>`;
             if (hearts <= 0) {
               locked = true;
               stopWordProTimer();

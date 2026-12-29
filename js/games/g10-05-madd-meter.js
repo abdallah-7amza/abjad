@@ -26,7 +26,7 @@
           <h3 class="text-2xl font-extrabold text-[#134E4A] mb-2">📏 مِقْيَاسُ الْمَدِّ</h3>
           ${g10TierBar(tier, launchG5, { easy: '🟢 فتح / مد ألف', mid: '🟡 كل الحركات', pro: '🔴 اضغط واستمر' })}
           <div class="flex justify-center gap-3 mb-3 text-sm font-extrabold">
-            <span class="px-3 py-1 rounded-full bg-[#CCFBF1] border-2 border-[#0D9488]">⭐ ${score}</span>
+            <span class="px-3 py-1 rounded-full bg-[#CCFBF1] border-2 border-[#0D9488]">⭐ ${arNum(score)}</span>
             <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border-2 border-[#D97706]">🔥 ${streak}</span>
           </div>
           <div class="max-w-sm mx-auto bg-[#FFF8EC] border-4 border-[#0D9488] rounded-3xl p-4 mb-4">

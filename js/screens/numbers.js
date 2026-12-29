@@ -67,15 +67,17 @@ function numSayHasBank() {
   const eng = audioEngine();
   try { return !!(eng && eng.numHasBank && eng.numHasBank()); } catch (_) { return false; }
 }
-/* المعادلة: ٤ + ٣ = ؟  →  [٤، زائد، ٣، يساوي، ٧] */
-function numExprSpeech(expr, total) {
+/* المعادلة المسموعة: ٤ + ٣ = ؟  →  [٤، زائد، ٣، يساوي]
+   الناتج مش بيتقال خالص — إلا في «العدد الناقص» لأن الناتج هناك مكتوب في السؤال
+   والإجابة هي الجزء المخفي (speakTotal=true). */
+function numExprSpeech(expr, total, speakTotal) {
   const out = [];
   (expr || []).forEach(part => {
     if (typeof part === 'number') out.push(...numClipIds(part));
     else if (part !== '?') out.push(NUM_PHRASE[part]);
   });
   out.push(NUM_PHRASE.equals);
-  if (typeof total === 'number') out.push(...numClipIds(total));
+  if (speakTotal && typeof total === 'number') out.push(...numClipIds(total));
   return out;
 }
 /* اللي الشاشة بتقوله مع كل سؤال — من strings القسم نفسها */
@@ -90,8 +92,8 @@ function numQuestionSpeech(q, s) {
     case 'teen': out.push(numPhrase('cubes')); break;
     case 'tens': out.push(numPhrase('cubes2')); break;
     case 'word': out.push(numPhrase('word')); break;
-    case 'ops': out.push(...numExprSpeech(q.expr, q.total), numPhrase('opsHint')); break;
-    case 'missing': out.push(...numExprSpeech(q.expr, q.total)); break;
+    case 'ops': out.push(...numExprSpeech(q.expr, q.total, false), numPhrase('opsHint')); break;
+    case 'missing': out.push(...numExprSpeech(q.expr, q.total, true)); break;
     default: out.push(...numExprSpeech(q.expr, q.total));
   }
   return out;
@@ -99,8 +101,14 @@ function numQuestionSpeech(q, s) {
 
 
 
-/* مفيش أقفال: كل المستويات مفتوحة من أول مرة، في الوضعين */
-function numLevelUnlocked() { return true; }
+/* شرط الانتقال: المستوى بيفتح لما اللي قبله ينجح (minScore).
+   أول مستوى مفتوح دايمًا، ووضع الكبار كله مفتوح عشان يختار من أي مكان. */
+function numLevelUnlocked(idx) {
+  if (numIsAdult()) return true;
+  if (!idx) return true;
+  const prev = NUM_LADDER[idx - 1];
+  return !!(prev && numProgress.done[prev.id]);
+}
 
 /* أرقام عربية-هندية */
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -121,10 +129,14 @@ function numShowPane(showMap) {
 
 function numLevelCard(lv, idx) {
   const done = !!numProgress.done[lv.id];
-  const line = lv.line || lv.goal || '';
+  const locked = !done && !numLevelUnlocked(idx);
+  const prevLv = locked ? NUM_LADDER[idx - 1] : null;
+  const line = locked
+    ? `يتفتح بعد ما تخلّص «${prevLv ? prevLv.title : ''}»`
+    : (lv.line || lv.goal || '');
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'num-level' + (done ? ' is-done' : '');
+  b.className = 'num-level' + (done ? ' is-done' : '') + (locked ? ' is-locked' : '');
   b.innerHTML = `
     <span class="num-level-idx">${done ? '✓' : ar(idx + 1)}</span>
     <span class="num-level-body">
@@ -132,9 +144,13 @@ function numLevelCard(lv, idx) {
       <span class="num-level-goal">${line}</span>
       ${numIsAdult() && lv.adultHint ? `<span class="num-level-tech">${lv.adultHint}</span>` : ''}
     </span>
-    <span class="num-level-go" aria-hidden="true">ابدأ ›</span>`;
+    <span class="num-level-go" aria-hidden="true">${locked ? '🔒' : 'ابدأ ›'}</span>`;
   b.addEventListener('click', () => {
     try { AudioEngine.play('pop'); } catch (_) {}
+    if (locked) {
+      showToast(`خَلِّصْ «${prevLv ? prevLv.title : ''}» الأَوَّل`, '🔒');
+      return;
+    }
     try { startNumLevel(idx); } catch (e) { console.warn('startNumLevel failed', e); try { showToast('حصلت مشكلة، جرّب تاني', '⚠️'); } catch (_) {} }
   });
   return b;
@@ -229,6 +245,18 @@ function numOptions(answer, spread, lo) {
   while (set.size < 4) set.add(answer + set.size * 3 + 1);
   return numShuffle([...set]);
 }
+/* اختيارات جوّه مدى مقفول [lo, hi] — بتتخدم في كل مولّدات الأسئلة
+   عشان مفيش اختيار يطلع برّه المدى اللي الطفل بيتعلمه. */
+function numOptionsWithin(answer, spread, lo, hi) {
+  const set = new Set([answer]);
+  let guard = 0;
+  while (set.size < 4 && guard++ < 200) {
+    const v = answer + numRnd(-spread, spread);
+    if (v >= lo && v <= hi && v !== answer) set.add(v);
+  }
+  for (let v = lo; v <= hi && set.size < 4; v++) if (!set.has(v)) set.add(v);
+  return numShuffle([...set]);
+}
 /* اختيارات جوّه مدى مقفول (من lo لـhi) — عشان كل اختيار يبقى على الخط */
 function numOptionsIn(answer, count, lo, hi) {
   const set = new Set([answer]);
@@ -277,7 +305,7 @@ function makeNumQuestion(lv) {
 
   if (type === 'count') {
     const n = numRnd(lo, Math.min(hi, 10));
-    return { type, ask: 'كَمْ عَدَدُ هَذِهِ؟', body: numItems(n, em), answer: n, options: numOptions(n, 2, 1) };
+    return { type, ask: 'كَمْ عَدَدُ هَذِهِ؟', body: numItems(n, em), answer: n, options: numOptionsWithin(n, 2, 1, Math.min(hi, 10)) };
   }
   if (type === 'compare') {
     const equalChance = Math.random() < 0.25;
@@ -304,23 +332,28 @@ function makeNumQuestion(lv) {
   if (type === 'before') {
     const n = numRnd(2, 10);
     const after = Math.random() < 0.5;
-    return { type, ask: after ? `مَا الْعَدَدُ الَّذِي بَعْدَ ${ar(n)}؟` : `مَا الْعَدَدُ الَّذِي قَبْلَ ${ar(n)}؟`, answer: after ? n + 1 : n - 1, options: numOptions(after ? n + 1 : n - 1, 2, 0), spoken: n, after };
+    return { type, ask: after ? `مَا الْعَدَدُ الَّذِي بَعْدَ ${ar(n)}؟` : `مَا الْعَدَدُ الَّذِي قَبْلَ ${ar(n)}؟`, answer: after ? n + 1 : n - 1, options: numOptionsWithin(after ? n + 1 : n - 1, 2, 1, hi + 1), spoken: n, after };
   }
   if (type === 'add') {
-    const a = numRnd(lo, Math.max(lo, Math.floor(hi / 2)));
-    const b = numRnd(lo, Math.max(lo, Math.min(hi - a, hi)));
+    /* cap = أكبر ناتج مسموح في المستوى (١٠ في «الجمع حتى ١٠»، ١٠٠ في «حتى ١٠٠»).
+       من غيره المدى بيقف عند hi والناتج ممكن يعدّيه أو مايوصلوش. */
+    const cap = lv.cap || hi * 2;
+    const aMax = lv.cap ? Math.min(cap - 1, hi) : Math.max(lo, Math.floor(hi / 2));
+    const a = numRnd(Math.max(1, lo), Math.max(1, aMax));
+    const bMax = Math.min(cap - a, hi);
+    const b = numRnd(lv.cap ? 1 : Math.max(1, lo), Math.max(1, bMax));
     const ans = a + b;
-    return { type, ask: `${ar(a)} + ${ar(b)} = ؟`, body: ans <= 20 ? numAddPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'plus', b], total: ans, options: numOptions(ans, 3, 1) };
+    return { type, ask: `${ar(a)} + ${ar(b)} = ؟`, body: ans <= 20 ? numAddPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'plus', b], total: ans, options: numOptionsWithin(ans, 3, 1, cap) };
   }
   if (type === 'sub') {
     const a = numRnd(Math.max(lo, 2), hi);
     const b = numRnd(1, Math.max(1, a - 1));
     const ans = a - b;
-    return { type, ask: `${ar(a)} − ${ar(b)} = ؟`, body: a <= 20 ? numSubPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'minus', b], total: ans, options: numOptions(ans, 3, 0) };
+    return { type, ask: `${ar(a)} − ${ar(b)} = ؟`, body: a <= 20 ? numSubPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'minus', b], total: ans, options: numOptionsWithin(ans, 3, 0, hi) };
   }
   if (type === 'teen') {
     const ones = numRnd(1, 9);
-    return { type, ask: 'كَمْ عَدَدُ الْمَكَعَّبَات؟', body: `<div class="num-blocks"><span class="num-ten"></span>${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div>`, answer: 10 + ones, options: numOptions(10 + ones, 3, 1) };
+    return { type, ask: 'كَمْ عَدَدُ الْمَكَعَّبَات؟', body: `<div class="num-blocks"><span class="num-ten"></span>${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div>`, answer: 10 + ones, options: numOptionsWithin(10 + ones, 3, 11, 19) };
   }
   if (type === 'missing') {
     // المستوى ده مش طرح: لازم معامل مخفي والناتج ظاهر
@@ -329,18 +362,18 @@ function makeNumQuestion(lv) {
     const b = total - a;
     if (Math.random() < 0.5) {
       // أ + ؟ = المجموع
-      return { type, ask: `${ar(a)} + ؟ = ${ar(total)}`, answer: b, expr: [a, 'plus', '?'], total, options: numOptions(b, 2, 1) };
+      return { type, ask: `${ar(a)} + ؟ = ${ar(total)}`, answer: b, expr: [a, 'plus', '?'], total, options: numOptionsWithin(b, 2, 1, 10) };
     }
     // المجموع − ؟ = ب
-    return { type, ask: `${ar(total)} − ؟ = ${ar(b)}`, answer: a, expr: [total, 'minus', '?'], total: b, options: numOptions(a, 2, 0) };
+    return { type, ask: `${ar(total)} − ؟ = ${ar(b)}`, answer: a, expr: [total, 'minus', '?'], total: b, options: numOptionsWithin(a, 2, 1, 10) };
   }
   if (type === 'tens') {
     const tens = numRnd(1, 9), ones = numRnd(0, 9);
-    return { type, ask: 'كَمْ عَدَدُ هَذِهِ الْمَكَعَّبَات؟', body: `<div class="num-blocks">${Array.from({ length: tens }, () => '<span class="num-ten"><b>١٠</b></span>').join('')}${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div><div class="num-sub-note">كُلُّ عَمُودٍ = عَشَرَة</div>`, answer: tens * 10 + ones, options: numOptions(tens * 10 + ones, 11, 1) };
+    return { type, ask: 'كَمْ عَدَدُ هَذِهِ الْمَكَعَّبَات؟', body: `<div class="num-blocks">${Array.from({ length: tens }, () => '<span class="num-ten"><b>١٠</b></span>').join('')}${Array.from({ length: ones }, () => '<span class="num-one"></span>').join('')}</div><div class="num-sub-note">كُلُّ عَمُودٍ = عَشَرَة</div>`, answer: tens * 10 + ones, options: numOptionsWithin(tens * 10 + ones, 11, 10, 99) };
   }
   if (type === 'mul') {
     const a = numRnd(2, lv.range[1]), b = numRnd(2, 5);
-    return { type, ask: `${ar(a)} × ${ar(b)} = ؟`, body: `<div class="num-groups">${Array.from({ length: a }, () => `<div class="num-row">${Array.from({ length: b }, () => '<span class="num-dot"></span>').join('')}</div>`).join('')}</div>`, answer: a * b, expr: [a, 'times', b], total: a * b, options: numOptions(a * b, 4, 1) };
+    return { type, ask: `${ar(a)} × ${ar(b)} = ؟`, body: `<div class="num-groups">${Array.from({ length: a }, () => `<div class="num-row">${Array.from({ length: b }, () => '<span class="num-dot"></span>').join('')}</div>`).join('')}</div>`, answer: a * b, expr: [a, 'times', b], total: a * b, options: numOptionsWithin(a * b, 4, 1, hi * 5) };
   }
   if (type === 'word') {
     // المسألة لازم تكون دقيقة: في القسمة بنختار المقسوم عليه والناتج والمقسوم = حاصل ضربهما،
@@ -371,12 +404,12 @@ function makeNumQuestion(lv) {
   if (type === 'ops') {
     const a = numRnd(2, 9), b = numRnd(2, 9), c = numRnd(2, 6);
     const ans = a + b * c;
-    return { type, ask: `${ar(a)} + ${ar(b)} × ${ar(c)} = ؟`, body: '<div class="num-hint">الضَّرْبُ قَبْلَ الْجَمْع</div>', answer: ans, expr: [a, 'plus', b, 'times', c], total: ans, options: numOptions(ans, 6, 1) };
+    return { type, ask: `${ar(a)} + ${ar(b)} × ${ar(c)} = ؟`, body: '<div class="num-hint">الضَّرْبُ قَبْلَ الْجَمْع</div>', answer: ans, expr: [a, 'plus', b, 'times', c], total: ans, options: numOptionsWithin(ans, 6, 1, 63) };
   }
   // div
   const b = numRnd(2, 9);
   const ans = numRnd(2, 12);
-  return { type: 'div', ask: `${ar(b * ans)} ÷ ${ar(b)} = ؟`, answer: ans, _a: b * ans, _b: b, expr: [b * ans, 'div', b], total: ans, options: numOptions(ans, 3, 1) };
+  return { type: 'div', ask: `${ar(b * ans)} ÷ ${ar(b)} = ؟`, answer: ans, _a: b * ans, _b: b, expr: [b * ans, 'div', b], total: ans, options: numOptionsWithin(ans, 3, 1, 12) };
 }
 
 /* ---------- المسرح ---------- */
@@ -412,6 +445,7 @@ function buildNumStageShell() {
 function startNumLevel(idx) {
   const lv = NUM_LADDER[idx];
   if (!lv) return;
+  if (!numLevelUnlocked(idx)) return;   // مفيش دخول لمستوى لسه مقفول
   numSession = { idx, lv, round: 0, right: 0 };
   const stage = document.getElementById('num-stage');
   if (!stage) return;

@@ -23,7 +23,7 @@
           ${g10TierBar(tier, t => launchG8(t, bank), { easy: '🟢 ٢×٢ سهل', mid: '🟡 ٢×٣ متوسط', pro: '🔴 قرآن متقدم' })}
           <div class="flex justify-center gap-2 mb-3 flex-wrap">
             <button id="g8-bank" type="button" class="px-3.5 py-1 rounded-full font-extrabold text-xs border-2 border-[#14532D] cursor-pointer ${bank === 'quran' ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[#FEF3C7] text-[#78350F]'}">${bank === 'quran' ? '🕌 أَمْثِلَةُ الْقُرْآنِ' : '📚 نُورُ الْبَيَانِ وَفَتْحُ الرَّحْمٰنِ'}</button>
-            <span class="px-3 py-1 rounded-full bg-[#DCFCE7] border-2 border-[#15803D] font-extrabold text-xs">⭐ ${score}</span>
+            <span class="px-3 py-1 rounded-full bg-[#DCFCE7] border-2 border-[#15803D] font-extrabold text-xs">⭐ ${arNum(score)}</span>
             <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border-2 border-[#D97706] font-extrabold text-xs">🔥 ${streak}</span>
           </div>
           <div class="max-w-md mx-auto mb-3 p-3 rounded-2xl bg-[#FFF8EC] border-3 border-[#15803D] text-lg font-extrabold text-[#14532D]">

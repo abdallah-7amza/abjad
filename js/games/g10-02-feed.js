@@ -116,15 +116,15 @@
       };
       g10ReplayFn = () => playLetter();
       const faceMarkup = ani.sheet
-        ? `<span id="g2-face" class="g2-sprite" style="background-image:url('${ani.sheet}');background-size:${g2Cols * 100}% ${g2Rows * 100}%" role="img" aria-label="${ani.n}"></span>`
-        : `<img id="g2-face" class="g2-face" src="${g2AnimalSrc(ani.id)}" alt="${ani.n}" draggable="false">`;
+        ? `<span id="g2-face" class="g2-sprite" style="background-image:url('${ani.sheet}');background-size:${g2Cols * 100}% ${g2Rows * 100}%" role="img" aria-label="${arNum(ani.n)}"></span>`
+        : `<img id="g2-face" class="g2-face" src="${g2AnimalSrc(ani.id)}" alt="${arNum(ani.n)}" draggable="false">`;
       host.innerHTML = `
         <div dir="rtl" class="text-center g2-round">
           <h3 class="text-2xl font-extrabold text-[#831843] mb-2"><img class="g2-title-icon" src="assets/art/animals/rabbit.webp" alt=""> أَطْعِمِ الْحَيَوَانَ</h3>
           ${g10TierBar(tier, launchG2, { easy: '🟢 ٣–٥ سنوات', mid: '🟡 ٥–٦ سنوات', pro: '🔴 الحركات' })}
-          <div class="inline-block px-4 py-1 rounded-full bg-[#FCE7F3] border-2 border-[#DB2777] font-extrabold text-sm mb-3">⭐ ${score} • اضغط على ${ani.n} لسماع الصوت</div>
+          <div class="inline-block px-4 py-1 rounded-full bg-[#FCE7F3] border-2 border-[#DB2777] font-extrabold text-sm mb-3">⭐ ${arNum(score)} • اضغط على ${arNum(ani.n)} لسماع الصوت</div>
           <div class="g2-stage">
-            <button id="g2-animal" type="button" class="g2-animal-btn" aria-label="اسمع صوت ${ani.n}">
+            <button id="g2-animal" type="button" class="g2-animal-btn" aria-label="اسمع صوت ${arNum(ani.n)}">
               <span class="g2-animal-frame">${faceMarkup}</span>
               <span class="g2-listen">🔊 اسْمَعْنِي</span>
               <span id="g2-spark" class="g2-spark" aria-hidden="true">✨</span>

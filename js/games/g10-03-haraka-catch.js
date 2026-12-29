@@ -65,7 +65,7 @@
     };
     const updateHud = () => {
       const s = host.querySelector('#g3-score'), c = host.querySelector('#g3-combo'), h = host.querySelector('#g3-hearts');
-      if (s) s.textContent = '⭐ ' + score;
+      if (s) s.textContent = '⭐ ' + arNum(score);
       if (c) c.textContent = '×' + combo;
       if (h) h.textContent = tier === 'easy' ? '♾️' : '❤️'.repeat(Math.max(0, hearts));
     };
@@ -88,7 +88,7 @@
             if (score % 30 === 0) newTarget();
           } else {
             combo = 1; AudioEngine.play('wrong'); g10Tick(target.ch, false);
-            if (tier !== 'easy') { hearts--; if (hearts <= 0) { alive = false; host.innerHTML = `<div dir="rtl" class="text-center py-8"><div class="text-6xl mb-2">🏁</div><h3 class="text-3xl font-extrabold mb-2">نَتِيجَتُكَ: ${score}</h3><button id="g3-retry" type="button" class="sb-btn px-6 py-3 text-xl" style="--btn-bg:#0284C7;--btn-ink:#fff;--btn-lip:#0C4A6E;">الْعَبْ مَرَّةً أُخْرَى</button></div>`; host.querySelector('#g3-retry')?.addEventListener('click', () => launchG3(tier)); return; } }
+            if (tier !== 'easy') { hearts--; if (hearts <= 0) { alive = false; host.innerHTML = `<div dir="rtl" class="text-center py-8"><div class="text-6xl mb-2">🏁</div><h3 class="text-3xl font-extrabold mb-2">نَتِيجَتُكَ: ${arNum(score)}</h3><button id="g3-retry" type="button" class="sb-btn px-6 py-3 text-xl" style="--btn-bg:#0284C7;--btn-ink:#fff;--btn-lip:#0C4A6E;">الْعَبْ مَرَّةً أُخْرَى</button></div>`; host.querySelector('#g3-retry')?.addEventListener('click', () => launchG3(tier)); return; } }
           }
           updateHud();
         } else if (d.y > 330) {
