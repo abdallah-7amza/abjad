@@ -130,6 +130,15 @@
       l
     );
 
+    /* الكتاب الناطق في صفحة الحرف: الحرف والكلمة والجملة كل واحد بيتكلم لوحده */
+    if (typeof bookSay === 'function') {
+      const heroEl = document.getElementById('detail-hero-letter');
+      const wordEl = document.getElementById('detail-word');
+      const emojiEl = document.getElementById('detail-emoji');
+      if (heroEl) { heroEl.classList.remove('sayable'); bookSay(heroEl, l.name, () => AudioEngine.playLetterVoice(l.ch)); }
+      if (wordEl) { wordEl.classList.remove('sayable'); if (bookCanWord(l.word)) bookSay(wordEl, l.word, () => AudioEngine.playNBWord(l.word)); }
+      if (emojiEl) { emojiEl.classList.remove('sayable'); if (bookCanWord(l.word)) bookSay(emojiEl, l.word, () => AudioEngine.playNBWord(l.word)); }
+    }
     renderFormsCards(document.getElementById('detail-forms-grid'), l.ch);
     setupTracingCanvas('tracing-canvas', l.ch);
     document.getElementById('trace-feedback').textContent = '';

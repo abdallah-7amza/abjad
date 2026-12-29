@@ -130,6 +130,10 @@
           <span class="text-5xl leading-none" aria-hidden="true">أ ب ت</span>
           <span>الحروف</span>
         </button>
+      <button id="nav-book" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#8A5A2B;--btn-lip:#5E3C1B;--btn-ink:#FFFDF7;">
+          <span class="text-5xl leading-none" aria-hidden="true">📖</span>
+          <span>الكتاب</span>
+        </button>
       <button id="nav-numbers" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
           <span class="text-5xl leading-none" aria-hidden="true">١٢٣</span>
           <span>الأرقام والحساب</span>
@@ -161,6 +165,20 @@
   </section>
 
   <!-- SCREEN: الأرقام والحساب -->
+  <section id="screen-book" class="hidden anim-pop">
+    <div class="book-head">
+      <h2 class="book-title">الْكِتَابُ النَّاطِق</h2>
+      <p class="book-sub">كُلُّ الْحُرُوفِ وَأَشْكَالِهَا وَالْحَرَكَاتِ وَالْكَلِمَاتِ بِتَرْتِيبِ نُورِ الْبَيَان — اِلْمَسْ أَيَّ شَيْءٍ تَسْمَعْهُ.</p>
+      <div class="book-jump" id="book-jump">
+        <button type="button" data-sec="letters">الحروف</button>
+        <button type="button" data-sec="forms">أشكال الحرف</button>
+        <button type="button" data-sec="harakat">الحركات</button>
+        <button type="button" data-sec="words">الكلمات</button>
+      </div>
+    </div>
+    <div id="book-body" class="book-body"></div>
+  </section>
+
   <section id="screen-numbers" class="hidden anim-pop">
     <div class="num-head">
       <h2 class="num-title">الأَرْقَامُ وَالْحِسَاب</h2>
@@ -917,6 +935,7 @@
 <script src="js/screens/detail.js"></script>
 <script src="js/screens/trace.js"></script>
 <script src="js/screens/harakat.js"></script>
+<script src="js/screens/book.js"></script>
 <script src="js/screens/songs.js"></script>
 <script src="js/screens/stickers.js"></script>
 <script src="js/screens/parent.js"></script>

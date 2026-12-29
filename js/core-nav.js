@@ -4,7 +4,7 @@
    ============================================================ */
 'use strict';
   // === 5. NAVIGATION ===
-  const SCREENS = ['home', 'letters', 'detail', 'games', 'songs', 'stickers', 'harakat', 'l2', 'numbers'];
+  const SCREENS = ['home', 'letters', 'detail', 'games', 'songs', 'stickers', 'harakat', 'l2', 'numbers', 'book'];
   let currentScreen = 'home';
   let currentLetterIdx = 0;
 
@@ -35,6 +35,7 @@
     else if (name === 'stickers') { renderStickers(); }
     else if (name === 'harakat') { renderHarakatBoard(harakatCurrentLetter); }
     else if (name === 'numbers') { renderNumbersScreen(); }
+    else if (name === 'book') { renderBook(); }
     else if (name === 'songs') { renderCinema(-1); }
     else if (name === 'games') {
       document.getElementById('games-menu').classList.remove('hidden');

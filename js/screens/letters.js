@@ -51,6 +51,11 @@
           <span class="fp-word">${highlightLetterInWord(it.word, ch, it.pos)}</span>
         </span>
       `;
+      /* الكتاب الناطق: الشكل والكلمة يتقالوا لوحدهم باللمس */
+      const shEl = card.querySelector('.fp-shape');
+      const wdEl = card.querySelector('.fp-word');
+      if (shEl && typeof bookSay === 'function' && bookCanLetter(ch)) bookSay(shEl, it.title + ' ' + ch, () => AudioEngine.playLetterOnly(ch));
+      if (wdEl && typeof bookSay === 'function' && bookCanWord(it.word)) bookSay(wdEl, it.word, () => AudioEngine.playNBWord(it.word));
       card.addEventListener('click', () => {
         AudioEngine.play('pop');
         card.classList.add('scale-105');
