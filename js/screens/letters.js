@@ -41,11 +41,15 @@
       card.className = 'rounded-2xl p-2.5 sm:p-4 border-[3px] transition-transform active:scale-95 cursor-pointer flex flex-col items-center justify-between shadow-sm';
       card.style.background = it.bg;
       card.style.borderColor = it.border;
+      /* الترتيب: العنوان، وبعده الصورة، وتحتها الشكل والكلمة جنب بعض —
+         عشان الطفل يقارن شكل الحرف بالكلمة على طول من غير ما عينه تنزل لتحت. */
       card.innerHTML = `
-        <span class="text-[11px] sm:text-sm font-extrabold text-[#5C4B3F] mb-1">${it.title}</span>
-        <span class="text-5xl sm:text-6xl font-extrabold leading-tight my-1" style="color:${it.color};">${it.shape}</span>
-        <span class="text-3xl sm:text-4xl my-1 leading-none" aria-hidden="true">${it.emoji}</span>
-        <span class="text-sm sm:text-lg font-extrabold text-[#2E221B] mt-0.5 leading-snug">${highlightLetterInWord(it.word, ch, it.pos)}</span>
+        <span class="fp-title">${it.title}</span>
+        <span class="fp-pic" aria-hidden="true">${it.emoji}</span>
+        <span class="fp-pair">
+          <span class="fp-shape" style="color:${it.color};">${it.shape}</span>
+          <span class="fp-word">${highlightLetterInWord(it.word, ch, it.pos)}</span>
+        </span>
       `;
       card.addEventListener('click', () => {
         AudioEngine.play('pop');

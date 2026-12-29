@@ -529,6 +529,23 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 }
 
 /* ============================================================
+   كارت أشكال الحرف (أوّل / وَسَط / آخِر الكلام)
+   الصورة فوق، والشكل والكلمة جنب بعض تحتها — مش الصورة بينهم.
+   ============================================================ */
+.fp-title { display: block; font-size: 13px; font-weight: 800; color: #5C4B3F; line-height: 1.2; }
+.fp-pic { display: block; font-size: 34px; line-height: 1; margin: 5px 0 4px; }
+.fp-pair { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.fp-shape { font-size: 46px; font-weight: 800; line-height: 1.15; }
+.fp-word { font-size: 22px; font-weight: 800; color: #2E221B; line-height: 1.25; }
+@media (min-width: 640px) {
+  .fp-title { font-size: 15px; }
+  .fp-pic { font-size: 38px; }
+  .fp-pair { gap: 8px; }
+  .fp-shape { font-size: 44px; }
+  .fp-word { font-size: 19px; }
+}
+
+/* ============================================================
    أرقام أوضح: ٣ / ٤ / ٥ / ٠ كانت متشابهة في الحجم الصغير
    الخيارات بقت 2x2 والرقم 42px بدل 22px
    ============================================================ */
