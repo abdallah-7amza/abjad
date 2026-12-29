@@ -98,7 +98,7 @@ const NUM_LADDER = [
   {
     id: 'div', band: 'adult', title: 'الْقِسْمَةُ وَالْأَعْدَادُ الْكَبِيرَة',
     goal: 'قسمة بدون باقٍ وحساب ذهني سريع',
-    types: ['div', 'add', 'sub'], range: [20, 200], rounds: 8, minScore: 0.75,
+    types: ['div', 'add', 'sub'], range: [20, 200], cap: 200, rounds: 8, minScore: 0.75,
     emojis: ['🧮'],
     adultHint: 'قسمة مضبوطة وحساب ذهني بأعداد كبيرة.'
   },

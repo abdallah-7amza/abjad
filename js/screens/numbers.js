@@ -330,9 +330,10 @@ function makeNumQuestion(lv) {
     return { type, ask: 'أَيُّ عَدَدٍ عِنْدَ الْعَلَامَة؟', line: { max, at: p, art }, answer: p, options: numOptionsIn(p, 3, 1, max) };
   }
   if (type === 'before') {
-    const n = numRnd(2, 10);
+    /* نفس مدى خط الأعداد: «اللي بعد» و«اللي قبل» جوّه ١..max، فمفيش إجابة برّه المستوى */
+    const n = numRnd(2, Math.max(2, Math.min(5, Math.max(3, hi)) - 1));
     const after = Math.random() < 0.5;
-    return { type, ask: after ? `مَا الْعَدَدُ الَّذِي بَعْدَ ${ar(n)}؟` : `مَا الْعَدَدُ الَّذِي قَبْلَ ${ar(n)}؟`, answer: after ? n + 1 : n - 1, options: numOptionsWithin(after ? n + 1 : n - 1, 2, 1, hi + 1), spoken: n, after };
+    return { type, ask: after ? `مَا الْعَدَدُ الَّذِي بَعْدَ ${ar(n)}؟` : `مَا الْعَدَدُ الَّذِي قَبْلَ ${ar(n)}؟`, answer: after ? n + 1 : n - 1, options: numOptionsWithin(after ? n + 1 : n - 1, 2, 1, Math.min(5, Math.max(3, hi))), spoken: n, after };
   }
   if (type === 'add') {
     /* cap = أكبر ناتج مسموح في المستوى (١٠ في «الجمع حتى ١٠»، ١٠٠ في «حتى ١٠٠»).
@@ -566,7 +567,8 @@ function finishNumLevel() {
   document.getElementById('num-back-map').addEventListener('click', () => { buildNumStageShell(); renderNumbersScreen(); });
   document.getElementById('num-again').addEventListener('click', () => { buildNumStageShell(); startNumLevel(s.idx); });
   numSession = null;
-  if (passed && !numIsAdult()) { try { awardStar(null, null, '', { quiet: true }); } catch (_) {} }
+  /* نجمة واحدة لكل مستوى أرقام — إعادة نفس المستوى مش بتدي نجمة تانية */
+  if (passed && !numIsAdult()) { try { awardStar(null, null, '', { quiet: true, key: 'num:level:' + lv.id }); } catch (_) {} }
 }
 
 /* ---------- وضع العرض ---------- */

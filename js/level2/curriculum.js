@@ -289,7 +289,7 @@
         if (passed) {
           l2CurrState.done[lesson.id] = true;
           l2SaveCurr();
-          l2Reward(`أتممت درس: ${lesson.title}! ⭐`, { skipConfetti: true });
+          l2Reward(`أتممت درس: ${lesson.title}! ⭐`, { skipConfetti: true, key: 'l2:lesson:' + lesson.id });
         }
         st.innerHTML = `
           <div dir="rtl" class="text-center py-2">

@@ -41,7 +41,7 @@
       st.querySelectorAll('[data-ans]').forEach(b => b.addEventListener('click', () => {
         if (locked) return;
         if (b.dataset.ans === s.ans) {
-          locked = true; score++; l2Reward('ممتاز في قارئ الجمل! 📖');
+          locked = true; score++; l2Reward('ممتاز في قارئ الجمل! 📖', { key: 'l2:reader:' + (s.id || s.ans || idx) });
           b.style.background = '#DCFCE7'; b.style.borderColor = '#15803D';
           AudioEngine.play('win');
           l2PlaySentence(idx % L2_SENTENCES.length, () => setTimeout(() => { idx = (idx + 1) % L2_SENTENCES.length; render(); }, 450));

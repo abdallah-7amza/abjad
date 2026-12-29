@@ -21,6 +21,12 @@
     if (bar) bar.style.width = pct + '%';
   }
   function l2Reward(msg, opts) {
+    /* نجمة واحدة لكل إنجاز: لو المفتاح اتكافأ قبل كده، مفيش نجمة ومفيش XP زيادة */
+    const key = (opts && opts.key) || null;
+    if (key) {
+      if (!state.awardedKeys || typeof state.awardedKeys !== 'object') state.awardedKeys = {};
+      if (state.awardedKeys[key]) return;
+    }
     l2XP += 1;
     localStorage.setItem('maghamra_l2_xp', String(l2XP));
     l2SyncMasteryBar();

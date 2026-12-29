@@ -205,7 +205,7 @@
         stopAnim();
         score++;
         l2MarkHit(item.word);
-        l2Reward('أحسنت! نجمة جديدة ⭐', { skipConfetti: true });
+        l2Reward('أحسنت! نجمة جديدة ⭐', { skipConfetti: true, key: 'l2:train:' + item.word });
         render();
       });
       st.querySelector('#l2t-hard').addEventListener('click', () => {
