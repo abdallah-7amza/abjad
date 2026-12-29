@@ -165,6 +165,58 @@ function renderNumbersScreen() {
 }
 
 /* ---------- توليد الأسئلة ---------- */
+/* خط الأعداد: شرطة لكل عدد، وتحت كل شرطة حاجة يتعدّها الطفل (تفاحة/نجمة)
+   ورقمها الصغير تحتها، والدبوس فوق شرطة واحدة، وسهم في الآخر يوضح اتجاه العدّ.
+   الاتجاه ltr عشان العدّ يبدأ من ١ على الشمال، زي خط الأعداد في الرياضيات. */
+function numLineHTML(line) {
+  const art = line.art || 'obj-apple';
+  const cells = Array.from({ length: line.max }, (_, i) => {
+    const n = i + 1, marked = n === line.at;
+    return `<span class="num-line-cell${marked ? ' is-marked' : ''}" data-n="${n}">`
+      + `<span class="num-line-pin" aria-hidden="true">${marked ? '<span class="num-line-pin-head"></span><span class="num-line-pin-tail"></span>' : ''}</span>`
+      + `<span class="num-line-tick"></span>`
+      + `<img class="num-line-art" src="assets/art/${art}.webp" alt="" aria-hidden="true" width="30" height="30" loading="eager" decoding="async">`
+      + `<span class="num-line-num">${ar(n)}</span>`
+      + `</span>`;
+  }).join('');
+  return `<div class="num-line" dir="ltr" role="button" tabindex="0" aria-label="خَطُّ الْأَعْدَاد: المس الخط وهو يعدّ لك">`
+    + `<div class="num-line-base"></div><span class="num-line-arrow" aria-hidden="true"></span>${cells}</div>`;
+}
+/* العدّ بالصوت على الخط: ١، ٢، ٣ … لحد الدبوس. كل علامة بتنوّر وهي بتتقال.
+   المقاطع من بنك الأرقام الموجود (n1..n20) — مفيش أي صوت مخترع هنا. */
+function numCountAlong(el, at) {
+  if (el.dataset.counting === '1') return;   // العدّ شغّال: مش بنبدأ عدّ تاني فوقه
+  el.dataset.counting = '1';
+  const cells = Array.prototype.slice.call(el.querySelectorAll('.num-line-cell'));
+  cells.forEach(c => c.classList.remove('is-counted', 'is-counting'));
+  const eng = audioEngine();
+  let k = 0;
+  const step = () => {
+    if (k >= at) {
+      el.dataset.counting = '';
+      setTimeout(() => cells.forEach(c => c.classList.remove('is-counted', 'is-counting')), 1400);
+      return;
+    }
+    const cell = cells[k];
+    k++;
+    if (cell) cell.classList.add('is-counting');
+    const next = () => {
+      if (cell) { cell.classList.remove('is-counting'); cell.classList.add('is-counted'); }
+      setTimeout(step, 80);
+    };
+    if (eng && eng.playBankClip) eng.playBankClip('t', 'n' + k, next);
+    else if (eng && eng.numSay) eng.numSay(['n' + k], next);
+    else setTimeout(next, 420);   // مفيش صوت؟ العدّ يفضل يمشي بالصورة
+  };
+  step();
+}
+function bindNumLine(el, at) {
+  if (!el || !at) return;
+  const go = (e) => { if (e) e.preventDefault(); numCountAlong(el, at); };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+}
+
 function numRnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function numShuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function numOptions(answer, spread, lo) {
@@ -175,6 +227,16 @@ function numOptions(answer, spread, lo) {
     if (v >= Math.max(0, lo) && v !== answer) set.add(v);
   }
   while (set.size < 4) set.add(answer + set.size * 3 + 1);
+  return numShuffle([...set]);
+}
+/* اختيارات جوّه مدى مقفول (من lo لـhi) — عشان كل اختيار يبقى على الخط */
+function numOptionsIn(answer, count, lo, hi) {
+  const set = new Set([answer]);
+  const pool = [];
+  for (let v = lo; v <= hi; v++) if (v !== answer) pool.push(v);
+  const pick = numShuffle(pool);
+  const want = Math.min(count + 1, hi - lo + 1);
+  while (set.size < want && pick.length) set.add(pick.shift());
   return numShuffle([...set]);
 }
 /* ---------- صور حقيقية بدل الرموز في مستويات العدّ ---------- */
@@ -232,8 +294,12 @@ function makeNumQuestion(lv) {
     return { type, ask: 'أَيُّ الرَّقَمَيْنِ أَكْبَر؟', nums: [a, b], answer: a === b ? 'equal' : Math.max(a, b), equal: a === b };
   }
   if (type === 'numline') {
-    const max = 10, p = numRnd(2, max - 1);
-    return { type, ask: 'أَيُّ عَدَدٍ عِنْدَ الْعَلَامَة؟', line: { max, at: p }, answer: p, options: numOptions(p, 2, 1) };
+    /* الخط على قد السؤال: ٥ علامات بالكتير (أولها ١)، والدبوس على واحدة في النص.
+       الاختيارات كلها بتتولد من نفس مدى الخط، فمفيش اختيار برّه الخط. */
+    const max = Math.min(5, Math.max(3, hi));
+    const p = numRnd(2, max - 1);
+    const art = numRnd(0, 1) ? 'obj-apple' : 'obj-star';
+    return { type, ask: 'أَيُّ عَدَدٍ عِنْدَ الْعَلَامَة؟', line: { max, at: p, art }, answer: p, options: numOptionsIn(p, 3, 1, max) };
   }
   if (type === 'before') {
     const n = numRnd(2, 10);
@@ -396,16 +462,8 @@ function nextNumRound() {
   }
   opts.classList.remove('is-single');
   if (q.type === 'numline') {
-    /* خط الأعداد: علامة (شرطة) لكل عدد وتحتها رقمها، والدبوس فوق علامة واحدة بالظبط.
-       الاتجاه ltr عشان الطفل يعدّ من الشمال (١) لليمين، زي خط الأعداد في الرياضيات. */
-    body.innerHTML = `<div class="num-line" dir="ltr">${Array.from({ length: q.line.max }, (_, i) => {
-      const n = i + 1, marked = n === q.line.at;
-      return `<span class="num-line-cell${marked ? ' is-marked' : ''}">`
-        + `<span class="num-line-pin" aria-hidden="true">${marked ? '<span class="num-line-pin-head"></span><span class="num-line-pin-tail"></span>' : ''}</span>`
-        + `<span class="num-line-tick"></span>`
-        + `<span class="num-line-num">${ar(n)}</span>`
-        + `</span>`;
-    }).join('')}<div class="num-line-base"></div></div>`;
+    body.innerHTML = numLineHTML(q.line);
+    bindNumLine(body.querySelector('.num-line'), q.line.at);
   }
   q.options.forEach(v => {
     const b = document.createElement('button');
