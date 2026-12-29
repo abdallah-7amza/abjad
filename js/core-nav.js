@@ -45,6 +45,14 @@
       if (typeof syncControlPanelUI === 'function') syncControlPanelUI();
     }
     try { if ((location.hash || '').replace('#', '') !== name) history.replaceState(null, '', '#' + name); } catch (_) {}
+    /* عنوان الشريط العلوي حسب القسم */
+    try {
+      const tt = document.getElementById('app-bar-title');
+      if (tt) {
+        const titles = { courses: 'الْكُورْسَات', lesson: 'الْكُورْسَات', book: 'الْكِتَابُ النَّاطِق' };
+        tt.textContent = titles[name] || 'مُغَامَرَةُ الْحُرُوفِ';
+      }
+    } catch (_) {}
     window.scrollTo(0, 0);   // فوري: العنوان ميتقطعش تحت الشريط العلوي
   }
 
