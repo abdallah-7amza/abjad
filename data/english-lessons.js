@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* كورس الإنجليزي — ٤٠ درس (data/english-lessons.js) */
+=======
+/* كورس الإنجليزي — دروس ١–٢٠ (data/english-lessons.js) */
+>>>>>>> origin/main
 'use strict';
 const ENGLISH_COURSE = {
  "id": "en-kevin-liza",
@@ -1896,6 +1900,7 @@ const ENGLISH_COURSE = {
     "respond",
     "question"
    ]
+<<<<<<< HEAD
   },
   {
    "id": "en-l21",
@@ -3814,6 +3819,8 @@ const ENGLISH_COURSE = {
     "respond",
     "question"
    ]
+=======
+>>>>>>> origin/main
   }
  ]
 };
