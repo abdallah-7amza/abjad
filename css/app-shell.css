@@ -739,31 +739,55 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .book-print:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.65); }
 
 @media print {
-  @page { size: A4 portrait; margin: 10mm 8mm; }
+  @page { size: A4 portrait; margin: 9mm 8mm; }
   html, body { background: #FFF !important; overflow: visible !important; height: auto !important; min-height: 0 !important; }
   #app-bar, #tab-bar, #confetti-canvas, #hand-guide, .hand-guide, .guide-hand-layer,
-  .book-jump, .book-print, .book-note-quiet { display: none !important; }
+  .book-jump, .book-print, .book-note-quiet, .book-head { display: none !important; }
   .app-main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .app-main > section:not(#screen-book) { display: none !important; }
   #screen-book, #screen-book.hidden { display: block !important; }
-  #screen-book { position: static !important; }
-  .book-head { text-align: center; margin-bottom: 4mm; }
-  .book-title { font-size: 20pt !important; }
-  .book-sub { font-size: 9pt !important; }
+  #screen-book { position: static !important; padding: 0 !important; }
+  .book-body { overflow: visible !important; }
+  .book-print-head { display: block !important; text-align: center; margin: 0 0 5mm; }
+  .book-print-title { font-size: 26pt !important; font-weight: 800; margin: 0 0 2mm; color: #000 !important; }
+  .book-print-sub { font-size: 12pt !important; margin: 0; color: #000 !important; }
   .book-sec { margin: 0 0 6mm !important; }
   .book-sec + .book-sec { break-before: page; }
-  .book-h { font-size: 14pt !important; border-inline-start: 4px solid #000 !important; }
-  .book-note { font-size: 8.5pt !important; }
-  .book-letters { grid-template-columns: repeat(4, 1fr) !important; gap: 3mm !important; }
-  .book-letter, .book-haraka, .book-word-chip, .book-forms-row { break-inside: avoid; box-shadow: none !important; border-color: #555 !important; background: #FFF !important; }
+  .book-h { font-size: 17pt !important; border-inline-start: 5px solid #000 !important; margin-bottom: 2mm !important; }
+  .book-note { font-size: 11pt !important; margin-bottom: 3mm !important; }
+
+  /* الحروف: ٤ أعمدة كبيرة */
+  .book-letters { grid-template-columns: repeat(4, 1fr) !important; gap: 2.5mm !important; }
   .book-letter { padding: 2mm !important; }
-  .book-glyph { font-size: 22pt !important; }
-  .book-form-shape { font-size: 16pt !important; }
-  .book-haraka-glyph { font-size: 18pt !important; }
-  .book-harakat { grid-template-columns: repeat(5, 1fr) !important; }
-  .book-words { display: block !important; }
-  .book-word-chip { display: inline-block !important; margin: 0 0 2mm 2mm !important; font-size: 11pt !important; }
+  .book-glyph { font-size: 23pt !important; }
+  .book-name { font-size: 10.5pt !important; }
+  .book-word { font-size: 10.5pt !important; }
+  .book-emoji { font-size: 12pt !important; }
+
+  /* أشكال الحرف */
+  .book-forms-row { padding: 1.5mm 0 !important; }
+  .book-forms-letter { font-size: 20pt !important; }
+  .book-form-label { font-size: 9pt !important; }
+  .book-form-shape { font-size: 20pt !important; }
+  .book-form-word { font-size: 11pt !important; }
+
+  /* الحركات: عمودين كبار يملّوا الصفحة */
+  .book-harakat { grid-template-columns: repeat(2, 1fr) !important; gap: 4mm !important; }
+  .book-haraka { padding: 3.5mm 3mm !important; }
+  .book-haraka-glyph { font-size: 46pt !important; display: block; line-height: 1.6 !important; }
+  .book-haraka-label { font-size: 15pt !important; margin-top: 3mm !important; display: block; }
+  .book-haraka-label span[aria-hidden] { display: none !important; }
+
+  /* الكلمات: شبكة ٣ أعمدة تملّي الصفحة */
+  .book-words { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 2.5mm !important; }
+  .book-word-chip { display: flex !important; align-items: center; justify-content: center; gap: 1.5mm;
+    font-size: 13pt !important; padding: 2mm 1mm !important; margin: 0 !important; }
+
+  .book-letter, .book-haraka, .book-word-chip, .book-forms-row {
+    break-inside: avoid; box-shadow: none !important; border-color: #555 !important; background: #FFF !important;
+  }
   .sayable::after { content: none !important; }
   .sayable { border-bottom: 0 !important; background: none !important; transform: none !important; }
-  .book-emoji { font-size: 11pt !important; }
 }
+
+.book-print-head { display: none; }
