@@ -46,7 +46,7 @@
           <h3 class="text-2xl font-extrabold text-[#7F1D1D] mb-2">🩺 طَبِيبُ النُّقَاطِ</h3>
           ${g10TierBar(tier, launchG7, { easy: '🟢 ٦–٨ سنوات', mid: '🟡 ٩–١٢ سنة', pro: '🔴 سباق ٦٠ث' })}
           <div class="flex justify-center gap-3 mb-2 text-sm font-extrabold">
-            <span class="px-3 py-1 rounded-full bg-[#FEE2E2] border-2 border-[#DC2626]">⭐ ${score}</span>
+            <span class="px-3 py-1 rounded-full bg-[#FEE2E2] border-2 border-[#DC2626]">⭐ ${arNum(score)}</span>
             <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border-2 border-[#D97706]">🔥 ${streak}</span>
             ${tier === 'pro' ? `<span id="g7-time" class="px-3 py-1 rounded-full bg-[#1E293B] text-[#FDE047]">⏱ ${timeLeft}ث</span>` : ''}
           </div>
@@ -82,7 +82,7 @@
         const tEl = host.querySelector('#g7-time'); if (tEl) tEl.textContent = '⏱ ' + timeLeft + 'ث';
         if (timeLeft <= 0) {
           clearInterval(timerId);
-          host.innerHTML = `<div dir="rtl" class="text-center py-8"><div class="text-6xl mb-2">🩺</div><h3 class="text-3xl font-extrabold mb-2">أَنْقَذْتَ ${score} حَرْفًا!</h3><button id="g7-retry" type="button" class="sb-btn px-6 py-3 text-xl" style="--btn-bg:#DC2626;--btn-ink:#fff;--btn-lip:#7F1D1D;">الْعَبْ ثَانِيَةً</button></div>`;
+          host.innerHTML = `<div dir="rtl" class="text-center py-8"><div class="text-6xl mb-2">🩺</div><h3 class="text-3xl font-extrabold mb-2">أَنْقَذْتَ ${arNum(score)} حَرْفًا!</h3><button id="g7-retry" type="button" class="sb-btn px-6 py-3 text-xl" style="--btn-bg:#DC2626;--btn-ink:#fff;--btn-lip:#7F1D1D;">الْعَبْ ثَانِيَةً</button></div>`;
           host.querySelector('#g7-retry')?.addEventListener('click', () => launchG7(tier));
         }
       }, 1000);

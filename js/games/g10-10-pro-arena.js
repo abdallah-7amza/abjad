@@ -14,7 +14,7 @@
         <div dir="rtl" class="g10-arena text-center">
           <div class="text-5xl mb-2">🏆</div>
           <h3 class="text-3xl font-extrabold text-[#FDE68A] mb-1">نَتِيجَةُ الْفُصَحَاءِ</h3>
-          <p class="text-xl font-extrabold mb-3">النِّقَاطُ: ${score} • الْأَخْطَاءُ: ${misses.length}</p>
+          <p class="text-xl font-extrabold mb-3">النِّقَاطُ: ${arNum(score)} • الْأَخْطَاءُ: ${arNum(misses.length)}</p>
           ${misses.length ? `<div class="bg-[#FAF6EC] text-[#14532D] rounded-2xl p-3 mb-4 text-right max-w-md mx-auto"><div class="font-extrabold text-sm mb-2">كَلِمَاتٌ لِلْمُرَاجَعَةِ (اضغط لسماعها):</div><div class="flex flex-wrap gap-2 justify-center">${misses.map(w => `<button type="button" data-miss="${w}" class="g10-ar px-3 py-1 rounded-xl bg-[#DCFCE7] border-2 border-[#15803D] font-black text-xl cursor-pointer">${w}</button>`).join('')}</div></div>` : '<p class="text-[#BBF7D0] font-extrabold mb-4">مُمْتَاز! إِتْقَانٌ كَامِلٌ بِلَا أَخْطَاءٍ 🌟</p>'}
           <button id="g10-retry" type="button" class="sb-btn px-6 py-3 text-xl" style="--btn-bg:#C9A227;--btn-lip:#854D0E;--btn-ink:#0F3D2E;">جَوْلَةٌ جَدِيدَةٌ</button>
         </div>`;
@@ -55,7 +55,7 @@
           <div class="flex justify-between items-center text-sm font-extrabold mb-2">
             <span>${'❤️'.repeat(hearts)}</span>
             <span class="px-3 py-0.5 rounded-full bg-[#C9A227] text-[#0F3D2E]">${modeNames[mode]} • ${round + 1}/${total}</span>
-            <span>×${combo} • ⭐ ${score}</span>
+            <span>×${arNum(combo)} • ⭐ ${arNum(score)}</span>
           </div>
           ${g10TierBar(tier, launchG10, { scholar: 'عَالِم (١٠)', hafiz: 'حَافِظ (١٥)', pro: 'فُصَحَاء (٢٠)' })}
           <div class="inline-block px-3 py-1 rounded-full bg-[#064E3B] border border-[#C9A227] text-xs font-extrabold text-[#FDE68A] mb-1">📖 ${item.sub}</div>

@@ -25,7 +25,7 @@
           <h3 class="text-2xl font-extrabold text-[#78350F] mb-2">👤 ظِلُّ الْحَرْفِ</h3>
           ${g10TierBar(tier, launchG1, { easy: '🟢 ٣+ سنوات', mid: '🟡 ٥+ سنوات', pro: '🔴 أشكال الحرف' })}
           <div class="flex justify-center gap-3 text-sm font-extrabold mb-3">
-            <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border-2 border-[#D97706]">⭐ ${score}</span>
+            <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border-2 border-[#D97706]">⭐ ${arNum(score)}</span>
             <span class="px-3 py-1 rounded-full bg-[#E0F2FE] border-2 border-[#0284C7]">🔥 ${streak}</span>
             ${posKey ? `<span class="px-3 py-1 rounded-full bg-[#EDE9FE] border-2 border-[#7C3AED]">${formLabel[posKey]}</span>` : ''}
           </div>

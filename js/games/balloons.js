@@ -66,7 +66,7 @@
           <span class="text-base sm:text-lg font-extrabold text-[#2E221B] mt-0.5">${target.word || target.name}</span>
         </div>
         <div class="flex flex-col items-center px-2 border-r-2 border-[#DFC9AD]">
-          <span id="bal-score-val" class="text-xl sm:text-2xl font-extrabold text-[#C94938]">${score}</span>
+          <span id="bal-score-val" class="text-xl sm:text-2xl font-extrabold text-[#C94938]">${arNum(score)}</span>
           <span class="text-[11px] font-bold text-[#5C4B3F]">نُقَاط</span>
         </div>
       `;
@@ -264,7 +264,7 @@
           if (popped >= goal) {
             gameWon = true;
             stopBalloons();
-            awardStar(target.ch, 'game', `بَطَلُ الْبَالُونَاتِ! ${score} نُقْطَةً`);
+            awardStar(target.ch, 'game', `بَطَلُ الْبَالُونَاتِ! ${arNum(score)} نُقْطَةً`);
             AudioEngine.playSequence([
               { type: 'order', key: 'bravo' },
               { type: 'pause', ms: 180 },
@@ -275,7 +275,7 @@
                 <div class="text-7xl mb-2">🏆🎉🎈</div>
                 <h3 class="text-3xl font-extrabold mb-3 text-[#2E6E3C]">مُمْتَاز! فَرْقَعْتَ كُلَّ الْبَالُونَاتِ!</h3>
                 <div class="flex items-center justify-center gap-3 mb-5 flex-wrap">
-                  <span class="bg-[#FEF3C7] border-2 border-[#D97706] rounded-2xl px-4 py-2 text-xl font-extrabold">🎯 النِّقَاط: ${score}</span>
+                  <span class="bg-[#FEF3C7] border-2 border-[#D97706] rounded-2xl px-4 py-2 text-xl font-extrabold">🎯 النِّقَاط: ${arNum(score)}</span>
                   <span class="bg-[#FEE2E2] border-2 border-[#DC2626] rounded-2xl px-4 py-2 text-xl font-extrabold">🔥 أَقْوَى سِلْسِلَة: ×${maxCombo}</span>
                 </div>
                 <button id="btn-replay-bal" type="button" class="sb-btn px-8 py-4 text-2xl" style="--btn-bg:#F7B538;--btn-lip:#D48814;">🎈 اِلْعَبْ مَرَّةً أُخْرَى</button>

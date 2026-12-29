@@ -48,21 +48,21 @@ const NUM_LADDER = [
   {
     id: 'add10', band: 'young', title: 'الْجَمْعُ حَتَّى ١٠',
     goal: 'يجمع مجموعتين ويعدّ الناتج',
-    types: ['add'], range: [1, 5], rounds: 6, minScore: 0.8,
+    types: ['add'], range: [1, 9], cap: 10, rounds: 6, minScore: 0.8,
     emojis: ['🍎', '🐟', '⚽'],
     adultHint: 'الجمع الحسّي: مجموعة + مجموعة، والناتج حتى ١٠.'
   },
   {
     id: 'sub10', band: 'young', title: 'الطَّرْحُ حَتَّى ١٠',
     goal: 'يطرح ويشوف اللي فَضَل',
-    types: ['sub'], range: [1, 9], rounds: 6, minScore: 0.8,
+    types: ['sub'], range: [1, 10], cap: 10, rounds: 6, minScore: 0.8,
     emojis: ['🍪', '🎈', '🐣'],
     adultHint: 'الطرح الحسّي: نأخذ من مجموعة ونعدّ الباقي.'
   },
   {
-    id: 'teens', band: 'young', title: 'مِنْ ١١ إِلَى ٢٠',
+    id: 'teens', band: 'young', title: 'مِنْ ١١ إِلَى ١٩',
     goal: 'يفهم إن ١٤ = عَشَرَة + ٤',
-    types: ['teen'], range: [11, 20], rounds: 6, minScore: 0.8,
+    types: ['teen'], range: [11, 19], rounds: 6, minScore: 0.8,
     emojis: ['🧱'],
     adultHint: 'الأعداد من ١١ إلى ٢٠ كعشرة وآحاد — الجسر قبل القيمة المكانية.'
   },
@@ -77,14 +77,14 @@ const NUM_LADDER = [
   {
     id: 'tens', band: 'teen', title: 'الْعَشَرَاتُ وَالْآحَاد',
     goal: 'يفهم إن ٣٤ = ٣ عشرات و٤ آحاد',
-    types: ['tens'], range: [11, 99], rounds: 6, minScore: 0.8,
+    types: ['tens'], range: [10, 99], rounds: 6, minScore: 0.8,
     emojis: ['🧱'],
     adultHint: 'القيمة المكانية: عشرات وآحاد.'
   },
   {
     id: 'add100', band: 'teen', title: 'جَمْعٌ وَطَرْحٌ حَتَّى ١٠٠',
     goal: 'يجمع ويطرح أعداداً من خانتين',
-    types: ['add', 'sub'], range: [10, 60], rounds: 6, minScore: 0.8,
+    types: ['add', 'sub'], range: [10, 90], cap: 100, rounds: 6, minScore: 0.8,
     emojis: ['🔢'],
     adultHint: 'الجمع والطرح الذهني لأعداد من خانتين.'
   },

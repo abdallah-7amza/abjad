@@ -10,6 +10,7 @@
     unlockedStickers: [],
     pendingStickers: [],
     letterStats: {}, // { 'أ': { video: bool, trace: bool, game: bool } }
+    awardedKeys: {},  // مفاتيح الإنجازات اللي خدت نجمة خلاص (منع تكرار النجمة)
     muted: false,
     balloonColorHint: false
   };
@@ -24,6 +25,7 @@
           state.unlockedStickers = Array.isArray(parsed.unlockedStickers) ? parsed.unlockedStickers : [];
           state.pendingStickers = Array.isArray(parsed.pendingStickers) ? parsed.pendingStickers : [];
           state.letterStats = parsed.letterStats && typeof parsed.letterStats === 'object' ? parsed.letterStats : {};
+          state.awardedKeys = parsed.awardedKeys && typeof parsed.awardedKeys === 'object' ? parsed.awardedKeys : {};
           state.muted = Boolean(parsed.muted);
           state.balloonColorHint = Boolean(parsed.balloonColorHint);
         }
@@ -38,6 +40,14 @@
   }
 
   function awardStar(letterCh, activityKey, msg, opts) {
+    /* نجمة واحدة لكل إنجاز: مفتاح الإنجاز = الحرف + النشاط، أو opts.key
+       لأي إنجاز مالوش حرف (أغنية/مستوى أرقام). الضغط المتكرر مبيزيدش النجوم. */
+    const awardKey = (opts && opts.key) || (letterCh && activityKey ? letterCh + ':' + activityKey : null);
+    if (awardKey) {
+      if (!state.awardedKeys || typeof state.awardedKeys !== 'object') state.awardedKeys = {};
+      if (state.awardedKeys[awardKey]) return;   // اتكافأ قبل كده
+      state.awardedKeys[awardKey] = true;
+    }
     state.totalStars += 1;
     if (letterCh && activityKey) {
       if (!state.letterStats[letterCh]) state.letterStats[letterCh] = {};

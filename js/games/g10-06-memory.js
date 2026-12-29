@@ -53,7 +53,7 @@
       moves++; host.querySelector('#g6-moves').textContent = 'المَحاولات: ' + moves;
       if (first.data.key === data.key) {
         [first.el, btn].forEach(el => { el.dataset.done = '1'; el.className = 'g10-mem-card g10-mem-matched g10-ar text-3xl sm:text-5xl'; });
-        matched++; host.querySelector('#g6-pairs').textContent = matched + ' / ' + pairs; g10Tick(g10StripMarks(String(first.data.label))[0], true);
+        matched++; host.querySelector('#g6-pairs').textContent = arNum(matched) + ' / ' + arNum(pairs); g10Tick(g10StripMarks(String(first.data.label))[0], true);
         AudioEngine.play('pop'); first = null;
         if (matched === pairs) {
           AudioEngine.play('win');

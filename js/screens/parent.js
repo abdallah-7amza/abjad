@@ -8,13 +8,16 @@
   let gatePayload = null;
   let gateAnswer = 0;
 
+  /* أرقام عربية-هندية في بوابة ولي الأمر */
+  const parAr = n => String(n).split('').map(c => '٠١٢٣٤٥٦٧٨٩'[+c] ?? c).join('');
+
   function openParentalGate(action, payload = null) {
     gateAction = action;
     gatePayload = payload;
     const a = 3 + Math.floor(Math.random() * 6);
     const b = 3 + Math.floor(Math.random() * 6);
     gateAnswer = a * b;
-    document.getElementById('parent-math-q').textContent = `${a} × ${b} = ؟`;
+    document.getElementById('parent-math-q').textContent = `${parAr(a)} × ${parAr(b)} = ؟`;
     document.getElementById('parent-math-input').value = '';
     document.getElementById('parent-math-err').textContent = '';
     document.getElementById('parent-math-section').classList.remove('hidden');
@@ -52,6 +55,7 @@
     state.unlockedStickers = [];
     state.pendingStickers = [];
     state.letterStats = {};
+    state.awardedKeys = {};
     saveState();
     updateHUD();
     closeParentalGate();

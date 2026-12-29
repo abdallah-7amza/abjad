@@ -3,6 +3,10 @@
    الملف: js/core-ui.js
    ============================================================ */
 'use strict';
+  /* أرقام عربية-هندية لأي رقم بيظهر على الشاشة (نتايج، عدّادات، نقاط) */
+  function arNum(n) {
+    return String(n).split('').map(c => '٠١٢٣٤٥٦٧٨٩'[+c] ?? c).join('');
+  }
   // === 4. CONFETTI & UI HELPERS ===
   function announce(text) {
     const el = document.getElementById('aria-status');
