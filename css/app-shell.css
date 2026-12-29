@@ -752,12 +752,12 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .book-print-title { font-size: 26pt !important; font-weight: 800; margin: 0 0 2mm; color: #000 !important; }
   .book-print-sub { font-size: 12pt !important; margin: 0; color: #000 !important; }
   .book-sec { margin: 0 0 6mm !important; }
-  .book-sec + .book-sec { break-before: page; }
+  .book-sec + .book-sec, .book-sec:not(:first-of-type) { break-before: page !important; break-after: auto !important; margin-top: 0 !important; }
   .book-h { font-size: 17pt !important; border-inline-start: 5px solid #000 !important; margin-bottom: 2mm !important; }
   .book-note { font-size: 11pt !important; margin-bottom: 3mm !important; }
 
   /* الحروف: ٤ أعمدة كبيرة */
-  .book-letters { grid-template-columns: repeat(4, 1fr) !important; gap: 2.5mm !important; }
+  .book-letters { grid-template-columns: repeat(4, 1fr) !important; gap: 2mm !important; }
   .book-letter { padding: 2mm !important; }
   .book-glyph { font-size: 23pt !important; }
   .book-name { font-size: 10.5pt !important; }
