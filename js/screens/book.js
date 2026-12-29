@@ -152,6 +152,8 @@ function renderBook() {
 (function () {
   const nav = document.getElementById('nav-book');
   if (nav) nav.addEventListener('click', () => { try { AudioEngine.play('pop'); } catch (_) {} showScreen('book'); });
+  const pr = document.getElementById('book-print');
+  if (pr) pr.addEventListener('click', () => { try { AudioEngine.play('pop'); } catch (_) {} setTimeout(() => window.print(), 120); });
   const jump = document.getElementById('book-jump');
   if (jump) {
     jump.addEventListener('click', (e) => {
