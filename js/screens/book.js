@@ -167,8 +167,8 @@ function addPage(secId, secTitle, sub, build) { BOOK_PAGES.push({ secId, secTitl
 
 /* ---------- ١ الحروف ---------- */
 function pagesLetters() {
-  chunk(LETTERS, 12).forEach((group, i) => {
-    addPage('letters', 'الْحُرُوفُ الْمُفْرَدَة', i ? 'تَابِعٌ' : 'اِلْمَسْ أَيَّ حَرْفٍ تَسْمَعْهُ، وَاِلْمَسْ أَمْثِلَتَهُ.', body => {
+  chunk(LETTERS, 10).forEach((group, i) => {
+    addPage('letters', 'الْحُرُوفُ الْمُفْرَدَة', 'اِلْمَسْ أَيَّ حَرْفٍ تَسْمَعْهُ، وَاِلْمَسْ أَمْثِلَتَهُ.', body => {
       const grid = bookEl('div', 'book-letters');
       group.forEach(l => grid.appendChild(bookLetterCard(l)));
       body.appendChild(grid);
@@ -179,7 +179,7 @@ function pagesLetters() {
 /* ---------- ٢ أشكال الحرف ---------- */
 function pagesForms() {
   chunk(LETTERS, 7).forEach((group, i) => {
-    addPage('forms', 'أَشْكَالُ الْحَرْف', i ? 'تَابِعٌ' : 'الشَّكْلُ فِي أَوَّلِ وَسَطِ آخِرِ الْكَلِمَةِ — اِلْمَسِ الشَّكْلَ أَوِ الْكَلِمَةَ.', body => {
+    addPage('forms', 'أَشْكَالُ الْحَرْف', 'الشَّكْلُ فِي أَوَّلِ وَسَطِ آخِرِ الْكَلِمَةِ — اِلْمَسِ الشَّكْلَ أَوِ الْكَلِمَةَ.', body => {
       const wrap = bookEl('div', 'book-forms');
       group.forEach(l => { const r = bookFormRow(l); if (r) wrap.appendChild(r); });
       body.appendChild(wrap);
@@ -195,7 +195,7 @@ function pagesForms() {
     rows.push(line);
   });
   chunk(rows, 10).forEach((group, i) => {
-    addPage('forms', 'أَمْثِلَةٌ فِي وَسَطِ الْكَلَامِ', i ? 'تَابِعٌ' : 'كَلِمَاتٌ فِيهَا الْحَرْفُ فِي الْوَسَطِ.', body => {
+    addPage('forms', 'أَمْثِلَةٌ فِي وَسَطِ الْكَلَامِ', 'كَلِمَاتٌ فِيهَا الْحَرْفُ فِي الْوَسَطِ.', body => {
       const wrap = bookEl('div', 'book-form-ex');
       group.forEach(r => wrap.appendChild(r));
       body.appendChild(wrap);
@@ -224,7 +224,7 @@ function pagesSimilar() {
     return card;
   });
   chunk(cards, 12).forEach((group, i) => {
-    addPage('similar', 'الْحُرُوفُ الْمُتَشَابِهَة', i ? 'تَابِعٌ' : 'حُرُوفٌ تَشْتَبِهُ فِي الْكِتَابَةِ — اِسْمَعْهَا وَفَرِّقْ بَيْنَهَا.', body => {
+    addPage('similar', 'الْحُرُوفُ الْمُتَشَابِهَة', 'حُرُوفٌ تَشْتَبِهُ فِي الْكِتَابَةِ — اِسْمَعْهَا وَفَرِّقْ بَيْنَهَا.', body => {
       const wrap = bookEl('div', 'book-similar');
       group.forEach(c => wrap.appendChild(c));
       body.appendChild(wrap);
@@ -452,7 +452,7 @@ function bookDictRow(w, i) {
 function pagesDictation() {
   const words = BOOK_DICTATION.filter(bookCanWord);
   chunk(words, 10).forEach((group, i) => {
-    addPage('dictation', 'الْإِمْلَاء', i ? 'تَابِعٌ' : 'اِسْمَعِ الْكَلِمَةَ ثُمَّ اكْتُبْهَا فِي الْمَكَانِ، ثُمَّ اضْغَطْ «صَحِّح».', body => {
+    addPage('dictation', 'الْإِمْلَاء', 'اِسْمَعِ الْكَلِمَةَ ثُمَّ اكْتُبْهَا فِي الْمَكَانِ، ثُمَّ اضْغَطْ «صَحِّح».', body => {
       const list = bookEl('div', 'book-dicts');
       group.forEach((w, k) => list.appendChild(bookDictRow(w, i * 10 + k)));
       body.appendChild(list);
@@ -476,7 +476,7 @@ const BOOK_RULES = [
 ];
 function pagesTajweed() {
   chunk(BOOK_RULES, 4).forEach((group, i) => {
-    addPage('tajweed', 'أَحْكَامُ التَّرْتِيلِ وَالرَّسْم', i ? 'تَابِعٌ' : 'قَوَاعِدُ مُبَسَّطَةٌ مَعَ أَمْثِلَةٍ مَسْجُولَةٍ.', body => {
+    addPage('tajweed', 'أَحْكَامُ التَّرْتِيلِ وَالرَّسْم', 'قَوَاعِدُ مُبَسَّطَةٌ مَعَ أَمْثِلَةٍ مَسْجُولَةٍ.', body => {
       group.forEach(([title, rule, ex]) => {
         const card = bookEl('div', 'book-rule');
         card.appendChild(bookEl('h4', 'book-group-h', title));
@@ -505,7 +505,7 @@ function pagesWordIndex() {
   const rest = all.filter(w => !used.has(w));
   if (rest.length) rows.push(bookChipRow(rest, { cls: 'book-chip-sm' }));
   chunk(rows, 8).forEach((group, i) => {
-    addPage('words', 'الْكَلِمَاتُ كُلُّهَا', i ? 'تَابِعٌ' : 'كُلُّ كَلِمَةٍ مَسْجُولَةٍ، مُرَتَّبَةً عَلَى الْحُرُوفِ.', body => {
+    addPage('words', 'الْكَلِمَاتُ كُلُّهَا', 'كُلُّ كَلِمَةٍ مَسْجُولَةٍ، مُرَتَّبَةً عَلَى الْحُرُوفِ.', body => {
       const wrap = bookEl('div', 'book-form-ex');
       group.forEach(r => wrap.appendChild(r));
       body.appendChild(wrap);
@@ -539,7 +539,7 @@ function bookSentenceRow(words) {
 function pagesSentences() {
   const list = BOOK_SENTENCES.filter(w => w.every(bookCanWord));
   chunk(list, 6).forEach((group, i) => {
-    addPage('sentences', 'جُمَلٌ قَصِيرَة', i ? 'تَابِعٌ' : 'اِقْرَأِ الْجُمْلَةَ وَاسْمَعْهَا كَلِمَةً كَلِمَةً.', body => {
+    addPage('sentences', 'جُمَلٌ قَصِيرَة', 'اِقْرَأِ الْجُمْلَةَ وَاسْمَعْهَا كَلِمَةً كَلِمَةً.', body => {
       const wrap = bookEl('div', 'book-sents');
       group.forEach(w => wrap.appendChild(bookSentenceRow(w)));
       body.appendChild(wrap);

@@ -998,3 +998,22 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .book-page .book-syll-glyph { font-size: 20pt !important; }
   .book-page .book-glyph { font-size: 26pt !important; }
 }
+
+/* ---------- خط الإيموجي الملوّن (محلي، مش محتاج نت وقت الطباعة) ---------- */
+@font-face {
+  font-family: 'BookEmoji';
+  src: url('../assets/fonts/noto-emoji.woff2') format('woff2');
+  font-display: swap;
+}
+.book-emoji { font-family: 'BookEmoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+/* علامة «ده بيتكلم» مرسومة SVG مش إيموجي، عشان متعتمدش على خط */
+.sayable::after {
+  content: '' !important; display: inline-block; width: 13px; height: 13px;
+  margin-inline-start: 4px; vertical-align: middle; opacity: .85;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E7091' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9H4z' fill='%231E7091' stroke='none'/><path d='M16.5 8.5a5 5 0 0 1 0 7'/><path d='M19 6a8.5 8.5 0 0 1 0 12'/></svg>") no-repeat center / contain;
+}
+.book-glyph.sayable::after, .book-form-shape.sayable::after { width: 14px; height: 14px; }
+
+@media print {
+  .sayable::after { content: none !important; background: none !important; width: 0 !important; height: 0 !important; }
+}
