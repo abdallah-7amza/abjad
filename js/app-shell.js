@@ -70,7 +70,7 @@
     const cnt = document.getElementById('continue-count');
     const st = letterState(l.ch);
     if (sub) sub.textContent = 'حَرْفُ ' + l.name + ' — ' + (st === 'mastered' ? 'رَاجِعْهُ' : st === 'progress' ? 'أَكْمِلْهُ' : 'اِبْدَأْ مِنْ هُنَا');
-    if (cnt) cnt.textContent = c.mastered + '/' + c.total;
+    if (cnt) cnt.textContent = (typeof arNum === 'function' ? arNum(c.mastered) : c.mastered) + '/' + (typeof arNum === 'function' ? arNum(c.total) : c.total);
     renderStrip();
   }
 
