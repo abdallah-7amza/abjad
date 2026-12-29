@@ -339,10 +339,12 @@ function makeNumQuestion(lv) {
     /* cap = أكبر ناتج مسموح في المستوى (١٠ في «الجمع حتى ١٠»، ١٠٠ في «حتى ١٠٠»).
        من غيره المدى بيقف عند hi والناتج ممكن يعدّيه أو مايوصلوش. */
     const cap = lv.cap || hi * 2;
-    const aMax = lv.cap ? Math.min(cap - 1, hi) : Math.max(lo, Math.floor(hi / 2));
+    /* a مختارة بحيث يفضل مكان لـ b جوّه مدى المستوى — مفيش «١٩٩ + ١» */
+    const aMax = lv.cap ? Math.min(cap - 1, hi, cap - lo) : Math.max(lo, Math.floor(hi / 2));
     const a = numRnd(Math.max(1, lo), Math.max(1, aMax));
     const bMax = Math.min(cap - a, hi);
-    const b = numRnd(lv.cap ? 1 : Math.max(1, lo), Math.max(1, bMax));
+    const bMin = Math.min(Math.max(1, lo), Math.max(1, bMax));
+    const b = numRnd(bMin, Math.max(bMin, bMax));
     const ans = a + b;
     return { type, ask: `${ar(a)} + ${ar(b)} = ؟`, body: ans <= 20 ? numAddPicture(a, b, em) : '', answer: ans, _a: a, _b: b, expr: [a, 'plus', b], total: ans, options: numOptionsWithin(ans, 3, 1, cap) };
   }
