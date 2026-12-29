@@ -23,16 +23,16 @@
 
 <!-- شريط التطبيق العلوي -->
 <header class="app-bar" id="app-bar">
-  <button id="btn-home" type="button" class="ab-btn ab-home" aria-label="الرئيسية">🏠</button>
+  <button id="btn-home" type="button" class="ab-btn ab-home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></button>
   <button id="btn-back" type="button" class="ab-btn ab-back hidden" aria-label="رجوع">→</button>
   <div class="ab-title">
     <span id="app-bar-title">مُغَامَرَةُ الْحُرُوفِ</span>
   </div>
   <button id="btn-top-stickers" type="button" class="ab-stars" aria-label="نجومي وملصقاتي">
-    <span aria-hidden="true">⭐</span><span id="hud-stars">٠</span>
+    <span aria-hidden="true" style="display:inline-flex"><svg viewBox="0 0 24 24" width="22" height="22" fill="#F7B538" stroke="#2E221B" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span id="hud-stars">٠</span>
     <span class="ab-gift"><span aria-hidden="true">🎁</span><span id="hud-gift-progress">٠/٣</span></span>
   </button>
-  <button id="btn-mute" type="button" role="switch" aria-checked="true" aria-label="الصوت" class="ab-btn ab-mute">🔊</button>
+  <button id="btn-mute" type="button" role="switch" aria-checked="true" aria-label="الصوت" class="ab-btn ab-mute"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
   <button id="btn-parent" type="button" class="ab-btn ab-parent" aria-label="بوابة ولي الأمر">🔑</button>
 </header>
 
@@ -135,7 +135,7 @@
           <span>الْكِتَاب النَّاطِق</span>
         </button>
       <button id="nav-courses" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px] nav-courses-hot" style="--btn-bg:#1F6F5C;--btn-lip:#124B3E;--btn-ink:#FFFDF7;">
-          <span class="text-5xl leading-none" aria-hidden="true">🎓</span>
+          <span class="text-5xl leading-none" aria-hidden="true" style="display:inline-flex;color:#FFFDF7"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 12 4l9.5 4.5L12 13 2.5 8.5z"/><path d="M6 10.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-5.5"/></svg></span>
           <span>الْكورسات</span>
         </button>
       <button id="nav-numbers" type="button" class="sb-btn flex-col py-7 px-4 text-2xl min-h-[148px]" style="--btn-bg:#0F766E;--btn-lip:#0B4F4A;--btn-ink:#FFFDF7;">
@@ -857,19 +857,19 @@
 <!-- شريط التبويبات السفلي -->
 <nav class="tab-bar" id="tab-bar" aria-label="التنقل الرئيسي">
   <button type="button" class="tab-item is-active" data-tab="home">
-    <span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">الرئيسية</span>
+    <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="tab-lbl">الرئيسية</span>
   </button>
   <button type="button" class="tab-item" data-tab="letters">
     <span class="tab-ico tab-ico-ar" aria-hidden="true">أ</span><span class="tab-lbl">الحروف</span>
   </button>
   <button type="button" class="tab-item" data-tab="games">
-    <span class="tab-ico" aria-hidden="true">🎮</span><span class="tab-lbl">الألعاب</span>
+    <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="4"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r="1.1" fill="currentColor"/><circle cx="18.2" cy="13.2" r="1.1" fill="currentColor"/></svg></span><span class="tab-lbl">الألعاب</span>
   </button>
   <button type="button" class="tab-item" data-tab="stickers">
-    <span class="tab-ico" aria-hidden="true">🎁</span><span class="tab-lbl">ألبومي</span>
+    <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="12" rx="2"/><path d="M3 12.5h18M12 8.5V21"/><path d="M12 8.5S9.5 3.5 7.3 5.1C5.2 6.6 7.7 8.5 12 8.5z"/><path d="M12 8.5s2.5-5 4.7-3.4C18.8 6.6 16.3 8.5 12 8.5z"/></svg></span><span class="tab-lbl">ألبومي</span>
   </button>
   <button type="button" class="tab-item" data-tab="parent">
-    <span class="tab-ico" aria-hidden="true">🔑</span><span class="tab-lbl">ولي الأمر</span>
+    <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4.2"/><path d="M11 11l9 9M17 17l2-2M14.5 14.5l2-2"/></svg></span><span class="tab-lbl">ولي الأمر</span>
   </button>
 </nav>
 

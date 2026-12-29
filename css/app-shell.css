@@ -1061,3 +1061,18 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .nav-courses-hot::after { content: 'جديد ✨'; position: absolute; top: 6px; inset-inline-end: 8px; font-size: 10px;
   font-weight: 800; background: #2E221B; color: #FFF; padding: 2px 7px; border-radius: 999px; }
 @media print { .nav-courses-hot::after { content: none !important; } }
+
+/* ---------- الدرس: خريطة المحتوى + شريط الأصوات ---------- */
+.lesson-strip-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; color: #5C4B3F; margin-top: 2px; }
+.lesson-strip-head .lesson-count { font-size: 13px; color: #1F6F5C; }
+.lesson-map { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.lesson-map-group { background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 14px; padding: 8px 10px; }
+.lesson-map-h { font-size: 12px; font-weight: 800; color: #8A6A4A; margin-bottom: 6px; }
+.lesson-map-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.lesson-chip { display: inline-flex; align-items: center; gap: 5px; font-family: inherit; font-size: 15px; font-weight: 800;
+  color: #2E221B; background: #FFF; border: 2.5px solid #DFC9AD; border-radius: 999px; padding: 5px 11px; cursor: pointer; direction: ltr; }
+.lesson-chip-sent { font-size: 14px; }
+.lesson-chip:active { transform: translateY(2px); }
+.lesson-chip-emoji { font-size: 17px; }
+.lesson-btn svg { display: block; margin: 0 auto; }
+.ab-btn svg, .ab-stars svg, .tab-ico svg { display: block; }

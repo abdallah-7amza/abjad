@@ -16,6 +16,10 @@ const EN_PHONEMES = [
   ['w', '/w/'], ['y', '/j/']
 ];
 
+const SVG_PLAY = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#2E221B" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SVG_MIC = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M9 21h6"/></svg>';
+const SVG_NEXT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>';
+
 const courseState = { lessonId: null, step: 0, drills: 0 };
 const enCache = new Map();
 let enAudioEl = null;
@@ -158,15 +162,16 @@ function renderLesson() {
 
   const bar = document.createElement('div');
   bar.className = 'lesson-buttons';
-  const mk = (label, cls, fn) => {
+  const mk = (svg, cls, label, fn) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'lesson-btn ' + cls; b.textContent = label;
+    b.type = 'button'; b.className = 'lesson-btn ' + cls; b.innerHTML = svg;
+    b.setAttribute('aria-label', label);
     b.addEventListener('click', fn);
     return b;
   };
-  const playBtn = mk('🔊', 'is-play', () => { enPlay(audioPath); courseBump(l); });
-  const repBtn = mk('🎤', 'is-rep', () => { enPlay(audioPath, () => setTimeout(() => enPlay(audioPath), 2000)); });
-  const nextBtn = mk('➡️', 'is-next', () => {
+  const playBtn = mk(SVG_PLAY, 'is-play', 'اسمع', () => { enPlay(audioPath); courseBump(l); });
+  const repBtn = mk(SVG_MIC, 'is-rep', 'كرر', () => { enPlay(audioPath, () => setTimeout(() => enPlay(audioPath), 2000)); });
+  const nextBtn = mk(SVG_NEXT, 'is-next', 'التالي', () => {
     courseState.step = Math.min(courseState.step + 1, steps.length - 1);
     try { AudioEngine.play('pop'); } catch (_) {}
     renderLesson();
@@ -174,6 +179,10 @@ function renderLesson() {
   bar.appendChild(playBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
   host.appendChild(bar);
 
+  const stripHead = document.createElement('div');
+  stripHead.className = 'lesson-strip-head';
+  stripHead.innerHTML = '<span>الْأَصْوَات ٤٤</span><span class="lesson-count">التَّدْرِيبَات ' + arNum(Math.min(3, courseState.drills)) + ' / ' + arNum(3) + (courseState.drills >= 3 ? ' ✓' : '') + '</span>';
+  host.appendChild(stripHead);
   const strip = document.createElement('div');
   strip.className = 'lesson-strip';
   const lessonPh = (l.phoneme || '').replace(/\//g, '');
@@ -189,13 +198,47 @@ function renderLesson() {
   });
   host.appendChild(strip);
 
-  const counter = document.createElement('div');
-  counter.className = 'lesson-count';
-  const p = courseProgress();
-  const rec = p[l.id] || { stars: 0, drills: 0 };
-  rec.drills = Math.max(rec.drills || 0, courseState.drills);
-  counter.textContent = 'تدريبات: ' + arNum(rec.drills) + (rec.drills >= 3 ? ' ✓' : '');
-  host.appendChild(counter);
+
+  /* خريطة الدرس: كل عناصره تحت، والضغط على عنصر ينقلك له */
+  const map = document.createElement('div');
+  map.className = 'lesson-map';
+  const mkGroup = (title, chips) => {
+    if (!chips.length) return;
+    const g = document.createElement('div');
+    g.className = 'lesson-map-group';
+    g.appendChild(Object.assign(document.createElement('div'), { className: 'lesson-map-h', textContent: title }));
+    const row = document.createElement('div');
+    row.className = 'lesson-map-row';
+    chips.forEach(c => row.appendChild(c));
+    g.appendChild(row);
+    map.appendChild(g);
+  };
+  const jump = (kind, ref) => {
+    const idx = steps.findIndex(st => st.kind === kind && st[Object.keys(st).find(k => k !== 'kind')] === ref);
+    if (idx >= 0) { courseState.step = idx; try { AudioEngine.play('pop'); } catch (_) {} renderLesson(); }
+  };
+  mkGroup('الْكَلِمَات', (l.key_words || []).map(w => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lesson-chip';
+    b.innerHTML = '<span class="lesson-chip-emoji">' + (w.emoji || '') + '</span><span>' + w.word + '</span>';
+    b.addEventListener('click', () => jump('word', w));
+    return b;
+  }));
+  mkGroup('أَزْوَاجٌ مُتَقَارِبَة', (l.minimal_pairs || []).map(p2 => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lesson-chip';
+    b.textContent = p2.a + ' · ' + p2.b;
+    b.addEventListener('click', () => jump('pair', p2));
+    return b;
+  }));
+  mkGroup('الْجُمَل', (l.sentences || []).map(sn => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lesson-chip lesson-chip-sent';
+    b.textContent = sn.en;
+    b.addEventListener('click', () => jump('sent', sn));
+    return b;
+  }));
+  host.appendChild(map);
 
   enAvailable(audioPath).then(ok => {
     if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); }
@@ -210,8 +253,9 @@ function courseBump(l) {
   if (rec.drills >= 3 && !rec.stars) rec.stars = 1;
   p[l.id] = rec;
   courseSaveProgress(p);
-  const c = document.querySelector('.lesson-count');
-  if (c) c.textContent = 'تدريبات: ' + arNum(rec.drills) + (rec.drills >= 3 ? ' ✓' : '');
+  document.querySelectorAll('.lesson-count').forEach(c => {
+    c.textContent = 'التَّدْرِيبَات ' + arNum(Math.min(3, rec.drills)) + ' / ' + arNum(3) + (rec.drills >= 3 ? ' ✓' : '');
+  });
 }
 
 (function () {
