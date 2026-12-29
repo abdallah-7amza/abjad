@@ -41,7 +41,7 @@
         const ok = b.dataset.o === correctAns;
         tipBox.classList.remove('hidden');
         if (ok) {
-          locked = true; score++; l2MarkHit(item.w); l2Reward('أحسنت في صيّاد فخاخ الإملاء! 🪤');
+          locked = true; score++; l2MarkHit(item.w); l2Reward('أحسنت في صيّاد فخاخ الإملاء! 🪤', { key: 'l2:traps:' + item.w });
           b.style.background = '#DCFCE7'; b.style.borderColor = '#15803D';
           tipBox.className = 'max-w-lg mx-auto p-3 rounded-2xl text-sm font-extrabold bg-[#DCFCE7] border-2 border-[#15803D] text-[#14532D]';
           tipBox.innerHTML = `✓ أَحْسَنْتَ! ${item.tip}`;

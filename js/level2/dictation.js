@@ -83,7 +83,7 @@
         const ok = l2StripAr(val) === l2StripAr(item.word);
         fb.classList.remove('hidden');
         if (ok) {
-          score++; streak++; l2MarkHit(item.word); l2Reward('رائع في الإملاء السمعي! ⌨️');
+          score++; streak++; l2MarkHit(item.word); l2Reward('رائع في الإملاء السمعي! ⌨️', { key: 'l2:dict:' + item.word });
           fb.className = 'max-w-md mx-auto mb-2 p-2.5 rounded-xl text-sm font-extrabold bg-[#DCFCE7] border-2 border-[#15803D] text-[#14532D]';
           fb.innerHTML = `مُمْتَاز! الكلمة الصحيحة: <span class="g10-ar text-2xl">${item.word}</span>`;
           AudioEngine.play('win');
