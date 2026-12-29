@@ -949,3 +949,52 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .book-word { font-size: 11.5pt !important; }
   .book-name { font-size: 11pt !important; }
 }
+
+/* ---------- وضع الورق: صفحة A4 حقيقية على الشاشة ---------- */
+#book-body { width: 794px; margin: 0 auto; transform-origin: top center; }
+#screen-book { overflow-x: auto; }
+.book-page {
+  width: 794px; height: 1123px; box-sizing: border-box;
+  padding: 74px 70px 58px; margin: 0 auto 18px;
+  background: #FFFFFF; border: 1px solid #E7DCCB; border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(46,34,27,.16); position: relative; overflow: hidden;
+}
+.book-page-head { border-bottom: 1px solid #EADFCB; padding-bottom: 8px; margin-bottom: 12px; }
+.book-page-foot { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; }
+.book-page-num { font-size: 14px; font-weight: 800; color: #7A6A5A; background: none; padding: 0; }
+.book-index-title { display: none; }
+.book-page .book-note { font-size: 16px; }
+.book-page .book-word-chip { font-size: 16px; padding: 4px 8px; }
+.book-page .book-chip-sm { font-size: 15px; }
+.book-page .book-chip-sent { font-size: 19px; }
+.book-page .book-drill { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.book-page .book-drill-3 { grid-template-columns: repeat(6, 1fr); }
+.book-page .book-syll { min-height: 54px; }
+.book-page .book-syll-glyph { font-size: 26px; }
+.book-page .book-glyph { font-size: 34px; }
+.book-page .book-letters { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.book-page .book-letter { padding: 8px; }
+.book-page .book-similar { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.book-page .book-group-h { font-size: 18px; }
+.book-page .book-rule-txt { font-size: 15px; }
+.book-zoom { display: inline-flex; gap: 6px; margin-inline-start: 8px; }
+.book-zoom button { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #2E221B; background: #FFF; color: #2E221B; font-size: 18px; font-weight: 800; cursor: pointer; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0 !important; }
+  #book-body { zoom: 1 !important; width: auto !important; }
+  .book-page {
+    width: 210mm !important; height: 297mm !important; padding: 20mm !important;
+    margin: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+    break-after: page !important; break-inside: avoid !important;
+  }
+  .book-page + .book-page { break-before: auto !important; }
+  .book-page:last-child { break-after: auto !important; }
+  .book-page-foot { bottom: 12mm !important; }
+  .book-zoom { display: none !important; }
+  .book-page .book-note { font-size: 12pt !important; }
+  .book-page .book-word-chip { font-size: 12pt !important; }
+  .book-page .book-chip-sm { font-size: 11.5pt !important; }
+  .book-page .book-syll-glyph { font-size: 20pt !important; }
+  .book-page .book-glyph { font-size: 26pt !important; }
+}

@@ -167,7 +167,7 @@ function addPage(secId, secTitle, sub, build) { BOOK_PAGES.push({ secId, secTitl
 
 /* ---------- ١ الحروف ---------- */
 function pagesLetters() {
-  chunk(LETTERS, 18).forEach((group, i) => {
+  chunk(LETTERS, 12).forEach((group, i) => {
     addPage('letters', 'الْحُرُوفُ الْمُفْرَدَة', i ? 'تَابِعٌ' : 'اِلْمَسْ أَيَّ حَرْفٍ تَسْمَعْهُ، وَاِلْمَسْ أَمْثِلَتَهُ.', body => {
       const grid = bookEl('div', 'book-letters');
       group.forEach(l => grid.appendChild(bookLetterCard(l)));
@@ -402,7 +402,7 @@ function pagesReading() {
   addPage('reading', 'الْقِرَاءَةُ الْمُتَدَرِّجَة', 'الْمُسْتَوَى ٢: كَلِمَةٌ مُقَطَّعَةٌ', body => {
     body.appendChild(bookEl('p', 'book-note', 'اِقْرَأِ الْمَقَاطِعَ ثُمَّ الْكَلِمَةَ كَامِلَةً.'));
     const bd = bookBreakdowns();
-    const picked = Object.keys(bd).filter(w => bookCanWord(w) && bd[w]).slice(0, 20);
+    const picked = Object.keys(bd).filter(w => bookCanWord(w) && bd[w]).slice(0, 15);
     const wrap = bookEl('div', 'book-split');
     picked.forEach(w => {
       const row = bookEl('div', 'book-split-row');
@@ -415,8 +415,8 @@ function pagesReading() {
   addPage('reading', 'الْقِرَاءَةُ الْمُتَدَرِّجَة', 'الْمُسْتَوَى ٣: كَلِمَةٌ كَامِلَةٌ', body => {
     body.appendChild(bookEl('p', 'book-note', 'كَلِمَاتٌ قَصِيرَةٌ ثُمَّ أَطْوَلُ — اِقْرَأْ وَاسْمَعْ.'));
     const all = bookAllWords().filter(w => bookCanWord(w));
-    chunk(all.filter(w => bookStrip(w).length <= 3).slice(0, 20), 20).forEach(g => body.appendChild(bookChipRow(g)));
-    chunk(all.filter(w => bookStrip(w).length >= 5).slice(0, 18), 18).forEach(g => body.appendChild(bookChipRow(g)));
+    chunk(all.filter(w => bookStrip(w).length <= 3).slice(0, 12), 12).forEach(g => body.appendChild(bookChipRow(g)));
+    chunk(all.filter(w => bookStrip(w).length >= 5).slice(0, 10), 10).forEach(g => body.appendChild(bookChipRow(g)));
   });
 }
 
@@ -570,8 +570,27 @@ function bookPageHead(page, title, num, showIndexBtn) {
     });
     head.appendChild(b);
   }
-  head.appendChild(bookEl('span', 'book-page-num', num));
   page.appendChild(head);
+  const foot = bookEl('div', 'book-page-foot');
+  foot.appendChild(bookEl('span', 'book-page-num', num));
+  page.appendChild(foot);
+}
+
+/* مقاس الورقة A4 بالبكسل عند ٩٦dpi */
+const BOOK_SHEET_W = 794;
+let bookZoom = 1;
+function bookFitZoom() {
+  const host = document.getElementById('book-body');
+  if (!host) return;
+  const box = host.parentElement ? host.parentElement.clientWidth : window.innerWidth;
+  const w = Math.min(box, window.innerWidth) - 24;
+  bookZoom = Math.max(0.28, Math.min(1.6, w / BOOK_SHEET_W));
+  host.style.zoom = bookZoom * (window.__bookUserZoom || 1);
+}
+function bookSetUserZoom(z) {
+  window.__bookUserZoom = Math.max(1, Math.min(3, z));
+  bookFitZoom();
+  try { localStorage.setItem('maghamra_book_zoom', String(window.__bookUserZoom)); } catch (_) {}
 }
 
 function renderBook() {
@@ -594,8 +613,7 @@ function renderBook() {
   const idx = bookPageShell('book-index');
   idx.id = 'book-index';
   bookPageHead(idx, 'الْفِهْرِس', '', false);
-  idx.querySelector('.book-page-head').remove();
-  idx.appendChild(bookEl('h2', 'book-cover-title', 'الْفِهْرِس'));
+  idx.appendChild(bookEl('h2', 'book-index-title', 'الْفِهْرِس'));
   const list = bookEl('div', 'book-index-list');
   const seen = new Set();
   BOOK_PAGES.forEach((p, i) => {
@@ -627,6 +645,8 @@ function renderBook() {
     try { p.build(body); } catch (err) { console.warn('page failed', p.secId, err); }
     host.appendChild(page);
   });
+  try { window.__bookUserZoom = Number(localStorage.getItem('maghamra_book_zoom') || 1) || 1; } catch (_) {}
+  bookFitZoom();
 }
 
 /* ---------- ربط الشاشة ---------- */
@@ -635,6 +655,11 @@ function renderBook() {
   if (nav) nav.addEventListener('click', () => { try { AudioEngine.play('pop'); } catch (_) {} showScreen('book'); });
   const pr = document.getElementById('book-print');
   if (pr) pr.addEventListener('click', () => { try { AudioEngine.play('pop'); } catch (_) {} setTimeout(() => window.print(), 120); });
+  const zin = document.getElementById('book-zoom-in');
+  const zout = document.getElementById('book-zoom-out');
+  if (zin) zin.addEventListener('click', () => bookSetUserZoom((window.__bookUserZoom || 1) + 0.5));
+  if (zout) zout.addEventListener('click', () => bookSetUserZoom((window.__bookUserZoom || 1) - 0.5));
+  window.addEventListener('resize', () => bookFitZoom());
   const jump = document.getElementById('book-jump');
   if (jump) {
     jump.addEventListener('click', (e) => {
