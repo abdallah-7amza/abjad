@@ -14,9 +14,12 @@
     harakat: 'الْحَرَكَاتُ وَالْمُدُود',
     l2: 'الْمُسْتَوَى الثَّانِي',
     detail: 'بَطَاقَةُ الْحَرْف',
+    book: 'الْكِتَابُ النَّاطِق',
+    courses: 'الْكُورْسَات',
+    lesson: 'الْكُورْسَات',
     numbers: 'الْأَرْقَامُ وَالْحِسَاب',
   };
-  const TAB_FOR_SCREEN = { home: 'home', letters: 'letters', detail: 'letters', games: 'games', stickers: 'stickers', songs: 'home', harakat: 'home', l2: 'home', numbers: 'home' };
+  const TAB_FOR_SCREEN = { home: 'home', letters: 'letters', detail: 'letters', games: 'games', stickers: 'stickers', songs: 'home', harakat: 'home', l2: 'home', numbers: 'home', book: 'home', courses: 'home', lesson: 'home' };
 
   /* ---------- حالة الحروف ---------- */
   function letterState(ch) {
