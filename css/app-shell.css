@@ -719,6 +719,11 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 }
 .book-haraka.sayable::after, .book-word-chip.sayable::after,
 .book-glyph.sayable::after, .book-form-shape.sayable::after { vertical-align: middle; font-size: 11px; }
+.book-glyph.sayable, .book-form-shape.sayable { padding-inline-end: 15px; }
+@media (max-width: 360px) {
+  .book-jump { flex-wrap: wrap; overflow-x: visible; }
+  .book-jump button { font-size: 12px; padding: 6px 10px; }
+}
 .sayable:active { transform: scale(.96); }
 .sayable.is-saying { background: rgba(247,181,56,.45); transform: scale(1.04); }
 .no-audio { opacity: .82; }
