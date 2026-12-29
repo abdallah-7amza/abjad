@@ -68,6 +68,6 @@
   document.getElementById('btn-cinema-star').addEventListener('click', () => {
     /* نجمة واحدة لكل أغنية — الضغط المتكرر على نفس الأغنية مبيزيدش النجوم.
        المفتاح من رابط الأغنية الشغّالة (activeCinemaUrl)، مش من ترتيبها في القائمة. */
-    awardStar(null, null, 'أَحْسَنْتَ فِي الْغِنَاءِ! +1 ⭐', { key: 'song:' + activeCinemaUrl });
+    awardStar(null, null, 'أَحْسَنْتَ فِي الْغِنَاءِ! +١ ⭐', { key: 'song:' + activeCinemaUrl });
     // النجمة والتوست كافيان — بدون صوت آلي
   });
