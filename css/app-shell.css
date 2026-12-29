@@ -648,3 +648,77 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .num-items.is-one .num-obj { width: 128px; height: 128px; }
   .num-items.is-few .num-obj { width: 72px; height: 72px; }
 }
+
+/* ============================================================
+   الكتاب الناطق — صفحة واحدة لكل المحتوى بترتيب نور البيان
+   ============================================================ */
+.book-head { padding: 4px 2px 10px; }
+.book-title { font-size: 26px; font-weight: 800; color: #2E221B; text-align: center; margin: 0 0 4px; }
+.book-sub { font-size: 13px; font-weight: 700; color: #5C4B3F; text-align: center; line-height: 1.6; margin: 0 auto 10px; max-width: 460px; }
+.book-jump { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; position: sticky; top: 0; z-index: 5; background: linear-gradient(#FFF8EC, #FFF8EC 80%, rgba(255,248,236,0)); }
+.book-jump button {
+  flex: 0 0 auto; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+  border: 2.5px solid #2E221B; background: #FCEAD2; color: #2E221B; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(46,34,27,.65);
+}
+.book-jump button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.65); }
+.book-sec { margin: 16px 0 8px; }
+.book-h { font-size: 19px; font-weight: 800; color: #2E221B; margin: 0 0 4px; padding-inline-start: 6px; border-inline-start: 5px solid #F7B538; }
+.book-note { font-size: 12px; font-weight: 700; color: #6B5A4C; margin: 0 0 8px; padding-inline-start: 6px; }
+.book-note-quiet { color: #8A6A4A; }
+
+.book-letters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.book-letter {
+  background: #FFFDF7; border: 3px solid #2E221B; border-radius: 16px; padding: 8px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  box-shadow: 0 3px 0 rgba(46,34,27,.18);
+}
+.book-glyph { font-size: 46px; font-weight: 800; line-height: 1.1; }
+.book-name { font-size: 13px; font-weight: 800; color: #5C4B3F; }
+.book-word { font-size: 15px; font-weight: 800; color: #2E221B; display: inline-flex; align-items: center; gap: 4px; }
+.book-emoji { font-size: 17px; }
+
+.book-forms { display: flex; flex-direction: column; gap: 6px; }
+.book-forms-row {
+  display: flex; align-items: stretch; gap: 6px;
+  background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 14px; padding: 6px;
+}
+.book-forms-letter { font-size: 26px; font-weight: 800; color: #1E7091; width: 34px; text-align: center; align-self: center; }
+.book-form { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.book-form-label { font-size: 10px; font-weight: 800; color: #8A6A4A; }
+.book-form-shape { font-size: 26px; font-weight: 800; color: #B55609; line-height: 1.2; }
+.book-form-word { font-size: 12px; font-weight: 800; color: #2E221B; text-align: center; }
+.book-form-word .book-emoji { font-size: 13px; }
+
+.book-harakat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.book-haraka {
+  border: 3px solid #2E221B; border-radius: 16px; padding: 8px 6px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  box-shadow: 0 3px 0 rgba(46,34,27,.18);
+}
+.book-haraka-glyph { font-size: 34px; font-weight: 800; color: #2E221B; line-height: 1.2; }
+.book-haraka-label { font-size: 12px; font-weight: 800; color: #4B3A2E; }
+
+.book-words { display: flex; flex-wrap: wrap; gap: 7px; }
+.book-word-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 15px; font-weight: 800; color: #2E221B;
+  background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 999px; padding: 5px 11px;
+}
+
+/* ---------- إشارة «ده بيتكلم» ---------- */
+.sayable {
+  position: relative; cursor: pointer;
+  border-bottom: 2px dashed rgba(30,112,145,.55);
+  border-radius: 6px;
+  transition: transform .12s ease, background-color .12s ease;
+}
+.sayable::after {
+  content: '🔊'; font-size: 10px; line-height: 1;
+  margin-inline-start: 3px; opacity: .75; vertical-align: super;
+}
+.book-haraka.sayable::after, .book-word-chip.sayable::after,
+.book-glyph.sayable::after, .book-form-shape.sayable::after { vertical-align: middle; font-size: 11px; }
+.sayable:active { transform: scale(.96); }
+.sayable.is-saying { background: rgba(247,181,56,.45); transform: scale(1.04); }
+.no-audio { opacity: .82; }
