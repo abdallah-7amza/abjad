@@ -1,7 +1,7 @@
 /* كورس الإنجليزي — دروس ١–١٠ (data/english-lessons.js) */
 'use strict';
 const ENGLISH_COURSE = {
- "id": "en-kevin-liza",
+ "id": "english-beginner-1",
  "title": "Kevin and Liza — English",
  "subtitle": "كورس النطق والقراءة الإنجليزية",
  "lang": "en",
@@ -9,931 +9,870 @@ const ENGLISH_COURSE = {
   {
    "id": "en-l01",
    "order": 1,
-   "title_ar": "A: /æ/ مش /e/",
-   "goal_ar": "يفرّق بين /æ/ و/e/ سماعًا ونطقًا",
+   "title_ar": "الدرس ١ — الصوت /æ/ مش /e/",
+   "goal_ar": "الطفل يفرّق بين /æ/ و /e/ في السمع والنطق، ويقول كلمات فيها /æ/ بوضوح",
    "phoneme": "/æ/",
-   "phoneme_audio": "ph.ae",
-   "sounds": [
-    {
-     "ipa": "/æ/",
-     "keyword": "apple",
-     "audio": "ph.ae"
-    },
-    {
-     "ipa": "/e/",
-     "keyword": "egg",
-     "audio": "ph.e"
-    }
-   ],
+   "phoneme_audio": "en/phoneme/ae.mp3",
    "key_words": [
     {
      "word": "cat",
-     "ar": "",
+     "ar": "قطة",
      "emoji": "🐱",
-     "audio": "w.cat"
+     "audio": "en/word/cat.mp3"
     },
     {
      "word": "bag",
-     "ar": "",
+     "ar": "شنطة",
      "emoji": "🎒",
-     "audio": "w.bag"
+     "audio": "en/word/bag.mp3"
     },
     {
      "word": "hat",
-     "ar": "",
+     "ar": "قبعة",
      "emoji": "🎩",
-     "audio": "w.hat"
+     "audio": "en/word/hat.mp3"
     },
     {
      "word": "apple",
-     "ar": "",
+     "ar": "تفاحة",
      "emoji": "🍎",
-     "audio": "w.apple"
+     "audio": "en/word/apple.mp3"
+    },
+    {
+     "word": "hand",
+     "ar": "إيد",
+     "emoji": "✋",
+     "audio": "en/word/hand.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "bad",
      "b": "bed",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.bad",
-     "audio_b": "w.bed",
-     "contrast": "حركة قصيرة مفتوحة مقابل متوسطة"
+     "a_ar": "وحش",
+     "b_ar": "سرير",
+     "audio_a": "en/word/bad.mp3",
+     "audio_b": "en/word/bed.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "cat",
+     "b": "cut",
+     "a_ar": "قطة",
+     "b_ar": "يقطع",
+     "audio_a": "en/word/cat.mp3",
+     "audio_b": "en/word/cut.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a cat.",
-     "ar": "",
-     "audio": "s.01.1"
-    },
-    {
-     "en": "Is it a cat?",
-     "ar": "",
-     "audio": "s.01.2"
-    },
-    {
-     "en": "Yes, it is a cat.",
-     "ar": "",
-     "audio": "s.01.3"
+     "ar": "دي قطة.",
+     "audio": "en/sent/en-l01-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a cat?",
-    "ar": "",
-    "audio": "s.01.2"
+    "ar": "دي قطة؟",
+    "audio": "en/sent/en-l01-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is a cat.",
-    "ar": "",
-    "audio": "s.01.3"
+    "ar": "أيوه، دي قطة.",
+    "audio": "en/sent/en-l01-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l02",
    "order": 2,
-   "title_ar": "B: /b/ مش /p/",
-   "goal_ar": "يفرّق بين /b/ و/p/ بهوا مندفع في /p/",
-   "phoneme": "/b/",
-   "phoneme_audio": "ph.b",
-   "sounds": [
-    {
-     "ipa": "/b/",
-     "keyword": "ball",
-     "audio": "ph.b"
-    },
-    {
-     "ipa": "/p/",
-     "keyword": "pen",
-     "audio": "ph.p"
-    }
-   ],
+   "title_ar": "الدرس ٢ — الصوت /b/ مش /p/",
+   "goal_ar": "الطفل ينطق /p/ بهوا مندفع ويفرّقه عن /b/",
+   "phoneme": "/b/ و /p/",
+   "phoneme_audio": "en/phoneme/b.mp3",
    "key_words": [
     {
      "word": "ball",
-     "ar": "",
+     "ar": "كرة",
      "emoji": "⚽",
-     "audio": "w.ball"
+     "audio": "en/word/ball.mp3"
     },
     {
      "word": "bag",
-     "ar": "",
+     "ar": "شنطة",
      "emoji": "🎒",
-     "audio": "w.bag"
+     "audio": "en/word/bag.mp3"
     },
     {
      "word": "bus",
-     "ar": "",
+     "ar": "أتوبيس",
      "emoji": "🚌",
-     "audio": "w.bus"
+     "audio": "en/word/bus.mp3"
     },
     {
      "word": "bear",
-     "ar": "",
+     "ar": "دب",
      "emoji": "🐻",
-     "audio": "w.bear"
+     "audio": "en/word/bear.mp3"
+    },
+    {
+     "word": "pen",
+     "ar": "قلم",
+     "emoji": "✏️",
+     "audio": "en/word/pen.mp3"
+    },
+    {
+     "word": "pig",
+     "ar": "خنزير",
+     "emoji": "🐷",
+     "audio": "en/word/pig.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "pin",
      "b": "bin",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.pin",
-     "audio_b": "w.bin",
-     "contrast": "الفرق الوحيد الصوت المهموس/المجهور"
+     "a_ar": "دبوس",
+     "b_ar": "سلة",
+     "audio_a": "en/word/pin.mp3",
+     "audio_b": "en/word/bin.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "pig",
+     "b": "big",
+     "a_ar": "خنزير",
+     "b_ar": "كبير",
+     "audio_a": "en/word/pig.mp3",
+     "audio_b": "en/word/big.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "pear",
+     "b": "bear",
+     "a_ar": "كمثرى",
+     "b_ar": "دب",
+     "audio_a": "en/word/pear.mp3",
+     "audio_b": "en/word/bear.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a ball.",
-     "ar": "",
-     "audio": "s.02.1"
-    },
-    {
-     "en": "Is it a ball?",
-     "ar": "",
-     "audio": "s.02.2"
-    },
-    {
-     "en": "No, it is a bus.",
-     "ar": "",
-     "audio": "s.02.3"
+     "ar": "دي كورة.",
+     "audio": "en/sent/en-l02-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a ball?",
-    "ar": "",
-    "audio": "s.02.2"
+    "ar": "دي كورة؟",
+    "audio": "en/sent/en-l02-q1.mp3"
    },
    "answer": {
     "en": "No, it is a bus.",
-    "ar": "",
-    "audio": "s.02.3"
+    "ar": "لأ، ده أتوبيس.",
+    "audio": "en/sent/en-l02-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l03",
    "order": 3,
-   "title_ar": "C: /k/ و /s/",
-   "goal_ar": "يعرف إن الحرف بصوتين حسب الحرف اللي بعده",
-   "phoneme": "/k/",
-   "phoneme_audio": "ph.k",
-   "sounds": [
-    {
-     "ipa": "/k/",
-     "keyword": "cat",
-     "audio": "ph.k"
-    },
-    {
-     "ipa": "/s/",
-     "keyword": "sun",
-     "audio": "ph.s"
-    }
-   ],
+   "title_ar": "الدرس ٣ — الصوت /k/ و /s/",
+   "goal_ar": "الطفل يعرف إن الحرف الواحد ممكن يكون له صوتين، وينطق /k/ من الزور و /s/ صفير",
+   "phoneme": "/k/ و /s/",
+   "phoneme_audio": "en/phoneme/k.mp3",
    "key_words": [
     {
      "word": "cat",
-     "ar": "",
+     "ar": "قطة",
      "emoji": "🐱",
-     "audio": "w.cat"
+     "audio": "en/word/cat.mp3"
     },
     {
      "word": "cup",
-     "ar": "",
+     "ar": "كوب",
      "emoji": "☕",
-     "audio": "w.cup"
+     "audio": "en/word/cup.mp3"
     },
     {
      "word": "city",
-     "ar": "",
+     "ar": "مدينة",
      "emoji": "🏙️",
-     "audio": "w.city"
+     "audio": "en/word/city.mp3"
     },
     {
      "word": "circle",
-     "ar": "",
+     "ar": "دايرة",
      "emoji": "⭕",
-     "audio": "w.circle"
+     "audio": "en/word/circle.mp3"
+    },
+    {
+     "word": "cap",
+     "ar": "كاب",
+     "emoji": "🧢",
+     "audio": "en/word/cap.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "cap",
      "b": "cup",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.cap",
-     "audio_b": "w.cup",
-     "contrast": "فرق الحركة"
+     "a_ar": "كاب",
+     "b_ar": "كوب",
+     "audio_a": "en/word/cap.mp3",
+     "audio_b": "en/word/cup.mp3",
+     "contrast": ""
     },
     {
      "a": "coat",
      "b": "goat",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.coat",
-     "audio_b": "w.goat",
-     "contrast": "فرق الصوت"
+     "a_ar": "بالطو",
+     "b_ar": "ماعز",
+     "audio_a": "en/word/coat.mp3",
+     "audio_b": "en/word/goat.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a cup.",
-     "ar": "",
-     "audio": "s.03.1"
-    },
-    {
-     "en": "Is it a cat or a cup?",
-     "ar": "",
-     "audio": "s.03.2"
-    },
-    {
-     "en": "It is a cup.",
-     "ar": "",
-     "audio": "s.03.3"
+     "ar": "ده كوب.",
+     "audio": "en/sent/en-l03-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a cat or a cup?",
-    "ar": "",
-    "audio": "s.03.2"
+    "ar": "دي قطة ولا كوب؟",
+    "audio": "en/sent/en-l03-q1.mp3"
    },
    "answer": {
     "en": "It is a cup.",
-    "ar": "",
-    "audio": "s.03.3"
+    "ar": "ده كوب.",
+    "audio": "en/sent/en-l03-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l04",
    "order": 4,
-   "title_ar": "D: /d/ في آخر الكلمة",
-   "goal_ar": "ينطق /d/ في آخر الكلمة بدل ما يسيبها ساكنة",
-   "phoneme": "/d/",
-   "phoneme_audio": "ph.d",
-   "sounds": [
-    {
-     "ipa": "/d/",
-     "keyword": "dog",
-     "audio": "ph.d"
-    },
-    {
-     "ipa": "/t/",
-     "keyword": "top",
-     "audio": "ph.t"
-    }
-   ],
+   "title_ar": "الدرس ٤ — الصوت /d/ في آخر الكلمة",
+   "goal_ar": "الطفل ينطق /d/ في آخر الكلمة بدل ما يسيبها ساكنة",
+   "phoneme": "/d/ و /t/",
+   "phoneme_audio": "en/phoneme/d.mp3",
    "key_words": [
     {
      "word": "dog",
-     "ar": "",
+     "ar": "كلب",
      "emoji": "🐶",
-     "audio": "w.dog"
+     "audio": "en/word/dog.mp3"
     },
     {
      "word": "dad",
-     "ar": "",
+     "ar": "بابا",
      "emoji": "👨",
-     "audio": "w.dad"
+     "audio": "en/word/dad.mp3"
     },
     {
      "word": "door",
-     "ar": "",
+     "ar": "باب",
      "emoji": "🚪",
-     "audio": "w.door"
+     "audio": "en/word/door.mp3"
     },
     {
      "word": "duck",
-     "ar": "",
+     "ar": "بطة",
      "emoji": "🦆",
-     "audio": "w.duck"
+     "audio": "en/word/duck.mp3"
+    },
+    {
+     "word": "doll",
+     "ar": "عروسة",
+     "emoji": "🪆",
+     "audio": "en/word/doll.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "bad",
      "b": "bat",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.bad",
-     "audio_b": "w.bat",
-     "contrast": "آخر الكلمة: مجهور مقابل مهموس"
+     "a_ar": "وحش",
+     "b_ar": "مضرب",
+     "audio_a": "en/word/bad.mp3",
+     "audio_b": "en/word/bat.mp3",
+     "contrast": ""
     },
     {
-     "a": "bed",
-     "b": "bet",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.bed",
-     "audio_b": "w.bet",
-     "contrast": "نفس الفرق بحركة تانية"
+     "a": "do",
+     "b": "two",
+     "a_ar": "يعمل",
+     "b_ar": "اتنين",
+     "audio_a": "en/word/do.mp3",
+     "audio_b": "en/word/two.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a dog.",
-     "ar": "",
-     "audio": "s.04.1"
-    },
-    {
-     "en": "Is it a dog?",
-     "ar": "",
-     "audio": "s.04.2"
-    },
-    {
-     "en": "Yes, it is a dog.",
-     "ar": "",
-     "audio": "s.04.3"
+     "ar": "ده كلب.",
+     "audio": "en/sent/en-l04-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a dog?",
-    "ar": "",
-    "audio": "s.04.2"
+    "ar": "ده كلب؟",
+    "audio": "en/sent/en-l04-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is a dog.",
-    "ar": "",
-    "audio": "s.04.3"
+    "ar": "أيوه، ده كلب.",
+    "audio": "en/sent/en-l04-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l05",
    "order": 5,
-   "title_ar": "E: /e/ مش /ɪ/",
-   "goal_ar": "يفرّق بين /e/ و/ɪ/ في الكلمات القصيرة",
-   "phoneme": "/e/",
-   "phoneme_audio": "ph.e2",
-   "sounds": [
-    {
-     "ipa": "/e/",
-     "keyword": "egg",
-     "audio": "ph.e2"
-    },
-    {
-     "ipa": "/ɪ/",
-     "keyword": "fish",
-     "audio": "ph.i"
-    }
-   ],
+   "title_ar": "الدرس ٥ — الصوت /e/ مش /ɪ/",
+   "goal_ar": "الطفل يفرّق بين الحركة القصيرة /e/ والحركة /ɪ/ في الكلمات القصيرة",
+   "phoneme": "/e/ مش /ɪ/",
+   "phoneme_audio": "en/phoneme/e.mp3",
    "key_words": [
     {
      "word": "egg",
-     "ar": "",
+     "ar": "بيضة",
      "emoji": "🥚",
-     "audio": "w.egg"
+     "audio": "en/word/egg.mp3"
     },
     {
      "word": "elephant",
-     "ar": "",
+     "ar": "فيل",
      "emoji": "🐘",
-     "audio": "w.elephant"
+     "audio": "en/word/elephant.mp3"
     },
     {
      "word": "bed",
-     "ar": "",
+     "ar": "سرير",
      "emoji": "🛏️",
-     "audio": "w.bed"
+     "audio": "en/word/bed.mp3"
     },
     {
      "word": "red",
-     "ar": "",
+     "ar": "أحمر",
      "emoji": "🔴",
-     "audio": "w.red"
+     "audio": "en/word/red.mp3"
+    },
+    {
+     "word": "pen",
+     "ar": "قلم",
+     "emoji": "✏️",
+     "audio": "en/word/pen.mp3"
+    },
+    {
+     "word": "ten",
+     "ar": "عشرة",
+     "emoji": "🔟",
+     "audio": "en/word/ten.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "pen",
      "b": "pin",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.pen",
-     "audio_b": "w.pin",
-     "contrast": "أشهر غلطة في القراءة"
+     "a_ar": "قلم",
+     "b_ar": "دبوس",
+     "audio_a": "en/word/pen.mp3",
+     "audio_b": "en/word/pin.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "ten",
+     "b": "tin",
+     "a_ar": "عشرة",
+     "b_ar": "صفيحة",
+     "audio_a": "en/word/ten.mp3",
+     "audio_b": "en/word/tin.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is an egg.",
-     "ar": "",
-     "audio": "s.05.1"
-    },
-    {
-     "en": "Is it an egg?",
-     "ar": "",
-     "audio": "s.05.2"
-    },
-    {
-     "en": "Yes, it is an egg.",
-     "ar": "",
-     "audio": "s.05.3"
+     "ar": "دي بيضة.",
+     "audio": "en/sent/en-l05-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it an egg?",
-    "ar": "",
-    "audio": "s.05.2"
+    "ar": "دي بيضة؟",
+    "audio": "en/sent/en-l05-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is an egg.",
-    "ar": "",
-    "audio": "s.05.3"
+    "ar": "أيوه، دي بيضة.",
+    "audio": "en/sent/en-l05-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l06",
    "order": 6,
-   "title_ar": "F: /f/ مش /v/",
-   "goal_ar": "يفرّق بين /f/ و/v/ بهزّة الحبال الصوتية",
-   "phoneme": "/f/",
-   "phoneme_audio": "ph.f",
-   "sounds": [
-    {
-     "ipa": "/f/",
-     "keyword": "fish",
-     "audio": "ph.f"
-    },
-    {
-     "ipa": "/v/",
-     "keyword": "van",
-     "audio": "ph.v"
-    }
-   ],
+   "title_ar": "الدرس ٦ — الصوت /f/ مش /v/",
+   "goal_ar": "الطفل يفرّق بين /f/ و /v/: الصوت بيتهز في /v/ ومش في /f/",
+   "phoneme": "/f/ مش /v/",
+   "phoneme_audio": "en/phoneme/f.mp3",
    "key_words": [
     {
      "word": "fish",
-     "ar": "",
+     "ar": "سمكة",
      "emoji": "🐟",
-     "audio": "w.fish"
+     "audio": "en/word/fish.mp3"
     },
     {
      "word": "fan",
-     "ar": "",
+     "ar": "مروحة",
      "emoji": "🪭",
-     "audio": "w.fan"
+     "audio": "en/word/fan.mp3"
     },
     {
      "word": "frog",
-     "ar": "",
+     "ar": "ضفدع",
      "emoji": "🐸",
-     "audio": "w.frog"
+     "audio": "en/word/frog.mp3"
     },
     {
      "word": "flower",
-     "ar": "",
+     "ar": "زهرة",
      "emoji": "🌸",
-     "audio": "w.flower"
+     "audio": "en/word/flower.mp3"
+    },
+    {
+     "word": "five",
+     "ar": "خمسة",
+     "emoji": "5️⃣",
+     "audio": "en/word/five.mp3"
+    },
+    {
+     "word": "van",
+     "ar": "عربية",
+     "emoji": "🚐",
+     "audio": "en/word/van.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "fan",
      "b": "van",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.fan",
-     "audio_b": "w.van",
-     "contrast": "مهموس مقابل مجهور"
+     "a_ar": "مروحة",
+     "b_ar": "عربية",
+     "audio_a": "en/word/fan.mp3",
+     "audio_b": "en/word/van.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "leaf",
+     "b": "leave",
+     "a_ar": "ورقة شجر",
+     "b_ar": "يسيب",
+     "audio_a": "en/word/leaf.mp3",
+     "audio_b": "en/word/leave.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a fish.",
-     "ar": "",
-     "audio": "s.06.1"
-    },
-    {
-     "en": "Is it a fish?",
-     "ar": "",
-     "audio": "s.06.2"
-    },
-    {
-     "en": "Yes, it is a fish.",
-     "ar": "",
-     "audio": "s.06.3"
+     "ar": "دي سمكة.",
+     "audio": "en/sent/en-l06-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a fish?",
-    "ar": "",
-    "audio": "s.06.2"
+    "ar": "دي سمكة؟",
+    "audio": "en/sent/en-l06-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is a fish.",
-    "ar": "",
-    "audio": "s.06.3"
+    "ar": "أيوه، دي سمكة.",
+    "audio": "en/sent/en-l06-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l07",
    "order": 7,
-   "title_ar": "G: /g/ مش /k/",
-   "goal_ar": "يفرّق بين /g/ و/k/ في أول وآخر الكلمة",
-   "phoneme": "/g/",
-   "phoneme_audio": "ph.g",
-   "sounds": [
-    {
-     "ipa": "/g/",
-     "keyword": "goat",
-     "audio": "ph.g"
-    },
-    {
-     "ipa": "/k/",
-     "keyword": "key",
-     "audio": "ph.k"
-    }
-   ],
+   "title_ar": "الدرس ٧ — الصوت /g/ مش /k/",
+   "goal_ar": "الطفل يفرّق بين /g/ المجهور و /k/ المهموس في أول وآخر الكلمة",
+   "phoneme": "/g/ مش /k/",
+   "phoneme_audio": "en/phoneme/g.mp3",
    "key_words": [
     {
      "word": "goat",
-     "ar": "",
+     "ar": "ماعز",
      "emoji": "🐐",
-     "audio": "w.goat"
+     "audio": "en/word/goat.mp3"
     },
     {
      "word": "girl",
-     "ar": "",
+     "ar": "بنت",
      "emoji": "👧",
-     "audio": "w.girl"
+     "audio": "en/word/girl.mp3"
     },
     {
      "word": "game",
-     "ar": "",
+     "ar": "لعبة",
      "emoji": "🎮",
-     "audio": "w.game"
+     "audio": "en/word/game.mp3"
     },
     {
      "word": "green",
-     "ar": "",
+     "ar": "أخضر",
      "emoji": "🟢",
-     "audio": "w.green"
+     "audio": "en/word/green.mp3"
+    },
+    {
+     "word": "glass",
+     "ar": "كوباية",
+     "emoji": "🥛",
+     "audio": "en/word/glass.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "goat",
      "b": "coat",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.goat",
-     "audio_b": "w.coat",
-     "contrast": "أول الكلمة"
+     "a_ar": "ماعز",
+     "b_ar": "بالطو",
+     "audio_a": "en/word/goat.mp3",
+     "audio_b": "en/word/coat.mp3",
+     "contrast": ""
     },
     {
      "a": "big",
      "b": "back",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.big",
-     "audio_b": "w.back",
-     "contrast": "آخر الكلمة"
+     "a_ar": "كبير",
+     "b_ar": "ضهر",
+     "audio_a": "en/word/big.mp3",
+     "audio_b": "en/word/back.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a goat.",
-     "ar": "",
-     "audio": "s.07.1"
-    },
-    {
-     "en": "Is it a goat?",
-     "ar": "",
-     "audio": "s.07.2"
-    },
-    {
-     "en": "No, it is a girl.",
-     "ar": "",
-     "audio": "s.07.3"
+     "ar": "دي ماعز.",
+     "audio": "en/sent/en-l07-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a goat?",
-    "ar": "",
-    "audio": "s.07.2"
+    "ar": "دي ماعز؟",
+    "audio": "en/sent/en-l07-q1.mp3"
    },
    "answer": {
     "en": "No, it is a girl.",
-    "ar": "",
-    "audio": "s.07.3"
+    "ar": "لأ، دي بنت.",
+    "audio": "en/sent/en-l07-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l08",
    "order": 8,
-   "title_ar": "H: /h/ خفيف",
-   "goal_ar": "ينطق /h/ خفيف من الصدر، ويفرّقه عن غيابه",
-   "phoneme": "/h/",
-   "phoneme_audio": "ph.h",
-   "sounds": [
-    {
-     "ipa": "/h/",
-     "keyword": "hat",
-     "audio": "ph.h"
-    }
-   ],
+   "title_ar": "الدرس ٨ — الصوت /h/ خفيف",
+   "goal_ar": "الطفل ينطق /h/ خفيف من الصدر، ويعرف الفرق لما /h/ تختفي",
+   "phoneme": "/h/ خفيف",
+   "phoneme_audio": "en/phoneme/h.mp3",
    "key_words": [
     {
      "word": "hat",
-     "ar": "",
+     "ar": "قبعة",
      "emoji": "🎩",
-     "audio": "w.hat"
+     "audio": "en/word/hat.mp3"
     },
     {
      "word": "hand",
-     "ar": "",
+     "ar": "إيد",
      "emoji": "✋",
-     "audio": "w.hand"
+     "audio": "en/word/hand.mp3"
     },
     {
      "word": "house",
-     "ar": "",
+     "ar": "بيت",
      "emoji": "🏠",
-     "audio": "w.house"
+     "audio": "en/word/house.mp3"
     },
     {
      "word": "horse",
-     "ar": "",
+     "ar": "حصان",
      "emoji": "🐴",
-     "audio": "w.horse"
+     "audio": "en/word/horse.mp3"
+    },
+    {
+     "word": "hot",
+     "ar": "سخن",
+     "emoji": "🥵",
+     "audio": "en/word/hot.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "air",
      "b": "hair",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.air",
-     "audio_b": "w.hair",
-     "contrast": "الهاء موجودة أو لأ"
+     "a_ar": "هوا",
+     "b_ar": "شعر",
+     "audio_a": "en/word/air.mp3",
+     "audio_b": "en/word/hair.mp3",
+     "contrast": ""
+    },
+    {
+     "a": "eat",
+     "b": "heat",
+     "a_ar": "ياكل",
+     "b_ar": "حرارة",
+     "audio_a": "en/word/eat.mp3",
+     "audio_b": "en/word/heat.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is a hat.",
-     "ar": "",
-     "audio": "s.08.1"
-    },
-    {
-     "en": "Is it a hat?",
-     "ar": "",
-     "audio": "s.08.2"
-    },
-    {
-     "en": "Yes, it is a hat.",
-     "ar": "",
-     "audio": "s.08.3"
+     "ar": "دي قبعة.",
+     "audio": "en/sent/en-l08-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it a hat?",
-    "ar": "",
-    "audio": "s.08.2"
+    "ar": "دي قبعة؟",
+    "audio": "en/sent/en-l08-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is a hat.",
-    "ar": "",
-    "audio": "s.08.3"
+    "ar": "أيوه، دي قبعة.",
+    "audio": "en/sent/en-l08-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l09",
    "order": 9,
-   "title_ar": "I: /ɪ/ مش /iː/",
-   "goal_ar": "يفرّق بين الحركة القصيرة والطويلة",
-   "phoneme": "/ɪ/",
-   "phoneme_audio": "ph.i2",
-   "sounds": [
-    {
-     "ipa": "/ɪ/",
-     "keyword": "ship",
-     "audio": "ph.i2"
-    },
-    {
-     "ipa": "/iː/",
-     "keyword": "sheep",
-     "audio": "ph.ii"
-    }
-   ],
+   "title_ar": "الدرس ٩ — الصوت /ɪ/ مش /iː/",
+   "goal_ar": "الطفل يفرّق بين الحركة القصيرة /ɪ/ والطويلة /iː/ — ship مش sheep",
+   "phoneme": "/ɪ/ مش /iː/",
+   "phoneme_audio": "en/phoneme/i.mp3",
    "key_words": [
     {
      "word": "igloo",
-     "ar": "",
+     "ar": "إيجلو",
      "emoji": "🛖",
-     "audio": "w.igloo"
+     "audio": "en/word/igloo.mp3"
     },
     {
      "word": "insect",
-     "ar": "",
+     "ar": "حشرة",
      "emoji": "🐜",
-     "audio": "w.insect"
+     "audio": "en/word/insect.mp3"
     },
     {
      "word": "fish",
-     "ar": "",
+     "ar": "سمكة",
      "emoji": "🐟",
-     "audio": "w.fish"
+     "audio": "en/word/fish.mp3"
     },
     {
      "word": "milk",
-     "ar": "",
+     "ar": "لبن",
      "emoji": "🥛",
-     "audio": "w.milk"
+     "audio": "en/word/milk.mp3"
+    },
+    {
+     "word": "ship",
+     "ar": "سفينة",
+     "emoji": "🚢",
+     "audio": "en/word/ship.mp3"
+    },
+    {
+     "word": "sheep",
+     "ar": "خروف",
+     "emoji": "🐑",
+     "audio": "en/word/sheep.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "ship",
      "b": "sheep",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.ship",
-     "audio_b": "w.sheep",
-     "contrast": "قصيرة مقابل طويلة"
+     "a_ar": "سفينة",
+     "b_ar": "خروف",
+     "audio_a": "en/word/ship.mp3",
+     "audio_b": "en/word/sheep.mp3",
+     "contrast": ""
     },
     {
      "a": "sit",
      "b": "seat",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.sit",
-     "audio_b": "w.seat",
-     "contrast": "نفس الفرق"
+     "a_ar": "يقعد",
+     "b_ar": "كرسي",
+     "audio_a": "en/word/sit.mp3",
+     "audio_b": "en/word/seat.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is milk.",
-     "ar": "",
-     "audio": "s.09.1"
-    },
-    {
-     "en": "Is it milk?",
-     "ar": "",
-     "audio": "s.09.2"
-    },
-    {
-     "en": "Yes, it is milk.",
-     "ar": "",
-     "audio": "s.09.3"
+     "ar": "ده لبن.",
+     "audio": "en/sent/en-l09-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it milk?",
-    "ar": "",
-    "audio": "s.09.2"
+    "ar": "ده لبن؟",
+    "audio": "en/sent/en-l09-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is milk.",
-    "ar": "",
-    "audio": "s.09.3"
+    "ar": "أيوه، ده لبن.",
+    "audio": "en/sent/en-l09-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   },
   {
    "id": "en-l10",
    "order": 10,
-   "title_ar": "J: /dʒ/ مش /j/",
-   "goal_ar": "ينطق /dʒ/ مش ياء",
-   "phoneme": "/dʒ/",
-   "phoneme_audio": "ph.dj",
-   "sounds": [
-    {
-     "ipa": "/dʒ/",
-     "keyword": "jam",
-     "audio": "ph.dj"
-    },
-    {
-     "ipa": "/j/",
-     "keyword": "yellow",
-     "audio": "ph.j"
-    }
-   ],
+   "title_ar": "الدرس ١٠ — الصوت /dʒ/ مش /j/",
+   "goal_ar": "الطفل ينطق /dʒ/ (د + ج) ومش ياء، ويفرّق بين jam و yam",
+   "phoneme": "/dʒ/ مش /j/",
+   "phoneme_audio": "en/phoneme/dj.mp3",
    "key_words": [
     {
      "word": "jam",
-     "ar": "",
+     "ar": "مربى",
      "emoji": "🍓",
-     "audio": "w.jam"
+     "audio": "en/word/jam.mp3"
     },
     {
      "word": "juice",
-     "ar": "",
+     "ar": "عصير",
      "emoji": "🧃",
-     "audio": "w.juice"
+     "audio": "en/word/juice.mp3"
     },
     {
      "word": "jelly",
-     "ar": "",
+     "ar": "جيللي",
      "emoji": "🍮",
-     "audio": "w.jelly"
+     "audio": "en/word/jelly.mp3"
     },
     {
      "word": "jacket",
-     "ar": "",
+     "ar": "جاكت",
      "emoji": "🧥",
-     "audio": "w.jacket"
+     "audio": "en/word/jacket.mp3"
+    },
+    {
+     "word": "jeep",
+     "ar": "عربية جيب",
+     "emoji": "🚙",
+     "audio": "en/word/jeep.mp3"
+    },
+    {
+     "word": "yellow",
+     "ar": "أصفر",
+     "emoji": "💛",
+     "audio": "en/word/yellow.mp3"
     }
    ],
    "minimal_pairs": [
     {
      "a": "jam",
      "b": "yam",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.jam",
-     "audio_b": "w.yam",
-     "contrast": "دال+جيم مقابل ياء"
+     "a_ar": "مربى",
+     "b_ar": "بطاطا",
+     "audio_a": "en/word/jam.mp3",
+     "audio_b": "en/word/yam.mp3",
+     "contrast": ""
     },
     {
      "a": "jeep",
      "b": "cheap",
-     "a_ar": "",
-     "b_ar": "",
-     "audio_a": "w.jeep",
-     "audio_b": "w.cheap",
-     "contrast": "أول الكلمة"
+     "a_ar": "جيب",
+     "b_ar": "رخيص",
+     "audio_a": "en/word/jeep.mp3",
+     "audio_b": "en/word/cheap.mp3",
+     "contrast": ""
     }
    ],
    "sentences": [
     {
      "en": "It is jam.",
-     "ar": "",
-     "audio": "s.10.1"
-    },
-    {
-     "en": "Is it jam?",
-     "ar": "",
-     "audio": "s.10.2"
-    },
-    {
-     "en": "Yes, it is jam.",
-     "ar": "",
-     "audio": "s.10.3"
+     "ar": "ده مربى.",
+     "audio": "en/sent/en-l10-s1.mp3",
+     "kind": "statement"
     }
    ],
    "question": {
     "en": "Is it jam?",
-    "ar": "",
-    "audio": "s.10.2"
+    "ar": "ده مربى؟",
+    "audio": "en/sent/en-l10-q1.mp3"
    },
    "answer": {
     "en": "Yes, it is jam.",
-    "ar": "",
-    "audio": "s.10.3"
+    "ar": "أيوه، ده مربى.",
+    "audio": "en/sent/en-l10-a1.mp3"
    },
-   "rhythm": [
+   "drill": [
     "repeat",
     "respond",
-    "make_a_question"
+    "question"
    ]
   }
  ]
