@@ -31,6 +31,8 @@
     const backBtn = document.getElementById('btn-back');
     if (backBtn) backBtn.classList.toggle('hidden', name === 'home');
 
+    /* إيد الإشارة تختفي في الشاشات اللي مش محتاجاها */
+    try { if (name !== 'letters' && name !== 'detail' && typeof HandGuide !== 'undefined' && HandGuide.hide) HandGuide.hide(); } catch (_) {}
     if (name === 'letters') { renderLetterGrid(); AudioEngine.playOrder('pick_letter'); setTimeout(() => { const first = document.querySelector('#letter-grid .letter-tile'); if (first) HandGuide.pointAt(first, 2500); }, 200); }
     else if (name === 'stickers') { renderStickers(); }
     else if (name === 'harakat') { renderHarakatBoard(harakatCurrentLetter); }
