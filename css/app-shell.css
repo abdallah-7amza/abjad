@@ -740,6 +740,74 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 }
 .book-print:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.65); }
 
+/* ---------- صفحات الكتاب (A4) ---------- */
+.book-page {
+  background: #FFFDF7; border: 3px solid #DFC9AD; border-radius: 18px;
+  padding: 14px 12px 18px; margin: 0 0 14px; box-shadow: 0 4px 0 rgba(46,34,27,.12);
+  position: relative;
+}
+.book-page-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px dashed #E3CFB0; padding-bottom: 6px; margin-bottom: 8px; }
+.book-page-sec { font-size: 12px; font-weight: 800; color: #8A6A4A; }
+.book-page-num { font-size: 12px; font-weight: 800; color: #2E221B; background: #F7B538; border-radius: 999px; padding: 2px 9px; min-width: 26px; text-align: center; }
+.book-idx-btn { border: 2px solid #DFC9AD; background: #FFF; border-radius: 999px; font-size: 13px; padding: 3px 8px; cursor: pointer; }
+.book-page-sub { font-size: 15px; font-weight: 800; color: #7A4A16; margin: 0 0 8px; }
+.book-page-body { min-height: 40px; }
+.book-cover { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 340px; background: #FFF8EC; }
+.book-cover-glyph { font-size: 52px; font-weight: 800; color: #1E7091; letter-spacing: 8px; }
+.book-cover-title { font-size: 30px; font-weight: 800; color: #2E221B; margin: 0; }
+.book-cover-sub { font-size: 14px; font-weight: 800; color: #5C4B3F; margin: 0; line-height: 1.7; max-width: 320px; }
+.book-cover-line { font-size: 12px; font-weight: 700; color: #8A6A4A; margin: 0; max-width: 300px; line-height: 1.7; }
+.book-index { background: #FFF8EC; }
+.book-index-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.book-index-item { display: flex; align-items: baseline; gap: 6px; width: 100%; background: #FFF; border: 2.5px solid #DFC9AD; border-radius: 12px; padding: 9px 11px; cursor: pointer; font-family: inherit; text-align: start; }
+.book-index-item:active { transform: translateY(2px); }
+.book-index-name { font-size: 15px; font-weight: 800; color: #2E221B; }
+.book-index-dots { flex: 1 1 auto; border-bottom: 2px dotted #C9B393; }
+.book-index-num { font-size: 14px; font-weight: 800; color: #7A4A16; }
+@media (min-width: 720px) {
+  .book-page { aspect-ratio: 210 / 297; overflow: hidden; }
+}
+/* ---------- الكتاب الموسّع: مقاطع، مجموعات، إملاء، قواعد ---------- */
+.book-group { margin: 8px 0 4px; }
+.book-group-h { font-size: 15px; font-weight: 800; color: #7A4A16; margin: 10px 0 6px; }
+.book-drill { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 10px; }
+.book-drill-3 { grid-template-columns: repeat(3, 1fr); }
+.book-syll { display: flex; align-items: center; justify-content: center; min-height: 44px; background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 12px; }
+.book-syll-glyph { font-size: 21px; font-weight: 800; color: #2E221B; line-height: 1.45; }
+.book-syll.sayable::after { font-size: 9px; vertical-align: middle; }
+.book-chip-sm { font-size: 13px; padding: 3px 9px; }
+.book-chip-sent { font-size: 17px; padding: 6px 12px; }
+.book-letter-ex { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; justify-content: center; }
+.book-form-ex { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.book-form-ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 4px 6px; background: #FFFDF7; border-radius: 10px; border: 2px solid #EFE1CB; }
+.book-form-ex-letter { font-size: 15px; font-weight: 800; color: #1E7091; min-width: 20px; }
+.book-similar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.book-sim { background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 14px; padding: 8px; }
+.book-sim-head { display: flex; gap: 12px; justify-content: center; }
+.book-sim-glyph { font-size: 30px; font-weight: 800; }
+.book-sim-words { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 5px; }
+.book-split { display: flex; flex-direction: column; gap: 6px; }
+.book-split-row { display: flex; align-items: center; gap: 10px; }
+.book-split-parts { font-size: 14px; font-weight: 800; color: #8A6A4A; min-width: 104px; }
+.book-dicts { display: flex; flex-direction: column; gap: 7px; }
+.book-dict { display: flex; align-items: center; gap: 7px; background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 12px; padding: 6px 8px; }
+.book-dict-num { font-size: 14px; font-weight: 800; color: #8A6A4A; min-width: 20px; }
+.book-dict-play { font-size: 17px; border: 0; background: none; cursor: pointer; }
+.book-dict-in { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; font-family: inherit; padding: 6px 10px; border: 2px solid #DFC9AD; border-radius: 10px; background: #FFF; color: #2E221B; }
+.book-dict-check { font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 999px; border: 2.5px solid #2E221B; background: #FFF; color: #2E221B; cursor: pointer; }
+.book-dict-res { font-size: 15px; font-weight: 800; min-width: 16px; }
+.book-dict-res.is-ok { color: #15803D; }
+.book-dict-res.is-no { color: #B91C1C; }
+.book-dict-key { display: none; }
+.book-rule { background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 14px; padding: 8px 10px; margin: 0 0 8px; }
+.book-rule-txt { font-size: 13px; font-weight: 700; color: #5C4B3F; margin: 0 0 6px; line-height: 1.75; }
+.book-sents { display: flex; flex-direction: column; gap: 8px; }
+.book-sent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #FFFDF7; border: 2.5px solid #DFC9AD; border-radius: 14px; padding: 8px 10px; }
+.book-sent-txt { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+.book-sent-all { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 2.5px solid #2E221B; background: #F7B538; color: #2E221B; cursor: pointer; }
+.nav-book-hot { position: relative; }
+.nav-book-hot::after { content: 'جديد ✨'; position: absolute; top: 6px; inset-inline-end: 8px; font-size: 10px; font-weight: 800; background: #2E221B; color: #FFF; padding: 2px 7px; border-radius: 999px; }
+
 @media print {
   @page { size: A4 portrait; margin: 9mm 8mm; }
   html, body { background: #FFF !important; overflow: visible !important; height: auto !important; min-height: 0 !important; }
@@ -793,3 +861,90 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 }
 
 .book-print-head { display: none; }
+
+/* ---------- نسخة الورق للكتاب الموسّع ---------- */
+@media print {
+  .book-letters { grid-template-columns: repeat(3, 1fr) !important; gap: 2mm !important; }
+  .book-letter { break-inside: avoid; }
+  .book-group { margin: 0 0 3mm !important; }
+  .book-group-h { font-size: 13pt !important; margin: 3mm 0 2mm !important; color: #000 !important; }
+  .book-drill { grid-template-columns: repeat(7, 1fr) !important; gap: 1.5mm !important; margin-bottom: 3mm !important; }
+  .book-drill-3 { grid-template-columns: repeat(6, 1fr) !important; }
+  .book-syll { min-height: 0 !important; padding: 1.5mm 1mm !important; border-color: #555 !important; background: #FFF !important; break-inside: avoid; }
+  .book-syll-glyph { font-size: 15pt !important; line-height: 1.5 !important; }
+  .book-chip-sm { font-size: 11pt !important; padding: 1.2mm 2mm !important; }
+  .book-chip-sent { font-size: 15pt !important; }
+  .book-similar { grid-template-columns: repeat(2, 1fr) !important; gap: 2.5mm !important; }
+  .book-sim { border-color: #555 !important; background: #FFF !important; break-inside: avoid; padding: 2mm !important; }
+  .book-sim-glyph { font-size: 22pt !important; }
+  .book-split-row { break-inside: avoid; }
+  .book-split-parts { font-size: 12pt !important; }
+  .book-dict { break-inside: avoid; border-color: #555 !important; background: #FFF !important; padding: 2mm !important; }
+  .book-dict-play, .book-dict-check, .book-dict-in { display: none !important; }
+  .book-dict-num { font-size: 12pt !important; }
+  .book-dict::after { content: '..............................................................'; font-size: 11pt; color: #555; flex: 1 1 auto; }
+  .book-dict-key { display: block !important; margin-top: 4mm !important; border-top: 1px dashed #555; padding-top: 2mm; }
+  .book-dict-key-h { font-size: 11pt !important; font-weight: 800; margin-inline-end: 2mm; }
+  .book-dict-key-w { font-size: 11pt !important; margin-inline-end: 3mm; }
+  .book-rule { break-inside: avoid; border-color: #555 !important; background: #FFF !important; margin-bottom: 3mm !important; }
+  .book-rule-txt { font-size: 11pt !important; }
+  .book-sent { break-inside: avoid; border-color: #555 !important; background: #FFF !important; }
+  .book-sent-all { display: none !important; }
+  .book-sent-txt { font-size: 15pt !important; }
+  .book-form-ex-row { border-color: #555 !important; background: #FFF !important; break-inside: avoid; }
+  .book-letter-ex { gap: 1mm !important; }
+  .nav-book-hot::after { content: none !important; }
+}
+
+/* ---------- طباعة صفحات الكتاب: كل .book-page = صفحة A4 ---------- */
+@media print {
+  .book-page {
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    background: #FFF !important; margin: 0 !important; padding: 0 !important;
+    break-after: page !important; break-inside: avoid !important;
+  }
+  .book-page:last-child { break-after: auto !important; }
+  .book-page-head { border-bottom: 1px solid #777 !important; padding-bottom: 1.5mm !important; margin-bottom: 2mm !important; }
+  .book-page-sec { font-size: 9pt !important; color: #333 !important; }
+  .book-page-num { font-size: 9pt !important; background: none !important; border: 1px solid #777 !important; padding: 0 2mm !important; }
+  .book-idx-btn { display: none !important; }
+  .book-page-sub { font-size: 14pt !important; color: #000 !important; margin: 0 0 2mm !important; }
+  .book-cover { min-height: 240mm !important; display: flex !important; flex-direction: column !important; justify-content: center !important; background: #FFF !important; }
+  .book-cover-glyph { font-size: 46pt !important; letter-spacing: 8pt !important; }
+  .book-cover-title { font-size: 34pt !important; }
+  .book-cover-sub { font-size: 13pt !important; max-width: none !important; }
+  .book-cover-line { font-size: 11pt !important; max-width: none !important; }
+  .book-index { background: #FFF !important; }
+  .book-index-list { gap: 2mm !important; }
+  .book-index-item { border: 1px solid #777 !important; padding: 2mm 3mm !important; break-inside: avoid; }
+  .book-index-name { font-size: 12pt !important; }
+  .book-index-num { font-size: 12pt !important; }
+}
+
+@media print {
+  .book-print-head { display: none !important; }
+}
+
+@media print {
+  .book-page { break-after: auto !important; }
+  .book-page + .book-page { break-before: page !important; }
+}
+
+@media print {
+  html, body { padding: 0 !important; margin: 0 !important; }
+  .book-body { margin: 0 !important; padding: 0 !important; }
+}
+
+@media print {
+  .book-page-body .book-note { font-size: 12pt !important; margin: 0 0 2mm !important; }
+  .book-drill { gap: 2mm !important; }
+  .book-syll { padding: 4mm 1mm !important; }
+  .book-syll-glyph { font-size: 20pt !important; line-height: 1.7 !important; }
+  .book-word-chip { font-size: 12pt !important; padding: 2.2mm 2mm !important; }
+  .book-chip-sm { font-size: 11.5pt !important; padding: 1.6mm 2mm !important; }
+  .book-letters { gap: 2.5mm !important; }
+  .book-letter { padding: 2.5mm !important; }
+  .book-glyph { font-size: 26pt !important; }
+  .book-word { font-size: 11.5pt !important; }
+  .book-name { font-size: 11pt !important; }
+}
