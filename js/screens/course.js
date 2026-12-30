@@ -53,6 +53,7 @@ function courseList() {
   try { if (typeof ENGLISH_COURSE2 !== 'undefined' && ENGLISH_COURSE2) out.push(ENGLISH_COURSE2); } catch (_) {}
   try { if (typeof ENGLISH_COURSE3 !== 'undefined' && ENGLISH_COURSE3) out.push(ENGLISH_COURSE3); } catch (_) {}
   try { if (typeof ENGLISH_COURSE4 !== 'undefined' && ENGLISH_COURSE4) out.push(ENGLISH_COURSE4); } catch (_) {}
+  try { if (typeof ENGLISH_COURSE5 !== 'undefined' && ENGLISH_COURSE5) out.push(ENGLISH_COURSE5); } catch (_) {}
   return out;
 }
 function activeCourse() {
@@ -180,7 +181,14 @@ function openLesson(id) {
 
 function lessonSteps(l) {
   const steps = [];
-  (l.key_words || []).forEach(w => steps.push({ kind: 'word', word: w }));
+  /* حقل situations: مثال إنجليزي + سطر عربي بيقول مين بيقولها ولمين وفين */
+  const sitOf = {};
+  (l.situations || []).forEach(s => { if (s && s.word) sitOf[String(s.word).toLowerCase()] = s; });
+  (l.key_words || []).forEach(w => steps.push({ kind: 'word', word: w, sit: sitOf[String(w.word || '').toLowerCase()] || null }));
+  const wordKeys = new Set((l.key_words || []).map(w => String(w.word || '').toLowerCase()));
+  (l.situations || []).forEach(s => {
+    if (s && s.word && !wordKeys.has(String(s.word).toLowerCase())) steps.push({ kind: 'sit', sit: s });
+  });
   (l.minimal_pairs || []).forEach(p => steps.push({ kind: 'pair', pair: p }));
   const sents = l.sentences || [];
   const prof = sents.filter(s => s.kind === 'profile');
@@ -219,6 +227,7 @@ function renderLesson() {
   line.className = 'lesson-line';
   let audioPath = '';
   let clearPath = '';
+  let sitHTML = '';
   let seq = [];
   if (l.phenomenon && step && (step.kind === 'sent' || step.kind === 'profile' || step.kind === 'qa')) {
     const ph = document.createElement('div');
@@ -231,6 +240,7 @@ function renderLesson() {
     pic.classList.toggle('is-letter', !step.word.emoji);
     line.innerHTML = '<span class="lesson-target">' + step.word.word + '</span>';
     audioPath = enPathOf(step.word.audio);
+    if (step.sit) sitHTML = '<div class="lesson-ex">' + (step.sit.example_en || '') + '</div><div class="lesson-sit">' + (step.sit.situation_ar || '') + '</div>';
   } else if (step && step.kind === 'pair') {
     pic.textContent = '👂';
     line.innerHTML = '<span class="lesson-target">' + step.pair.a + '</span> · <span class="lesson-target">' + step.pair.b + '</span>';
@@ -247,6 +257,11 @@ function renderLesson() {
     audioPath = enPathOf(step.items[0].audio);
     clearPath = step.items[0].audio_clear ? enPathOf(step.items[0].audio_clear) : enClearOf(audioPath);
     seq = step.items.map(it => enPathOf(it.audio));
+  } else if (step && step.kind === 'sit') {
+    pic.textContent = '🗣️';
+    line.innerHTML = '<span class="lesson-target">' + step.sit.word + '</span>';
+    audioPath = enPathOf(step.sit.audio);
+    sitHTML = '<div class="lesson-ex">' + (step.sit.example_en || '') + '</div><div class="lesson-sit">' + (step.sit.situation_ar || '') + '</div>';
   } else if (step && step.kind === 'qa') {
     pic.textContent = '❓';
     line.innerHTML = step.q.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
@@ -256,6 +271,7 @@ function renderLesson() {
   }
   board.appendChild(pic);
   board.appendChild(line);
+  if (sitHTML) { const sw = document.createElement('div'); sw.className = 'lesson-sit-wrap'; sw.innerHTML = sitHTML; board.appendChild(sw); }
   host.appendChild(board);
 
   const bar = document.createElement('div');
@@ -337,6 +353,16 @@ function renderLesson() {
     b.addEventListener('click', () => jump('pair', p2));
     return b;
   }));
+  if ((l.situations || []).length) {
+    const sb = document.createElement('button');
+    sb.type = 'button'; sb.className = 'lesson-chip lesson-chip-sent';
+    sb.textContent = 'المواقف (' + arNum((l.situations || []).length) + ')';
+    sb.addEventListener('click', () => {
+      const idx = steps.findIndex(st => st.sit && st.sit === (l.situations || [])[0]);
+      if (idx >= 0) { courseState.step = idx; try { AudioEngine.play('pop'); } catch (_) {} renderLesson(); }
+    });
+    mkGroup('الْمَوَاقِف', [sb]);
+  }
   const profChip = (l.sentences || []).filter(sn => sn.kind === 'profile');
   if (profChip.length) {
     const pb = document.createElement('button');
