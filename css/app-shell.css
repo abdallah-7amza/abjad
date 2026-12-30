@@ -1246,11 +1246,16 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .bk-num-ex-glyph { font-variant-numeric: normal; }
 
 /* بلوك ختامي لآخر صفحة في كل موضوع */
+.book-end-wrap { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 60mm; }
+.book-write-lines { flex: 1 1 auto; justify-content: space-between; }
 .book-end-title { margin: 6mm 0 2mm; font-size: 15px; font-weight: 800; color: #7A4A16; text-align: center; }
 .book-write-lines { display: flex; flex-direction: column; gap: 7mm; margin: 3mm 0 2mm; }
 .book-write-line { border-bottom: 1.5px dashed #C9B393; height: 6mm; }
 .book-end-note { font-size: 12px; font-weight: 700; color: #6B5A4C; text-align: center; }
 @media print {
+  .book-page { min-height: 272mm !important; display: flex !important; flex-direction: column !important; }
+  .book-page-body { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; }
+  .book-end-wrap { flex: 1 1 auto !important; min-height: 0 !important; }
   .book-end-title { font-size: 12pt !important; margin: 5mm 0 2mm !important; }
   .book-write-lines { gap: 9mm !important; }
   .book-write-line { border-bottom: 1px dashed #999 !important; height: 7mm !important; }
@@ -1258,11 +1263,16 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 }
 
 /* بلوك ختامي لآخر صفحة في كل موضوع */
+.book-end-wrap { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 60mm; }
+.book-write-lines { flex: 1 1 auto; justify-content: space-between; }
 .book-end-title { margin: 6mm 0 2mm; font-size: 15px; font-weight: 800; color: #7A4A16; text-align: center; }
 .book-write-lines { display: flex; flex-direction: column; gap: 7mm; margin: 3mm 0 2mm; }
 .book-write-line { border-bottom: 1.5px dashed #C9B393; height: 6mm; }
 .book-end-note { font-size: 12px; font-weight: 700; color: #6B5A4C; text-align: center; }
 @media print {
+  .book-page { min-height: 272mm !important; display: flex !important; flex-direction: column !important; }
+  .book-page-body { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; }
+  .book-end-wrap { flex: 1 1 auto !important; min-height: 0 !important; }
   .book-end-title { font-size: 12pt !important; margin: 5mm 0 2mm !important; }
   .book-write-lines { gap: 9mm !important; }
   .book-write-line { border-bottom: 1px dashed #999 !important; height: 7mm !important; }

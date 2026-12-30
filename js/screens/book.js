@@ -592,6 +592,7 @@ function pagesFromContent() {
       const isFirst = pi === 0;
       const headSec = pg.blocks[0].sec;
       const sub = isFirst ? (t.goal || '') : '';
+      let page_end_marker = false;
       addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, sub, body => {
         if (isFirst) {
           const list = bookEl('div', 'book-topic-sections');
@@ -613,11 +614,14 @@ function pagesFromContent() {
         });
         /* بلوك ختامي في آخر صفحة من الموضوع: مساحة كتابة بدل البياض */
         if (pi === pages.length - 1) {
-          body.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
-          body.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
+          const end = bookEl('div', 'book-end-wrap');
+          end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
+          end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
           const lines = bookEl('div', 'book-write-lines');
-          for (let li = 0; li < 4; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
-          body.appendChild(lines);
+          for (let li = 0; li < 5; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+          end.appendChild(lines);
+          body.appendChild(end);
+          page_end_marker = true;
         }
       });
     });
