@@ -661,6 +661,7 @@ function bkPic(p) {
 }
 function numExercise(it) {
   const card = bookEl('div', 'bk-num-item');
+  if (it.n) card.appendChild(bookEl('span', 'bk-num-n', it.n));
   if (it.p) { const pic = bkPic(it.p); if (pic) card.appendChild(pic); }
   const head = bookEl('div', 'bk-num-ask');
   if (it.g) head.appendChild(bookEl('span', 'bk-num-item-glyph', it.g));
@@ -671,6 +672,9 @@ function numExercise(it) {
     it.o.forEach(o => opts.appendChild(bookEl('span', 'bk-num-opt', String(o))));
     card.appendChild(opts);
   }
+  if (it.cl && it.cl.length && AudioEngine && AudioEngine.playBankClip && AudioEngine.bankHas && AudioEngine.bankHas('t', it.cl[0])) {
+    bookSay(card, it.ask || '', () => AudioEngine.playBankClip('t', it.cl[0]));
+  }
   return card;
 }
 function pagesNumbers() {
@@ -678,6 +682,7 @@ function pagesNumbers() {
   if (!C || !C.length) return false;
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     const items = t.items || [];
+    items.forEach((it, i) => { it.n = bookNum(i + 1); });
     const per = 9;
     chunk(items, per).forEach((group, gi) => {
       addPage('n' + t.id, 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title,
@@ -698,6 +703,30 @@ function pagesNumbers() {
           group.forEach(it => wrap.appendChild(numExercise(it)));
           body.appendChild(wrap);
         });
+    });
+  });
+  /* مفتاح الإجابة للمعلم — صفحات في آخر الكتاب */
+  const keyPages = [];
+  C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
+    keyPages.push({ t, rows: (t.items || []).map((it, i) => ({ n: bookNum(i + 1), ans: it.ans || '—' })) });
+  });
+  chunk(keyPages, 4).forEach(group => {
+    addPage('answer-key', 'مِفْتَاحُ الْإِجَابَةِ لِلْمُعَلِّم', 'أَرْقَامُ التَّدْرِيبَاتِ كَمَا فِي صَفَحَاتِ التِّلْمِيذ.', body => {
+      const wrap = bookEl('div', 'bk-key');
+      group.forEach(g => {
+        const box = bookEl('div', 'bk-key-topic');
+        box.appendChild(bookEl('div', 'bk-key-title', 'الْأَرْقَام ' + bookNum(g.t.order) + ' — ' + g.t.title));
+        const grid = bookEl('div', 'bk-key-grid');
+        g.rows.forEach(r => {
+          const cell = bookEl('span', 'bk-key-cell');
+          cell.appendChild(bookEl('span', 'bk-key-n', r.n));
+          cell.appendChild(bookEl('span', 'bk-key-a', r.ans));
+          grid.appendChild(cell);
+        });
+        box.appendChild(grid);
+        wrap.appendChild(box);
+      });
+      body.appendChild(wrap);
     });
   });
   return true;

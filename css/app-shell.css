@@ -1133,3 +1133,13 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .bk-group-op { font-size: 15pt; font-weight: 800; }
 .bk-num-ex .bk-pic { margin: 0 0 0 1mm; }
 .bk-num-ex .bk-dot { font-size: 12pt; }
+
+.bk-num-n { float: left; font-size: 9pt; color: #8A7458; border: 1px solid #DCC7A6; border-radius: 1.2mm;
+  padding: 0 1.4mm; margin-left: 1.5mm; }
+.bk-key { display: flex; flex-direction: column; gap: 3mm; }
+.bk-key-topic { border: 1.2px solid #E2D3BE; border-radius: 2.2mm; padding: 2mm 2.6mm; }
+.bk-key-title { font-size: 11.5pt; font-weight: 800; margin-bottom: 1.6mm; }
+.bk-key-grid { display: flex; flex-wrap: wrap; gap: 1.2mm 2mm; }
+.bk-key-cell { display: inline-flex; align-items: center; gap: 1.2mm; font-size: 10.5pt; }
+.bk-key-n { color: #8A7458; font-size: 9.5pt; }
+.bk-key-a { font-weight: 700; }
