@@ -262,6 +262,7 @@ function renderLesson() {
     pic.classList.toggle('is-letter', !step.word.emoji);
     line.innerHTML = '<span class="lesson-target">' + step.word.word + '</span>';
     audioPath = enPathOf(step.word.audio);
+    if (step.word.slowAudio) clearPath = enPathOf(step.word.slowAudio);
     if (step.sit) sitHTML = '<div class="lesson-ex">' + (step.sit.example_en || '') + '</div><div class="lesson-sit">' + (step.sit.situation_ar || '') + '</div>';
   } else if (step && step.kind === 'pair') {
     pic.textContent = '👂';
@@ -272,7 +273,8 @@ function renderLesson() {
       (step.pair.b_ar ? '<span class="lesson-pair-ar">' + step.pair.b_ar + '</span>' : '') + '</span>';
     audioPath = enPathOf(step.pair.audio_a);
   } else if (step && step.kind === 'sent') {
-    pic.textContent = '🗨️';
+    pic.innerHTML = SVG_PLAY;
+    pic.classList.add('is-ico');
     line.innerHTML = step.sent.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
     audioPath = enPathOf(step.sent.audio);
     clearPath = step.sent.audio_clear ? enPathOf(step.sent.audio_clear) : enClearOf(audioPath);
@@ -316,6 +318,14 @@ function renderLesson() {
   host.appendChild(board);
 
   if (step && step.kind === 'choice') {
+    const promptAudio = step.q.prompt_audio || ((step.q.choices || []).filter(c => c.correct)[0] || {}).audio || '';
+    const rep = document.createElement('button');
+    rep.type = 'button'; rep.className = 'lesson-choice-replay';
+    rep.innerHTML = SVG_PLAY + '<span class="lesson-btn-lbl">اسمع تاني</span>';
+    rep.setAttribute('aria-label', 'اسمع الكلمة تاني');
+    rep.addEventListener('click', () => { enPlay(enPathOf(promptAudio)); courseBump(l); });
+    host.appendChild(rep);
+    if (promptAudio) setTimeout(() => enPlay(enPathOf(promptAudio)), 260);
     const box = document.createElement('div');
     box.className = 'lesson-choices';
     (step.q.choices || []).forEach(ch => {

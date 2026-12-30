@@ -1326,3 +1326,9 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-choice-word { font-size: 20px; font-weight: 800; color: #2E221B; direction: ltr; }
 .lesson-choice.is-right { border-color: #1F6F5C; background: #E9F8F0; }
 .lesson-choice.is-wrong { border-color: #C0392B; background: #FDEDEA; }
+.lesson-pic.is-ico svg { width: 66px; height: 66px; }
+.lesson-choice-replay { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto;
+  font-family: inherit; font-size: 13px; font-weight: 800; color: #2E221B; background: #FFF; border: 2.5px solid #2E221B;
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; box-shadow: 0 3px 0 rgba(46,34,27,.25); }
+.lesson-choice-replay svg { width: 22px; height: 22px; }
+.lesson-choice-replay:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.25); }
