@@ -1042,7 +1042,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-phenom { font-size: 12px; font-weight: 800; color: #7A4A16; background: #FBF0DD; border: 1px solid #E7CFA6; border-radius: 10px; padding: 3px 10px; margin: 0 auto 6px; text-align: center; max-width: 96%; }
 .lesson-btn-lbl { display: block; font-size: 10px; font-weight: 800; color: #2E221B; margin-top: -2px; }
 .lesson-btn.is-natural { background: #F3E4CB; }
-.lesson-ex { font-size: 15px; font-weight: 800; color: #2E221B; margin-top: 10px; text-align: center; }
+.lesson-ex { font-size: 15px; font-weight: 800; color: #2E221B; margin-top: 10px; text-align: center; direction: ltr; unicode-bidi: isolate; }
 .lesson-sit { font-size: 13px; font-weight: 700; color: #6B5A4C; margin-top: 4px; text-align: center; direction: rtl; }
 .course-card-stars { font-size: 14px; }
 .lesson-body { padding: 4px 2px 18px; display: flex; flex-direction: column; gap: 10px; }
