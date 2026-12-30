@@ -1118,3 +1118,18 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .bk-num-item-glyph { font-size: 14pt; }
 .bk-num-opts { display: flex; flex-wrap: wrap; gap: 1.4mm; margin-top: 1mm; }
 .bk-num-opt { border: 1.2px solid #C9B79E; border-radius: 1.8mm; padding: .5mm 2.4mm; font-size: 10.5pt; }
+
+.bk-pic { display: flex; justify-content: center; margin: .6mm 0 1.2mm; }
+.bk-dots { display: flex; flex-wrap: wrap; gap: 1.2mm; justify-content: center; max-width: 100%; }
+.bk-dot { font-size: 15pt; line-height: 1; }
+.bk-dots-more { font-size: 10pt; align-self: center; }
+.bk-frames { display: flex; flex-wrap: wrap; gap: 1.6mm; justify-content: center; }
+.bk-frame { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4mm; border: 1.4px solid #2E221B;
+  border-radius: 1.4mm; padding: .8mm; background: #FFFDF8; }
+.bk-frame-cell { width: 3.4mm; height: 3.4mm; border: .8px dashed #C9B79E; border-radius: .8mm; }
+.bk-frame-cell.is-on { background: #2E7D5B; border-color: #1F5C42; }
+.bk-frame.is-loose { border-style: dashed; }
+.bk-groups { display: flex; align-items: center; justify-content: center; gap: 2.5mm; }
+.bk-group-op { font-size: 15pt; font-weight: 800; }
+.bk-num-ex .bk-pic { margin: 0 0 0 1mm; }
+.bk-num-ex .bk-dot { font-size: 12pt; }
