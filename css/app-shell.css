@@ -1301,3 +1301,6 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .rec-clock { font-size: 14px; font-weight: 800; color: #B4611F; font-variant-numeric: tabular-nums; }
 .rec-note { font-size: 12px; font-weight: 700; color: #6B5A4C; margin: 0; }
 @keyframes recPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.lesson-chip-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 19px; height: 19px; border-radius: 50%; background: #1F6F5C; color: #FFF; font-size: 11px; font-weight: 800;
+  direction: ltr; font-variant-numeric: tabular-nums; }
