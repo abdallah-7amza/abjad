@@ -617,12 +617,51 @@ function numExample(ex) {
   const cell = bookEl('div', 'bk-num-ex');
   cell.appendChild(bookEl('span', 'bk-num-ex-glyph', ex.g || ''));
   cell.appendChild(bookEl('span', 'bk-num-ex-word', ex.w || ''));
-  if (ex.em) cell.appendChild(bookEl('span', 'book-emoji', ex.em));
+  if (ex.p) { const pic = bkPic(ex.p); if (pic) cell.appendChild(pic); }
   if (ex.say) bookMute(cell);
   return cell;
 }
+function bkPic(p) {
+  if (!p) return null;
+  const wrap = bookEl('div', 'bk-pic');
+  const dots = (n, em, cls) => {
+    const box = bookEl('span', 'bk-dots' + (cls ? ' ' + cls : ''));
+    const k = Math.min(n || 0, 40);
+    for (let i = 0; i < k; i++) box.appendChild(bookEl('span', 'bk-dot', em || '●'));
+    if ((n || 0) > 40) box.appendChild(bookEl('span', 'bk-dots-more', '×' + (n)));
+    return box;
+  };
+  if (p.k === 'o') wrap.appendChild(dots(p.n, p.em));
+  else if (p.k === 't') {
+    const row = bookEl('div', 'bk-frames');
+    for (let f = 0; f < (p.f || 0); f++) {
+      const fr = bookEl('div', 'bk-frame');
+      for (let i = 0; i < 10; i++) fr.appendChild(bookEl('span', 'bk-frame-cell is-on'));
+      row.appendChild(fr);
+    }
+    if (p.l) {
+      const fr = bookEl('div', 'bk-frame is-loose');
+      for (let i = 0; i < 10; i++) fr.appendChild(bookEl('span', 'bk-frame-cell' + (i < p.l ? ' is-on' : '')));
+      row.appendChild(fr);
+    }
+    wrap.appendChild(row);
+  } else if (p.k === 'g') {
+    const g = bookEl('div', 'bk-groups');
+    g.appendChild(bkPic(p.l));
+    if (p.op) g.appendChild(bookEl('span', 'bk-group-op', p.op));
+    g.appendChild(bkPic(p.r));
+    wrap.appendChild(g);
+  } else if (p.k === 'a') {
+    const g = bookEl('div', 'bk-groups');
+    g.appendChild(bkPic(p.tot));
+    g.appendChild(bookEl('span', 'bk-group-op', '−' + (p.gone || 0)));
+    wrap.appendChild(g);
+  }
+  return wrap;
+}
 function numExercise(it) {
   const card = bookEl('div', 'bk-num-item');
+  if (it.p) { const pic = bkPic(it.p); if (pic) card.appendChild(pic); }
   const head = bookEl('div', 'bk-num-ask');
   if (it.g) head.appendChild(bookEl('span', 'bk-num-item-glyph', it.g));
   head.appendChild(bookEl('span', 'bk-num-ask-text', it.ask || ''));
@@ -787,6 +826,7 @@ function renderBook() {
       const btn = e.target.closest('[data-mode]');
       if (!btn) return;
       bookMode = btn.dataset.mode === 'numbers' ? 'numbers' : 'letters';
+      try { const tt = document.getElementById('app-bar-title'); if (tt) tt.textContent = bookMode === 'numbers' ? 'كِتَابُ الْأَرْقَامِ' : 'الْكِتَابُ النَّاطِق'; } catch (_) {}
       modes.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('is-on', x === btn));
       renderBook();
     });
