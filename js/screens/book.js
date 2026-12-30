@@ -571,28 +571,43 @@ function bookContentItem(it) {
 function pagesFromContent() {
   const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
   if (!C || !C.length) return false;
-  const PER = { word: 40, syllable: 48, sentence: 12, text: 3, dictation: 32, letter: 28, letter_name: 28, letter_form: 32, task: 32, phrase: 12 };
+  /* وزن كل نوع عشان الصفحة تتملي من غير ما تتعدى */
+  const W = { word: 1, syllable: 1, dictation: 1.1, letter: 1.5, letter_name: 1.5, letter_form: 1.3, task: 1.4, phrase: 2.4, sentence: 2.6, text: 6 };
+  const BUDGET = 26;
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
-    let firstPage = true;
+    const blocks = [];
     t.sections.forEach(sec => {
       const items = sec.items || [];
       if (!items.length) return;
-      const per = PER[items[0].type] || 20;
-      chunk(items, per).forEach((group, gi) => {
-        const isFirst = firstPage;
-        const sub = isFirst ? (t.goal || '') : (sec.title + (sec.intro ? ' — ' + sec.intro : ''));
-        addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, sub, body => {
-          if (isFirst) {
-            const list = bookEl('div', 'book-topic-sections');
-            t.sections.forEach(s2 => list.appendChild(bookEl('span', 'book-topic-sec-name', s2.title)));
-            body.appendChild(list);
-          }
-          if (gi === 0) body.appendChild(bookEl('h4', 'book-page-sec-title', sec.title));
-          const wrap = bookEl('div', 'book-content-items' + (items[0].type === 'sentence' || items[0].type === 'text' ? ' is-text' : ''));
-          group.forEach(it => wrap.appendChild(bookContentItem(it)));
+      const w = W[items[0].type] || 1;
+      const per = Math.max(1, Math.floor(BUDGET / w));
+      chunk(items, per).forEach((group, gi) => blocks.push({ sec, gi, items: group, w }));
+    });
+    const pages = [];
+    let cur = { weight: 0, blocks: [] };
+    blocks.forEach(b2 => {
+      const bw = b2.w * b2.items.length;
+      if (cur.blocks.length && cur.weight + bw > BUDGET * 1.05) { pages.push(cur); cur = { weight: 0, blocks: [] }; }
+      cur.blocks.push(b2); cur.weight += bw;
+    });
+    if (cur.blocks.length) pages.push(cur);
+    pages.forEach((pg, pi) => {
+      const isFirst = pi === 0;
+      const headSec = pg.blocks[0].sec;
+      const sub = isFirst ? (t.goal || '') : (headSec.title + (headSec.gi === 0 && headSec.intro ? ' — ' + headSec.intro : ''));
+      addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, sub, body => {
+        if (isFirst) {
+          const list = bookEl('div', 'book-topic-sections');
+          t.sections.forEach(s2 => list.appendChild(bookEl('span', 'book-topic-sec-name', s2.title)));
+          body.appendChild(list);
+        }
+        pg.blocks.forEach(bl => {
+          body.appendChild(bookEl('h4', 'book-page-sec-title', bl.sec.title));
+          const isText = bl.items[0] && (bl.items[0].type === 'sentence' || bl.items[0].type === 'text');
+          const wrap = bookEl('div', 'book-content-items' + (isText ? ' is-text' : ''));
+          bl.items.forEach(it => wrap.appendChild(bookContentItem(it)));
           body.appendChild(wrap);
         });
-        firstPage = false;
       });
     });
   });
