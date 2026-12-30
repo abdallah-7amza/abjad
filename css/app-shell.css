@@ -1139,7 +1139,9 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .bk-key { display: flex; flex-direction: column; gap: 3mm; }
 .bk-key-topic { border: 1.2px solid #E2D3BE; border-radius: 2.2mm; padding: 2mm 2.6mm; }
 .bk-key-title { font-size: 11.5pt; font-weight: 800; margin-bottom: 1.6mm; }
-.bk-key-grid { display: flex; flex-wrap: wrap; gap: 1.2mm 2mm; }
-.bk-key-cell { display: inline-flex; align-items: center; gap: 1.2mm; font-size: 10.5pt; }
-.bk-key-n { color: #8A7458; font-size: 9.5pt; }
-.bk-key-a { font-weight: 700; }
+.bk-key-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8mm 3mm; }
+.bk-key-cell { display: flex; align-items: baseline; justify-content: space-between; gap: 2mm;
+  font-size: 10.5pt; border-bottom: .6px dotted #DCC7A6; padding: .6mm 0; }
+.bk-key-n { color: #8A7458; font-size: 9.5pt; min-width: 7mm; }
+.bk-key-a { font-weight: 700; text-align: left; }
+.bk-key-topic { page-break-inside: avoid; break-inside: avoid; }

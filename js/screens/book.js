@@ -710,7 +710,7 @@ function pagesNumbers() {
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     keyPages.push({ t, rows: (t.items || []).map((it, i) => ({ n: bookNum(i + 1), ans: it.ans || '—' })) });
   });
-  chunk(keyPages, 4).forEach(group => {
+  chunk(keyPages, 6).forEach(group => {
     addPage('answer-key', 'مِفْتَاحُ الْإِجَابَةِ لِلْمُعَلِّم', 'أَرْقَامُ التَّدْرِيبَاتِ كَمَا فِي صَفَحَاتِ التِّلْمِيذ.', body => {
       const wrap = bookEl('div', 'bk-key');
       group.forEach(g => {
