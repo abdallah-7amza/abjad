@@ -1076,3 +1076,19 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-chip-emoji { font-size: 17px; }
 .lesson-btn svg { display: block; margin: 0 auto; }
 .ab-btn svg, .ab-stars svg, .tab-ico svg { display: block; }
+
+/* ---------- صفحات محتوى الفريق ---------- */
+.book-topic-intro { display: flex; flex-direction: column; gap: 3mm; }
+.book-topic-goal { font-size: 13pt; line-height: 1.7; color: #4A3A2E; }
+.book-topic-sections { display: flex; flex-direction: column; gap: 1.6mm; }
+.book-topic-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm;
+  border-bottom: 1px dashed #D8C6AE; padding-bottom: 1.2mm; font-size: 11.5pt; }
+.book-topic-sec-c { color: #8A7458; font-size: 10pt; white-space: nowrap; }
+.book-content-items { display: flex; flex-wrap: wrap; gap: 2.2mm; align-content: flex-start; }
+.book-content-items.is-text { flex-direction: column; gap: 3mm; }
+.book-item { display: inline-flex; align-items: center; padding: 1.6mm 3.2mm; border-radius: 2.6mm;
+  border: 1.2px solid #E2D3BE; background: #FFFDF8; font-size: 12.5pt; line-height: 1.5; }
+.book-item-letter { font-size: 20pt; font-weight: 800; padding: 1mm 4mm; }
+.book-item-sent { font-size: 12pt; width: 100%; }
+.book-item-task { background: #FFF6E6; border-style: dashed; font-size: 11.5pt; }
+.book-content-items .no-audio { opacity: .55; border-style: dashed; }

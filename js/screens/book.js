@@ -548,9 +548,7 @@ function pagesSentences() {
 }
 
 /* ---------- بناء الكتاب ---------- */
-const BOOK_PAGE_BUILDERS = [pagesLetters, pagesForms, pagesSimilar, pagesHarakat, pagesMadd, pagesSukun,
-  pagesTanween, pagesShadda, pagesLam, pagesTa, pagesHamza, pagesReading, pagesDictation, pagesTajweed,
-  pagesWordIndex, pagesSentences];
+const BOOK_PAGE_BUILDERS = [pagesFromContent];
 
 function bookPageShell(cls) {
   const page = bookEl('div', 'book-page' + (cls ? ' ' + cls : ''));
