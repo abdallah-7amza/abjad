@@ -572,7 +572,7 @@ function pagesFromContent() {
   const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
   if (!C || !C.length) return false;
   /* سعة الصفحة لكل نوع (عدد العناصر اللي بتتسع فعلاً) — والوزن = العناصر ÷ السعة */
-  const CAP = { word: 40, syllable: 48, dictation: 32, letter: 28, letter_name: 28, letter_form: 30, task: 32, phrase: 12, sentence: 10, text: 3 };
+  const CAP = { word: 90, syllable: 110, dictation: 70, letter: 130, letter_name: 130, letter_form: 90, task: 70, phrase: 20, sentence: 16, text: 4 };
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     const blocks = [];
     t.sections.forEach(sec => {
