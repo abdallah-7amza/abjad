@@ -550,44 +550,49 @@ function pagesSentences() {
 /* ---------- بناء الكتاب ---------- */
 /* ---------- صفحات من محتوى الفريق (١٨ موضوع) ---------- */
 function bookContentItem(it) {
+  let label = it.text;
+  /* أسماء الحروف من منهج التطبيق نفسه — أدق من نص المحتوى */
+  if (it.letter && (it.type === 'letter_name' || it.type === 'letter')) {
+    try {
+      const L = (typeof LETTERS !== 'undefined' && LETTERS) ? LETTERS.find(x => x.ch === it.letter) : null;
+      if (L && L.name) label = L.name;
+    } catch (_) {}
+  }
   const cls = 'book-item'
     + (it.type === 'sentence' || it.type === 'text' ? ' book-item-sent' : '')
     + (it.type === 'letter' || it.type === 'letter_name' || it.type === 'letter_form' ? ' book-item-letter' : '')
     + (it.visual ? ' book-item-task' : '');
-  const el = bookEl('span', cls, it.text);
+  const el = bookEl('span', cls, label);
   if (it.note) el.title = it.note;
-  if (it.a) bookSay(el, it.text, () => AudioEngine.playSlice(it.a.s, it.a.p, it.a.t0, it.a.t1));
+  if (it.a) bookSay(el, label, () => AudioEngine.playSlice(it.a.s, it.a.p, it.a.t0, it.a.t1));
   else bookMute(el);
   return el;
 }
 function pagesFromContent() {
   const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
   if (!C || !C.length) return false;
-  const PER = { word: 18, syllable: 24, sentence: 7, text: 3, dictation: 12, letter: 16, letter_name: 16, letter_form: 12, task: 12, phrase: 7 };
+  const PER = { word: 28, syllable: 36, sentence: 10, text: 3, dictation: 22, letter: 28, letter_name: 28, letter_form: 22, task: 22, phrase: 10 };
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
-    addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, t.goal || '', body => {
-      const box = bookEl('div', 'book-topic-intro');
-      box.appendChild(bookEl('p', 'book-topic-goal', t.goal || ''));
-      const list = bookEl('div', 'book-topic-sections');
-      t.sections.forEach(s => {
-        const row = bookEl('div', 'book-topic-sec');
-        row.appendChild(bookEl('span', 'book-topic-sec-n', s.title));
-        row.appendChild(bookEl('span', 'book-topic-sec-c', bookNum((s.items || []).length) + ' عُنْصُر'));
-        list.appendChild(row);
-      });
-      box.appendChild(list);
-      body.appendChild(box);
-    });
+    let firstPage = true;
     t.sections.forEach(sec => {
       const items = sec.items || [];
       if (!items.length) return;
-      const per = PER[items[0].type] || 16;
+      const per = PER[items[0].type] || 20;
       chunk(items, per).forEach((group, gi) => {
-        addPage('t' + t.id, t.title, sec.title + (sec.intro && gi === 0 ? ' — ' + sec.intro : ''), body => {
+        const isFirst = firstPage;
+        const sub = isFirst ? (t.goal || '') : (sec.title + (sec.intro ? ' — ' + sec.intro : ''));
+        addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, sub, body => {
+          if (isFirst) {
+            const list = bookEl('div', 'book-topic-sections');
+            t.sections.forEach(s2 => list.appendChild(bookEl('span', 'book-topic-sec-name', s2.title)));
+            body.appendChild(list);
+          }
+          if (gi === 0) body.appendChild(bookEl('h4', 'book-page-sec-title', sec.title));
           const wrap = bookEl('div', 'book-content-items' + (items[0].type === 'sentence' || items[0].type === 'text' ? ' is-text' : ''));
           group.forEach(it => wrap.appendChild(bookContentItem(it)));
           body.appendChild(wrap);
         });
+        firstPage = false;
       });
     });
   });
@@ -647,10 +652,13 @@ function renderBook() {
   /* الغلاف */
   const cover = bookPageShell('book-cover');
   cover.id = 'book-cover';
+  cover.appendChild(bookEl('div', 'book-cover-orn', '<span>❖</span>'));
   cover.appendChild(bookEl('div', 'book-cover-glyph', 'أ ب ت'));
   cover.appendChild(bookEl('h2', 'book-cover-title', 'الْكِتَابُ النَّاطِق'));
-  cover.appendChild(bookEl('p', 'book-cover-sub', 'قِرَاءَةٌ وَإِمْلَاءٌ بِتَرْتِيبِ نُورِ الْبَيَانِ وَفَتْحِ الرَّحْمَنِ'));
-  cover.appendChild(bookEl('p', 'book-cover-line', 'اِلْمَسْ أَيَّ حَرْفٍ أَوْ كَلِمَةٍ تَسْمَعْهَا — وَلِلطَّبْعِ اضْغَطْ «اِطْبَعِ الْكِتَابَ».'));
+  cover.appendChild(bookEl('div', 'book-cover-rule', ''));
+  cover.appendChild(bookEl('p', 'book-cover-sub', 'قِرَاءَةٌ وَإِمْلَاءٌ لِلْأَطْفَالِ، بِتَرْتِيبِ نُورِ الْبَيَانِ وَفَتْحِ الرَّحْمَنِ.'));
+  cover.appendChild(bookEl('p', 'book-cover-sub2', 'مِنَ الْحَرْفِ إِلَى الْكَلِمَةِ إِلَى الْجُمْلَةِ — بِالْأَمْثِلَةِ وَالتَّدْرِيبَاتِ.'));
+  cover.appendChild(bookEl('div', 'book-cover-orn', '<span>❖</span>'));
   host.appendChild(cover);
 
   /* الفهرس */
