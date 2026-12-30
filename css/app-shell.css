@@ -1289,6 +1289,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   display: flex; flex-direction: column; gap: 8px; }
 .lesson-task-h { font-size: 14px; font-weight: 800; color: #8A4B12; }
 .lesson-task-t { font-size: 15px; font-weight: 800; color: #2E221B; line-height: 1.7; margin: 0; }
+.lesson-task-t bdi, .lesson-scene bdi { unicode-bidi: isolate; white-space: nowrap; }
 .lesson-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rec-btn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; font-weight: 800;
   color: #2E221B; background: #FFF; border: 2.5px solid #2E221B; border-radius: 999px; padding: 6px 12px; cursor: pointer;
