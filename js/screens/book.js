@@ -585,7 +585,7 @@ function pagesFromContent() {
     if (blocks.length > 1) {
       const last = blocks[blocks.length - 1];
       const prev = blocks[blocks.length - 2];
-      if (last.sec === prev.sec) {
+      if (true) {
         const capLast = CAP[last.items[0].type] || 30;
         while (last.items.length < Math.round(capLast * 0.75) && prev.items.length > 4) {
           last.items.unshift(prev.items.pop());
