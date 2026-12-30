@@ -21,6 +21,24 @@ const SVG_MIC = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" str
 const SVG_NEXT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>';
 
 const PH_ALIAS = { j: 'dj', dh: 'th-dh' };
+/* هل الإيموجي ده بيتعرض على الجهاز؟ لو لأ نرسم حرف بدل المربع الفاضي */
+let _emojiCtx = null;
+function emojiRenders(em) {
+  if (!em) return false;
+  try {
+    if (!_emojiCtx) _emojiCtx = document.createElement('canvas').getContext('2d');
+    const ctx = _emojiCtx;
+    ctx.font = '32px sans-serif';
+    const w = ctx.measureText(em).width;
+    const tofu = ctx.measureText('\uFFFF').width;
+    return w > 0 && Math.abs(w - tofu) > 0.6;
+  } catch (_) { return true; }
+}
+function lessonPicContent(em, word) {
+  if (em && emojiRenders(em)) return em;
+  const w = String(word || '').trim();
+  return w ? w.charAt(0).toUpperCase() : '★';
+}
 const courseState = { lessonId: null, step: 0, drills: 0, courseId: null };
 const enCache = new Map();
 let enAudioEl = null;
@@ -181,7 +199,8 @@ function renderLesson() {
   line.className = 'lesson-line';
   let audioPath = '';
   if (step && step.kind === 'word') {
-    pic.textContent = step.word.emoji || '🔤';
+    pic.textContent = lessonPicContent(step.word.emoji, step.word.word);
+    pic.classList.toggle('is-letter', !emojiRenders(step.word.emoji || ''));
     line.innerHTML = '<span class="lesson-target">' + step.word.word + '</span>';
     audioPath = enPathOf(step.word.audio);
   } else if (step && step.kind === 'pair') {
@@ -262,7 +281,7 @@ function renderLesson() {
   mkGroup('الْكَلِمَات', (l.key_words || []).map(w => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'lesson-chip';
-    b.innerHTML = '<span class="lesson-chip-emoji">' + (w.emoji || '') + '</span><span>' + w.word + '</span>';
+    b.innerHTML = '<span class="lesson-chip-emoji">' + (w.emoji && emojiRenders(w.emoji) ? w.emoji : '') + '</span><span>' + w.word + '</span>';
     b.addEventListener('click', () => jump('word', w));
     return b;
   }));
