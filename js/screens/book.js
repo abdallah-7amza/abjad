@@ -814,6 +814,7 @@ function renderBook() {
     b.type = 'button';
     b.appendChild(bookEl('span', 'book-index-name', p.secTitle));
     b.appendChild(bookEl('span', 'book-index-dots', ''));
+    b.dataset.pageId = 'book-page-' + (i + 1);
     b.appendChild(bookEl('span', 'book-index-num', bookNum(i + 1)));
     b.addEventListener('click', (e) => {
       e.preventDefault();
@@ -837,6 +838,22 @@ function renderBook() {
     try { p.build(body); } catch (err) { console.warn('page failed', p.secId, err); }
     host.appendChild(page);
   });
+  /* ترقيم الصفحات الحقيقي: الغلاف والفهرس قبل المحتوى، فالرقم المطبوع لازم يطابق مكان الصفحة في الملف */
+  try {
+    const all = Array.prototype.slice.call(host.querySelectorAll('.book-page'));
+    const pos = {};
+    all.forEach((pg, k) => { if (pg.id) pos[pg.id] = k + 1; });
+    all.forEach((pg, k) => {
+      const numEl = pg.querySelector('.book-page-num');
+      if (numEl && (numEl.textContent || '').trim()) numEl.textContent = bookNum(k + 1);
+    });
+    idx.querySelectorAll('.book-index-item').forEach(b => {
+      const n = pos[b.dataset.pageId];
+      if (!n) return;
+      const numEl = b.querySelector('.book-index-num');
+      if (numEl) numEl.textContent = bookNum(n);
+    });
+  } catch (_) {}
   try { window.__bookUserZoom = Number(localStorage.getItem('maghamra_book_zoom') || 1) || 1; } catch (_) {}
   /* كل الأرقام لاتينية في الكتاب (فهرس، صفحات، عناوين) */
   try { if (typeof latinizeNumbers === 'function') latinizeNumbers(host); } catch (_) {}
