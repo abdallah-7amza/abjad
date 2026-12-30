@@ -1010,7 +1010,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   src: url('../assets/fonts/noto-emoji.woff2') format('woff2');
   font-display: swap;
 }
-.book-emoji { font-family: 'BookEmoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.book-emoji { font-family: 'BookEmoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif; }
 /* علامة «ده بيتكلم» مرسومة SVG مش إيموجي، عشان متعتمدش على خط */
 .sayable::after {
   content: '' !important; display: inline-block; width: 13px; height: 13px;
@@ -1080,7 +1080,10 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   color: #2E221B; background: #FFF; border: 2.5px solid #DFC9AD; border-radius: 999px; padding: 5px 11px; cursor: pointer; direction: ltr; }
 .lesson-chip-sent { font-size: 14px; }
 .lesson-chip:active { transform: translateY(2px); }
-.lesson-chip-emoji { font-size: 17px; }
+.lesson-chip-emoji { font-size: 17px;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif; }
+.course-card-stars { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif; }
+.book-cover-orn, .book-cover-glyph { font-family: inherit; }
 .lesson-btn svg { display: block; margin: 0 auto; }
 .ab-btn svg, .ab-stars svg, .tab-ico svg { display: block; }
 
