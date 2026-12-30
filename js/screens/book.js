@@ -702,7 +702,8 @@ function pagesNumbers() {
     const items = t.items || [];
     items.forEach((it, i) => { it.n = bookNum(i + 1); });
     const per = 13;
-    chunk(items, per).forEach((group, gi) => {
+    const numGroups = chunk(items, per);
+    numGroups.forEach((group, gi) => {
       addPage('n' + t.id, 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title,
         gi === 0 ? (t.goal || '') : '', body => {
           if (gi === 0) {
@@ -720,6 +721,16 @@ function pagesNumbers() {
           const wrap = bookEl('div', 'bk-num-items');
           group.forEach(it => wrap.appendChild(numExercise(it)));
           body.appendChild(wrap);
+          /* آخر صفحة في الموضوع: مساحة كتابة بدل البياض */
+          if (gi === numGroups.length - 1) {
+            const end = bookEl('div', 'book-end-wrap');
+            end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
+            end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا تَدْرِيبًا مِنْ عِنْدِك.'));
+            const lines = bookEl('div', 'book-write-lines');
+            for (let li = 0; li < 5; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+            end.appendChild(lines);
+            body.appendChild(end);
+          }
         });
     });
   });
