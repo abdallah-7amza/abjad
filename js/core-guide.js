@@ -12,6 +12,12 @@
     function hide() {
       if (el) el.classList.remove('is-visible');
     }
+    function cancel() {
+      hide();
+      clearTimeout(timer);
+      timer = null;
+      targetEl = null;
+    }
     function pointAt(domEl, delayMs = 3000) {
       hide();
       clearTimeout(timer);
@@ -33,7 +39,7 @@
         clearTimeout(timer);
       }, { passive: true });
     });
-    return { pointAt, hide };
+    return { pointAt, hide, cancel };
   })();
 
   function setDetailStep(activeStep) {
