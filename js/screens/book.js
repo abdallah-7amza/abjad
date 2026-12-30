@@ -604,7 +604,7 @@ function bookPageHead(page, title, num, showIndexBtn) {
   const head = bookEl('div', 'book-page-head');
   head.appendChild(bookEl('span', 'book-page-sec', title));
   if (showIndexBtn) {
-    const b = bookEl('button', 'book-idx-btn', '📑');
+    const b = bookEl('button', 'book-idx-btn', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h12M8 12h12M8 19h12"/><circle cx="4" cy="5" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="19" r="1.3" fill="currentColor"/></svg>');
     b.type = 'button';
     b.setAttribute('aria-label', 'ارجع للفهرس');
     b.addEventListener('click', (e) => {
@@ -682,6 +682,7 @@ function renderBook() {
   BOOK_PAGES.forEach((p, i) => {
     const page = bookPageShell();
     page.id = 'book-page-' + (i + 1);
+    page.dataset.sec = p.secId;
     bookPageHead(page, p.secTitle, bookNum(i + 1), true);
     if (p.sub) page.appendChild(bookEl('h4', 'book-page-sub', p.sub));
     const body = bookEl('div', 'book-page-body');
@@ -709,8 +710,8 @@ function renderBook() {
     jump.addEventListener('click', (e) => {
       const b = e.target.closest('[data-sec]');
       if (!b) return;
-      const id = b.dataset.sec === 'index' ? 'book-index' : 'book-sec-' + b.dataset.sec;
-      const t = document.getElementById(id);
+      const sec = b.dataset.sec;
+      const t = sec === 'index' ? document.getElementById('book-index') : document.querySelector('.book-page[data-sec="' + sec + '"]');
       if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
