@@ -267,18 +267,21 @@ function renderLesson() {
     b.addEventListener('click', fn);
     return b;
   };
-  const playBtn = mk(SVG_PLAY + (clearPath ? '<span class="lesson-btn-lbl">واضحة</span>' : ''), 'is-play',
-    clearPath ? 'اسمعها واضحة' : 'اسمع',
-    () => { if (seq.length > 1) enPlaySeq(seq); else enPlay(clearPath || audioPath); courseBump(l); });
-  const natBtn = clearPath ? mk(SVG_PLAY + '<span class="lesson-btn-lbl">طبيعية</span>', 'is-play is-natural',
-    'اسمعها طبيعية', () => { if (seq.length > 1) enPlaySeq(seq); else enPlay(audioPath); courseBump(l); }) : null;
+  /* الزر الأساسي بيشغّل الطبيعي؛ ولو ملف «واضح» موجود فعلاً بيبقى زرّين */
+  let useClear = false;
+  const playBtn = mk(SVG_PLAY, 'is-play', 'اسمع', () => {
+    if (seq.length > 1) enPlaySeq(seq);
+    else enPlay(useClear ? clearPath : audioPath);
+    courseBump(l);
+  });
+  let natBtn = null;
   const repBtn = mk(SVG_MIC, 'is-rep', 'كرر', () => { enPlay(audioPath, () => setTimeout(() => enPlay(audioPath), 2000)); });
   const nextBtn = mk(SVG_NEXT, 'is-next', 'التالي', () => {
     courseState.step = Math.min(courseState.step + 1, steps.length - 1);
     try { AudioEngine.play('pop'); } catch (_) {}
     renderLesson();
   });
-  bar.appendChild(playBtn); if (natBtn) bar.appendChild(natBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
+  bar.appendChild(playBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
   host.appendChild(bar);
 
   const stripHead = document.createElement('div');
@@ -352,9 +355,22 @@ function renderLesson() {
   host.appendChild(map);
 
   enAvailable(audioPath).then(ok => {
-    if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); if (natBtn) natBtn.classList.add('no-audio'); }
+    if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); }
   });
-  if (clearPath) enAvailable(clearPath).then(ok => { if (!ok) playBtn.classList.add('no-audio'); });
+  /* النسخة الواضحة: لو الملف موجود نضيف الزر التاني ونحوّل الأول لـ«واضحة» */
+  if (clearPath) enAvailable(clearPath).then(ok => {
+    if (!ok || !playBtn.parentNode) return;
+    useClear = true;
+    playBtn.innerHTML = SVG_PLAY + '<span class="lesson-btn-lbl">واضحة</span>';
+    playBtn.setAttribute('aria-label', 'اسمعها واضحة');
+    natBtn = document.createElement('button');
+    natBtn.type = 'button';
+    natBtn.className = 'lesson-btn is-play is-natural';
+    natBtn.innerHTML = SVG_PLAY + '<span class="lesson-btn-lbl">طبيعية</span>';
+    natBtn.setAttribute('aria-label', 'اسمعها طبيعية');
+    natBtn.addEventListener('click', () => { if (seq.length > 1) enPlaySeq(seq); else enPlay(audioPath); courseBump(l); });
+    playBtn.parentNode.insertBefore(natBtn, playBtn.nextSibling);
+  });
 }
 
 function courseBump(l) {
