@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v95';
+const CACHE = 'maghamra-v96';
 const ASSETS = [
   "./assets/art/obj-apple.webp",
   "./assets/art/obj-ball.webp",
@@ -18,6 +18,17 @@ const ASSETS = [
   "./assets/art/obj-star.webp",
   "./assets/fonts/baloo-arabic.woff2",
   "./assets/fonts/emoji-fallback.ttf",
+  "./assets/fonts/noto-emoji-1.woff2",
+  "./assets/fonts/noto-emoji-2.woff2",
+  "./assets/fonts/noto-emoji-3.woff2",
+  "./assets/fonts/noto-emoji-4.woff2",
+  "./assets/fonts/noto-emoji-5.woff2",
+  "./assets/fonts/noto-emoji-6.woff2",
+  "./assets/fonts/noto-emoji-7.woff2",
+  "./assets/fonts/noto-emoji-8.woff2",
+  "./assets/fonts/noto-emoji-9.woff2",
+  "./assets/fonts/noto-emoji-10.woff2",
+  "./assets/fonts/noto-emoji-11.woff2",
   "./assets/fonts/baloo-latin.woff2",
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/icon-192.png",
