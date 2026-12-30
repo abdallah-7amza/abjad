@@ -1276,3 +1276,13 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .book-write-line { border-bottom: 1px dashed #999 !important; height: 7mm !important; }
   .book-end-note { font-size: 9pt !important; }
 }
+
+/* في الطباعة: الإيموجي الملوّن بيضخّم حجم الملف جداً (٥٤ شكلاً ملوّناً ≈ ١١ ميجا).
+   بنستبدله برموز أحادية اللون من خط النص — الطباعة أنضف والملف أصغر بكتير. */
+@media print {
+  .bk-dot, .bk-num-ex-glyph, .lesson-pic, .lesson-chip-emoji, .book-emoji, .course-card-stars,
+  .bk-frame-cell, .bk-dots-more {
+    font-family: 'Baloo Bhaijaan 2', 'DejaVu Sans', sans-serif !important;
+    color: #222 !important;
+  }
+}
