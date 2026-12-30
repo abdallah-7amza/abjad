@@ -364,6 +364,7 @@ function renderLesson() {
     renderLesson();
   });
   bar.appendChild(playBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
+  if (step && step.kind === 'choice') { playBtn.style.display = 'none'; repBtn.style.display = 'none'; }
   host.appendChild(bar);
 
   const noStrip = !!(activeCourse() && activeCourse().hideSoundStrip);
@@ -510,7 +511,9 @@ function recMime() {
 function bidiText(str) {
   const esc = String(str == null ? '' : str)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc.replace(/[A-Za-z][A-Za-z'\u2019\-]*(?:[ \/]+[A-Za-z][A-Za-z'\u2019\-]*)*/g, m => '<bdi>' + m + '</bdi>');
+  return esc
+    .replace(/\/[A-Za-z\u0250-\u02FF'\u2019:\-]+\//g, m => '<bdi>' + m + '</bdi>')
+    .replace(/[A-Za-z][A-Za-z'\u2019\-]*(?:[ \/]+[A-Za-z][A-Za-z'\u2019\-]*)*/g, m => '<bdi>' + m + '</bdi>');
 }
 
 /* بلوك «المخرج» آخر الدرس + أزرار التسجيل */
