@@ -838,6 +838,8 @@ function renderBook() {
     host.appendChild(page);
   });
   try { window.__bookUserZoom = Number(localStorage.getItem('maghamra_book_zoom') || 1) || 1; } catch (_) {}
+  /* كل الأرقام لاتينية في الكتاب (فهرس، صفحات، عناوين) */
+  try { if (typeof latinizeNumbers === 'function') latinizeNumbers(host); } catch (_) {}
   bookFitZoom();
 }
 
