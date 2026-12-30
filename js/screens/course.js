@@ -297,7 +297,7 @@ function renderLesson() {
     ico.className = 'lesson-scene-ico';
     ico.textContent = '\uD83C\uDFAC';
     const txt = document.createElement('span');
-    txt.textContent = l.scene;
+    txt.innerHTML = bidiText(l.scene);
     sc.appendChild(ico); sc.appendChild(txt);
     host.appendChild(sc);
   }
@@ -460,6 +460,13 @@ function recMime() {
   return '';
 }
 
+/* عزل الكلمات اللاتينية جوه سطر عربي: من غير <bdi> الأقواس والشرطات بتتقلب */
+function bidiText(str) {
+  const esc = String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.replace(/[A-Za-z][A-Za-z'\u2019\-]*(?:[ \/]+[A-Za-z][A-Za-z'\u2019\-]*)*/g, m => '<bdi>' + m + '</bdi>');
+}
+
 /* بلوك «المخرج» آخر الدرس + أزرار التسجيل */
 function taskBlock(l) {
   const box = document.createElement('div');
@@ -469,7 +476,7 @@ function taskBlock(l) {
   h.textContent = '\uD83C\uDFAF الْمَخْرَج';
   const t = document.createElement('p');
   t.className = 'lesson-task-t';
-  t.textContent = l.task_ar || '';
+  t.innerHTML = bidiText(l.task_ar);
   box.appendChild(h); box.appendChild(t);
 
   const row = document.createElement('div');
