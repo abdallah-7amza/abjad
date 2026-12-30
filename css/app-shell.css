@@ -1093,7 +1093,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .book-item-task { background: #FFF6E6; border-style: dashed; font-size: 11.5pt; }
 .book-content-items .no-audio { opacity: .55; border-style: dashed; }
 
-.book-topic-sections { display: flex; flex-wrap: wrap; gap: 2mm 3mm; margin-bottom: 3mm; }
+.book-topic-sections { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2mm 3mm; margin-bottom: 3mm; }
 .book-topic-sec-name { font-size: 10.5pt; color: #6B563E; background: #FFF6E6;
   border: 1px dashed #DCC7A6; border-radius: 2.4mm; padding: 1mm 3mm; }
 .book-page-sec-title { font-size: 13pt; font-weight: 800; color: #2E221B; margin: 0 0 2.4mm; }

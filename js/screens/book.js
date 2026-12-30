@@ -571,7 +571,7 @@ function bookContentItem(it) {
 function pagesFromContent() {
   const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
   if (!C || !C.length) return false;
-  const PER = { word: 28, syllable: 36, sentence: 10, text: 3, dictation: 22, letter: 28, letter_name: 28, letter_form: 22, task: 22, phrase: 10 };
+  const PER = { word: 40, syllable: 48, sentence: 12, text: 3, dictation: 32, letter: 28, letter_name: 28, letter_form: 32, task: 32, phrase: 12 };
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     let firstPage = true;
     t.sections.forEach(sec => {
