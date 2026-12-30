@@ -720,9 +720,9 @@ function pagesNumbers() {
         g.rows.forEach(r => {
           const cell = bookEl('span', 'bk-key-cell');
           cell.appendChild(bookEl('span', 'bk-key-n', r.n));
+          /* الترتيب الطبيعي للعربية: أول رقم على اليمين — من غير قلب */
           const a = bookEl('span', 'bk-key-a', r.ans);
-          /* أرقام متتالية تتعرض من الشمال لليمين عشان متتقلبش */
-          if (/^[٠-٩0-9\s،,–\-]+$/.test(r.ans || '')) a.setAttribute('dir', 'ltr');
+          a.setAttribute('dir', 'rtl');
           cell.appendChild(a);
           grid.appendChild(cell);
         });
