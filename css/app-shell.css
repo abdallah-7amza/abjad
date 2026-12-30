@@ -1128,7 +1128,8 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-line { font-size: 30px; font-weight: 800; color: #2E221B; text-align: center; line-height: 1.5; direction: ltr; }
 .lesson-target { color: #1F6F5C; }
 .lesson-word { color: #2E221B; }
-.lesson-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lesson-buttons { display: flex; flex-wrap: nowrap; gap: 8px; }
+.lesson-buttons .lesson-btn { flex: 1 1 0; min-width: 0; padding-inline: 0; }
 .lesson-btn { font-size: 26px; padding: 12px 0; border-radius: 16px; border: 3px solid #2E221B;
   background: #FFF; cursor: pointer; box-shadow: 0 3px 0 rgba(46,34,27,.5); }
 .lesson-btn.is-play { background: #F7B538; }
