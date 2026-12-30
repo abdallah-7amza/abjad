@@ -146,6 +146,9 @@ function renderCourses() {
       tabs.appendChild(b);
     });
     host.appendChild(tabs);
+    /* التاب النشط يتشاف: الشريط بيتزحلق لحد ما الكورس المفتوح يبان في النص */
+    const onTab = tabs.querySelector('.course-tab.is-on');
+    if (onTab) { try { onTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (_) {} }
   }
   const done = Object.keys(prog).filter(k => prog[k] && prog[k].stars > 0).length;
 
