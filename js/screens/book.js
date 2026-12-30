@@ -581,6 +581,19 @@ function pagesFromContent() {
       const cap = CAP[items[0].type] || 30;
       chunk(items, cap).forEach((group, gi) => blocks.push({ sec, gi, items: group, weight: group.length / cap }));
     });
+    /* إعادة توزيع: آخر صفحة في الموضوع لو ناقصة، اسحب لها من اللي قبلها */
+    if (blocks.length > 1) {
+      const last = blocks[blocks.length - 1];
+      const prev = blocks[blocks.length - 2];
+      if (last.sec === prev.sec) {
+        const capLast = CAP[last.items[0].type] || 30;
+        while (last.items.length < Math.round(capLast * 0.75) && prev.items.length > 4) {
+          last.items.unshift(prev.items.pop());
+        }
+        last.weight = last.items.length / capLast;
+        prev.weight = prev.items.length / (CAP[prev.items[0].type] || 30);
+      }
+    }
     const pages = [];
     let cur = { weight: 0, blocks: [] };
     blocks.forEach(b2 => {
@@ -618,7 +631,7 @@ function pagesFromContent() {
           end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
           end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
           const lines = bookEl('div', 'book-write-lines');
-          for (let li = 0; li < 5; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+          for (let li = 0; li < 3; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
           end.appendChild(lines);
           body.appendChild(end);
           page_end_marker = true;
@@ -703,6 +716,11 @@ function pagesNumbers() {
     items.forEach((it, i) => { it.n = bookNum(i + 1); });
     const per = 13;
     const numGroups = chunk(items, per);
+    if (numGroups.length > 1) {
+      const lastG = numGroups[numGroups.length - 1];
+      const prevG = numGroups[numGroups.length - 2];
+      while (lastG.length < Math.round(per * 0.75) && prevG.length > 4) lastG.unshift(prevG.pop());
+    }
     numGroups.forEach((group, gi) => {
       addPage('n' + t.id, 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title,
         gi === 0 ? (t.goal || '') : '', body => {
@@ -727,7 +745,7 @@ function pagesNumbers() {
             end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
             end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا تَدْرِيبًا مِنْ عِنْدِك.'));
             const lines = bookEl('div', 'book-write-lines');
-            for (let li = 0; li < 5; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+            for (let li = 0; li < 3; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
             end.appendChild(lines);
             body.appendChild(end);
           }
