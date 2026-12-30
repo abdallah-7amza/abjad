@@ -639,7 +639,7 @@ function pagesNumbers() {
   if (!C || !C.length) return false;
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     const items = t.items || [];
-    const per = 12;
+    const per = 4;
     chunk(items, per).forEach((group, gi) => {
       addPage('n' + t.id, 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title,
         gi === 0 ? (t.goal || '') : t.title, body => {
