@@ -1100,3 +1100,21 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .book-cover-orn { text-align: center; font-size: 15pt; color: #C9A227; letter-spacing: .5em; margin: 4mm 0; }
 .book-cover-rule { width: 46mm; height: 2px; background: #C9A227; margin: 4mm auto; border-radius: 2px; }
 .book-cover-sub2 { font-size: 12pt; color: #5A4632; text-align: center; line-height: 1.9; }
+
+.book-modes { display: flex; gap: 2mm; justify-content: center; padding: 2mm 0; }
+.book-modes button { border: 2px solid #2E221B; border-radius: 999px; padding: 1.2mm 5mm; font-weight: 800;
+  background: #FFFDF8; color: #2E221B; font-size: 11pt; }
+.book-modes button.is-on { background: #2E7D5B; color: #FFF; border-color: #1F5C42; }
+.bk-num-explain { display: flex; flex-direction: column; gap: 1.2mm; margin-bottom: 2mm; }
+.bk-num-explain-line { font-size: 11pt; line-height: 1.7; color: #4A3A2E; }
+.bk-num-examples { display: flex; flex-wrap: wrap; gap: 2mm; margin-bottom: 2.5mm; }
+.bk-num-ex { display: flex; align-items: center; gap: 1.6mm; border: 1.3px solid #E2D3BE; border-radius: 2.4mm;
+  padding: 1mm 2.6mm; background: #FFFDF8; }
+.bk-num-ex-glyph { font-size: 16pt; font-weight: 800; }
+.bk-num-ex-word { font-size: 11pt; }
+.bk-num-items { display: flex; flex-direction: column; gap: 1.6mm; }
+.bk-num-item { border: 1.2px solid #E2D3BE; border-radius: 2.2mm; padding: 1.2mm 2.4mm; background: #FFFDF8; }
+.bk-num-ask { display: flex; align-items: baseline; gap: 2mm; font-size: 10.5pt; font-weight: 700; line-height: 1.5; }
+.bk-num-item-glyph { font-size: 14pt; }
+.bk-num-opts { display: flex; flex-wrap: wrap; gap: 1.4mm; margin-top: 1mm; }
+.bk-num-opt { border: 1.2px solid #C9B79E; border-radius: 1.8mm; padding: .5mm 2.4mm; font-size: 10.5pt; }

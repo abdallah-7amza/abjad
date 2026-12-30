@@ -614,22 +614,22 @@ function pagesFromContent() {
 
 /* ---------- صفحات كتاب الأرقام ---------- */
 function numExample(ex) {
-  const cell = bookEl('div', 'num-ex');
-  cell.appendChild(bookEl('span', 'num-ex-glyph', ex.g || ''));
-  cell.appendChild(bookEl('span', 'num-ex-word', ex.w || ''));
+  const cell = bookEl('div', 'bk-num-ex');
+  cell.appendChild(bookEl('span', 'bk-num-ex-glyph', ex.g || ''));
+  cell.appendChild(bookEl('span', 'bk-num-ex-word', ex.w || ''));
   if (ex.em) cell.appendChild(bookEl('span', 'book-emoji', ex.em));
   if (ex.say) bookMute(cell);
   return cell;
 }
 function numExercise(it) {
-  const card = bookEl('div', 'num-item');
-  const head = bookEl('div', 'num-ask');
-  if (it.g) head.appendChild(bookEl('span', 'num-item-glyph', it.g));
-  head.appendChild(bookEl('span', 'num-ask-text', it.ask || ''));
+  const card = bookEl('div', 'bk-num-item');
+  const head = bookEl('div', 'bk-num-ask');
+  if (it.g) head.appendChild(bookEl('span', 'bk-num-item-glyph', it.g));
+  head.appendChild(bookEl('span', 'bk-num-ask-text', it.ask || ''));
   card.appendChild(head);
   if (it.o && it.o.length) {
-    const opts = bookEl('div', 'num-opts');
-    it.o.forEach(o => opts.appendChild(bookEl('span', 'num-opt', String(o))));
+    const opts = bookEl('div', 'bk-num-opts');
+    it.o.forEach(o => opts.appendChild(bookEl('span', 'bk-num-opt', String(o))));
     card.appendChild(opts);
   }
   return card;
@@ -645,17 +645,17 @@ function pagesNumbers() {
         gi === 0 ? (t.goal || '') : t.title, body => {
           if (gi === 0) {
             if ((t.explain || []).length) {
-              const ex = bookEl('div', 'num-explain');
-              t.explain.forEach(line => ex.appendChild(bookEl('p', 'num-explain-line', line)));
+              const ex = bookEl('div', 'bk-num-explain');
+              t.explain.forEach(line => ex.appendChild(bookEl('p', 'bk-num-explain-line', line)));
               body.appendChild(ex);
             }
             if ((t.examples || []).length) {
-              const row = bookEl('div', 'num-examples');
+              const row = bookEl('div', 'bk-num-examples');
               t.examples.forEach(e => row.appendChild(numExample(e)));
               body.appendChild(row);
             }
           }
-          const wrap = bookEl('div', 'num-items');
+          const wrap = bookEl('div', 'bk-num-items');
           group.forEach(it => wrap.appendChild(numExercise(it)));
           body.appendChild(wrap);
         });
