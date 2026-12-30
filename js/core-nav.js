@@ -55,6 +55,8 @@
         tt.textContent = titles[name] || 'مُغَامَرَةُ الْحُرُوفِ';
       }
     } catch (_) {}
+    /* كل الأرقام لاتينية: تحويل أي أرقام عربية-هندية جوه الشاشة اللي اتقفلت */
+    try { if (typeof latinizeNumbers === 'function') latinizeNumbers(document.getElementById('screen-' + name)); } catch (_) {}
     window.scrollTo(0, 0);   // فوري: العنوان ميتقطعش تحت الشريط العلوي
   }
 
