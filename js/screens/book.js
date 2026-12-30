@@ -631,7 +631,7 @@ function pagesFromContent() {
           end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
           end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
           const lines = bookEl('div', 'book-write-lines');
-          for (let li = 0; li < 3; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+          for (let li = 0; li < 2; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
           end.appendChild(lines);
           body.appendChild(end);
           page_end_marker = true;
@@ -745,7 +745,7 @@ function pagesNumbers() {
             end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
             end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا تَدْرِيبًا مِنْ عِنْدِك.'));
             const lines = bookEl('div', 'book-write-lines');
-            for (let li = 0; li < 3; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+            for (let li = 0; li < 2; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
             end.appendChild(lines);
             body.appendChild(end);
           }
