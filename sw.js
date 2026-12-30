@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v133';
+const CACHE = 'maghamra-v134';
 const ASSETS = [
   "./assets/art/obj-apple.webp",
   "./assets/art/obj-ball.webp",
@@ -181,27 +181,95 @@ const ASSETS = [
   "./tw-in.css"
 ];
 
+/* ملفات الكود والواجهة: الشبكة أولاً حتى تصل التحديثات دايماً،
+   والكاش بديل لما النت يقطع. الوسائط (صور/أصوات/خطوط) كاش أولاً. */
+const NET_FIRST = /\.(?:html|js|css|json|webmanifest)$/i;
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    /* كل ملف لوحده: ملف واحد بايظ مايقفلش التحديث كله */
+    await Promise.all(ASSETS.map(async u => {
+      try {
+        const res = await fetch(new Request(u, { cache: 'reload' }));
+        if (res && res.ok) await c.put(u, res);
+      } catch (_) {}
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
+
+self.addEventListener('message', e => {
+  if (e.data === 'skip-waiting') self.skipWaiting();
+});
+
+function offline() {
+  return new Response('', { status: 504, statusText: 'offline' });
+}
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // فيديوهات يوتيوب لا تُخزَّن
-  e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+
+  const isNav = req.mode === 'navigate' ||
+    ((req.headers.get('accept') || '').indexOf('text/html') >= 0);
+
+  if (isNav) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const c = await caches.open(CACHE);
+          c.put('./index.html', res.clone()).catch(() => {});
+        }
+        return res;
+      } catch (_) {
+        const hit = await caches.match('./index.html');
+        return hit || offline();
+      }
+    })());
+    return;
+  }
+
+  if (NET_FIRST.test(url.pathname)) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const c = await caches.open(CACHE);
+          c.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      } catch (_) {
+        const hit = await caches.match(req);
+        return hit || offline();
+      }
+    })());
+    return;
+  }
+
+  e.respondWith((async () => {
+    const hit = await caches.match(req);
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res && res.ok) {
+        const c = await caches.open(CACHE);
+        c.put(req, res.clone()).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match('./index.html')))
-  );
+    } catch (_) {
+      return offline();
+    }
+  })());
 });
