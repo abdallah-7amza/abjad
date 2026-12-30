@@ -384,10 +384,16 @@ function renderLesson() {
     return b;
   }));
   if ((l.situations || []).length) {
-    mkGroup('الْمَوَاقِف', (l.situations || []).map(sit => {
+    mkGroup('الْمَوَاقِف', (l.situations || []).map((sit, si) => {
       const sb = document.createElement('button');
       sb.type = 'button'; sb.className = 'lesson-chip lesson-chip-sent';
-      sb.textContent = sit.example_en || sit.word || '';
+      /* رقم الترتيب جوه الشيبه: الطفل يشوف 1 → 2 → 3 مهما كان اتجاه السطر */
+      const num = document.createElement('span');
+      num.className = 'lesson-chip-num';
+      num.textContent = String(si + 1);
+      const txt = document.createElement('span');
+      txt.textContent = sit.example_en || sit.word || '';
+      sb.appendChild(num); sb.appendChild(txt);
       sb.addEventListener('click', () => {
         const idx = steps.findIndex(st => st.sit === sit);
         if (idx >= 0) { courseState.step = idx; try { AudioEngine.play('pop'); } catch (_) {} renderLesson(); }
