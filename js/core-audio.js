@@ -249,6 +249,50 @@
       if (playPopAfter) play('pop');
     }
 
+    /* ============================================================
+       تشغيل مقطع من بنك صوتي كامل (sprite) بالثانية
+       playSlice('voice-letters', 0, 0, 0.73)
+       ============================================================ */
+    const SLICE_BANKS = {
+      'voice-words':   () => (typeof NB_WORDS_PARTS_B64 !== 'undefined' ? NB_WORDS_PARTS_B64 : null),
+      'voice-harakat': () => (typeof HARAKAT_PARTS_B64 !== 'undefined' ? HARAKAT_PARTS_B64 : null),
+      'voice-letters': () => (typeof VOICE_PARTS_B64 !== 'undefined' ? VOICE_PARTS_B64 : null),
+      'voice-level2':  () => (typeof L2_SENT_PARTS_B64 !== 'undefined' ? L2_SENT_PARTS_B64 : null)
+    };
+    const sliceCache = new Map();
+    function sliceBankParts(name) {
+      const f = SLICE_BANKS[name];
+      if (!f) return null;
+      const parts = f();
+      return Array.isArray(parts) && parts.length ? parts : null;
+    }
+    function sliceHas(sprite, part) {
+      const parts = sliceBankParts(sprite);
+      if (!parts) return false;
+      const i = Number(part) || 0;
+      return i >= 0 && i < parts.length && !!parts[i];
+    }
+    function playSlice(sprite, part, t0, t1, onDone = null) {
+      if (state.muted) { if (onDone) setTimeout(onDone, 90); return false; }
+      const parts = sliceBankParts(sprite);
+      const i = Number(part) || 0;
+      if (!parts || !parts[i]) { if (onDone) setTimeout(onDone, 60); return false; }
+      const c = ensureCtx();
+      if (!c) { if (onDone) setTimeout(onDone, 60); return false; }
+      const key = sprite + '#' + i;
+      const s0 = Math.max(0, Number(t0) || 0);
+      const s1 = Math.max(s0 + 0.05, Number(t1) || (s0 + 0.6));
+      const run = (buf) => {
+        if (!buf || state.muted) { if (onDone) setTimeout(onDone, 60); return; }
+        startSlice(c, buf, { s: s0, e: Math.min(s1, buf.duration) }, onDone);
+      };
+      if (sliceCache.has(key)) { run(sliceCache.get(key)); return true; }
+      c.decodeAudioData(base64ToArrayBuffer(parts[i]))
+        .then((buf) => { sliceCache.set(key, buf); run(buf); })
+        .catch((err) => { console.warn('Slice decode error', key, err); if (onDone) setTimeout(onDone, 60); });
+      return true;
+    }
+
     function startSlice(c, buffer, info, onDone = null) {
       let finished = false;
       let fallbackTimer = null;
@@ -884,7 +928,7 @@
       if (!text) return;
       try { if (typeof showToast === 'function') showToast(text, '💬'); } catch (_) {}
     };
-    return { ensureCtx, setMuted, play, playEat, playClipData, playUrl, speak: speakTextOnly, numSay, numCancel, numHasBank, numHasClip, playBankClip, bankHas, setEcho, getEcho: echoOn, withChorusAfter, playLetterVoice, playLetterOnly: playLetterOnlySmart, playNBWord: playNBWordSmart, playOrder, playHarakat, playHarakaName, playHarakaWithName, playSequence, cancelSequence, preloadVoices, resolveVoice, ensureHarakatPart, setVoiceMode, getVoiceMode };
+    return { ensureCtx, setMuted, play, playEat, playClipData, playUrl, speak: speakTextOnly, numSay, numCancel, numHasBank, numHasClip, playBankClip, bankHas, setEcho, getEcho: echoOn, withChorusAfter, playLetterVoice, playLetterOnly: playLetterOnlySmart, playNBWord: playNBWordSmart, playOrder, playHarakat, playHarakaName, playHarakaWithName, playSequence, cancelSequence, preloadVoices, resolveVoice, ensureHarakatPart, setVoiceMode, getVoiceMode, playSlice, sliceHas };
   })();
 
   ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {
