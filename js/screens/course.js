@@ -20,6 +20,7 @@ const SVG_PLAY = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" st
 const SVG_MIC = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M9 21h6"/></svg>';
 const SVG_NEXT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>';
 
+const PH_ALIAS = { j: 'dj', dh: 'th-dh' };
 const courseState = { lessonId: null, step: 0, drills: 0 };
 const enCache = new Map();
 let enAudioEl = null;
@@ -191,7 +192,8 @@ function renderLesson() {
     b.type = 'button';
     b.className = 'ph-chip' + (lessonPh && ipa === '/' + lessonPh + '/' ? ' is-lesson' : '');
     b.textContent = ipa;
-    const path = 'en/phoneme/' + key + '.mp3';
+    /* أسماء ملفات البنك لنفس الصوت: /dʒ/ = dj و /ð/ = th-dh */
+    const path = 'en/phoneme/' + (PH_ALIAS[key] || key) + '.mp3';
     enAvailable(path).then(ok => { if (!ok) b.classList.add('no-audio'); });
     b.addEventListener('click', () => { enPlay(path); courseBump(l); });
     strip.appendChild(b);
