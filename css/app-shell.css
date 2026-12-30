@@ -1044,6 +1044,12 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-btn.is-natural { background: #F3E4CB; }
 .lesson-ex { font-size: 15px; font-weight: 800; color: #2E221B; margin-top: 10px; text-align: center; direction: ltr; unicode-bidi: isolate; }
 .lesson-sit { font-size: 13px; font-weight: 700; color: #6B5A4C; margin-top: 4px; text-align: center; direction: rtl; }
+.lesson-count-num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+.lesson-count-ok { color: #1F6F5C; }
+.lesson-pair-cell { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.lesson-pair-ar { font-size: 12px; font-weight: 700; color: #6B5A4C; margin-top: 2px; }
+.lesson-pair-sep { margin: 0 8px; vertical-align: middle; }
+.lesson-pair-ar-in { font-size: 11px; font-weight: 700; color: #6B5A4C; }
 .course-card-stars { font-size: 14px; }
 .lesson-body { padding: 4px 2px 18px; display: flex; flex-direction: column; gap: 10px; }
 .lesson-dots { display: flex; gap: 6px; justify-content: center; }
