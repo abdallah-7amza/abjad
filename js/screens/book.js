@@ -548,6 +548,52 @@ function pagesSentences() {
 }
 
 /* ---------- بناء الكتاب ---------- */
+/* ---------- صفحات من محتوى الفريق (١٨ موضوع) ---------- */
+function bookContentItem(it) {
+  const cls = 'book-item'
+    + (it.type === 'sentence' || it.type === 'text' ? ' book-item-sent' : '')
+    + (it.type === 'letter' || it.type === 'letter_name' || it.type === 'letter_form' ? ' book-item-letter' : '')
+    + (it.visual ? ' book-item-task' : '');
+  const el = bookEl('span', cls, it.text);
+  if (it.note) el.title = it.note;
+  if (it.a) bookSay(el, it.text, () => AudioEngine.playSlice(it.a.s, it.a.p, it.a.t0, it.a.t1));
+  else bookMute(el);
+  return el;
+}
+function pagesFromContent() {
+  const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
+  if (!C || !C.length) return false;
+  const PER = { word: 18, syllable: 24, sentence: 7, text: 3, dictation: 12, letter: 16, letter_name: 16, letter_form: 12, task: 12, phrase: 7 };
+  C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
+    addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, t.goal || '', body => {
+      const box = bookEl('div', 'book-topic-intro');
+      box.appendChild(bookEl('p', 'book-topic-goal', t.goal || ''));
+      const list = bookEl('div', 'book-topic-sections');
+      t.sections.forEach(s => {
+        const row = bookEl('div', 'book-topic-sec');
+        row.appendChild(bookEl('span', 'book-topic-sec-n', s.title));
+        row.appendChild(bookEl('span', 'book-topic-sec-c', bookNum((s.items || []).length) + ' عُنْصُر'));
+        list.appendChild(row);
+      });
+      box.appendChild(list);
+      body.appendChild(box);
+    });
+    t.sections.forEach(sec => {
+      const items = sec.items || [];
+      if (!items.length) return;
+      const per = PER[items[0].type] || 16;
+      chunk(items, per).forEach((group, gi) => {
+        addPage('t' + t.id, t.title, sec.title + (sec.intro && gi === 0 ? ' — ' + sec.intro : ''), body => {
+          const wrap = bookEl('div', 'book-content-items' + (items[0].type === 'sentence' || items[0].type === 'text' ? ' is-text' : ''));
+          group.forEach(it => wrap.appendChild(bookContentItem(it)));
+          body.appendChild(wrap);
+        });
+      });
+    });
+  });
+  return true;
+}
+
 const BOOK_PAGE_BUILDERS = [pagesFromContent];
 
 function bookPageShell(cls) {
