@@ -1137,7 +1137,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.5); }
 .lesson-strip { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
 .ph-chip { font-size: 10px; font-weight: 800; padding: 5px 0; border-radius: 8px; border: 2px solid #DFC9AD;
-  background: #FFF; color: #5C4B3F; cursor: pointer; direction: ltr; }
+  background: #FFF; color: #5C4B3F; cursor: pointer; direction: ltr; white-space: nowrap; overflow: hidden; }
 .ph-chip.is-lesson { border-color: #1F6F5C; background: #DCFCE7; color: #124B3E; animation: phPulse 1.4s ease-in-out infinite; }
 .ph-chip.no-audio { opacity: .38; border-style: dashed; border-color: #C9B79E; }
 @keyframes phPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
@@ -1305,3 +1305,11 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .lesson-chip-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
   width: 19px; height: 19px; border-radius: 50%; background: #1F6F5C; color: #FFF; font-size: 11px; font-weight: 800;
   direction: ltr; font-variant-numeric: tabular-nums; }
+
+/* ---------- شاشات ضيقة (٣٢٠ بكسل): شريط الأصوات ٨ أعمدة بدل ١١ ---------- */
+@media (max-width: 360px) {
+  .lesson-strip { grid-template-columns: repeat(8, 1fr); }
+  .ph-chip { font-size: 9px; padding: 4px 0; }
+  .lesson-strip-head { flex-wrap: wrap; gap: 2px 12px; font-size: 12px; }
+  .lesson-strip-head .lesson-count { font-size: 12px; }
+}
