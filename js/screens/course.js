@@ -263,7 +263,7 @@ function renderLesson() {
       (step.pair.b_ar ? '<span class="lesson-pair-ar">' + step.pair.b_ar + '</span>' : '') + '</span>';
     audioPath = enPathOf(step.pair.audio_a);
   } else if (step && step.kind === 'sent') {
-    pic.textContent = '💬';
+    pic.textContent = '🗨️';
     line.innerHTML = step.sent.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
     audioPath = enPathOf(step.sent.audio);
     clearPath = step.sent.audio_clear ? enPathOf(step.sent.audio_clear) : enClearOf(audioPath);
