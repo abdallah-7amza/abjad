@@ -720,7 +720,10 @@ function pagesNumbers() {
         g.rows.forEach(r => {
           const cell = bookEl('span', 'bk-key-cell');
           cell.appendChild(bookEl('span', 'bk-key-n', r.n));
-          cell.appendChild(bookEl('span', 'bk-key-a', r.ans));
+          const a = bookEl('span', 'bk-key-a', r.ans);
+          /* أرقام متتالية تتعرض من الشمال لليمين عشان متتقلبش */
+          if (/^[٠-٩0-9\s،,–\-]+$/.test(r.ans || '')) a.setAttribute('dir', 'ltr');
+          cell.appendChild(a);
           grid.appendChild(cell);
         });
         box.appendChild(grid);
