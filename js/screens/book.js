@@ -597,7 +597,7 @@ function pagesFromContent() {
     const pages = [];
     let cur = { weight: 0, blocks: [] };
     blocks.forEach(b2 => {
-      if (cur.blocks.length && cur.weight + b2.weight > 1.02) { pages.push(cur); cur = { weight: 0, blocks: [] }; }
+      if (cur.blocks.length && cur.weight + b2.weight > 1.22) { pages.push(cur); cur = { weight: 0, blocks: [] }; }
       cur.blocks.push(b2); cur.weight += b2.weight;
     });
     if (cur.blocks.length) pages.push(cur);
