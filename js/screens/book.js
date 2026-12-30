@@ -568,116 +568,48 @@ function bookContentItem(it) {
   else bookMute(el);
   return el;
 }
-/* ---------- تقسيم الصفحات بالقياس (تدفّق) ----------
-   بنقيس كل صفحة في نسخة مخفية بنفس مقاس ورقة A4، ونحط عناصر لحد ما الصفحة تقرب تتملى. */
-let _packHost = null, _packPage = null, _packBody = null;
-const PACK_FILL = 0.80;   /* نسبة آمنة: الطباعة بتكبّر النص عن مقاس الشاشة */
-function packBegin(secTitle, sub) {
-  if (!_packHost) {
-    _packHost = document.createElement('div');
-    _packHost.id = 'book-measure';
-    _packHost.style.cssText = 'position:absolute;left:-10000px;top:0;width:733px;visibility:hidden;pointer-events:none;';
-    document.body.appendChild(_packHost);
-  }
-  _packHost.innerHTML = '';
-  const page = bookPageShell();
-  page.style.height = Math.round(733 * 297 / 210) + 'px';
-  page.style.overflow = 'hidden';
-  bookPageHead(page, secTitle, '', false);
-  if (sub) page.appendChild(bookEl('h4', 'book-page-sub', sub));
-  const body = bookEl('div', 'book-page-body');
-  page.appendChild(body);
-  _packHost.appendChild(page);
-  _packPage = page; _packBody = body;
-  return body;
-}
-function packOverflow() {
-  if (!_packPage) return false;
-  return _packPage.scrollHeight > _packPage.clientHeight * PACK_FILL;
-}
-function packEnd() { if (_packHost) _packHost.innerHTML = ''; _packPage = null; _packBody = null; }
-
 function pagesFromContent() {
   const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
   if (!C || !C.length) return false;
-  /* حجم الدفعة اللي بنجرّبها في المرة — صغير عشان الصفحة تتملى بدقة */
-  const CH = { word: 12, syllable: 14, dictation: 8, letter: 14, letter_name: 14, letter_form: 10, task: 8, phrase: 5, sentence: 3, text: 2 };
+  /* سعة الصفحة لكل نوع (عدد العناصر اللي بتتسع فعلاً) — والوزن = العناصر ÷ السعة */
+  const CAP = { word: 90, syllable: 110, dictation: 70, letter: 130, letter_name: 130, letter_form: 90, task: 70, phrase: 20, sentence: 16, text: 4 };
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
-    const secTitle = 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title;
-    const pages = [];
-    let cur = null, firstOfTopic = true, titleOnPage = '';
-    const newPage = () => {
-      const isFirst = firstOfTopic;
-      const sub = isFirst ? (t.goal || '') : '';
-      const body = packBegin(secTitle, sub);
-      const intro = [];
-      if (isFirst) {
-        const list = bookEl('div', 'book-topic-sections');
-        t.sections.forEach(s2 => list.appendChild(bookEl('span', 'book-topic-sec-name', s2.title)));
-        body.appendChild(list);
-        intro.push(list);
-      }
-      cur = { intro, blocks: [], isFirst };
-      pages.push(cur);
-      firstOfTopic = false;
-      titleOnPage = '';
-      return body;
-    };
-    newPage();
+    const blocks = [];
     t.sections.forEach(sec => {
-      const items = (sec.items || []).slice();
+      const items = sec.items || [];
       if (!items.length) return;
-      const cap = CH[items[0].type] || 8;
-      const isText = items[0].type === 'sentence' || items[0].type === 'text';
-      const groups = chunk(items, cap);
-      let gi = 0;
-      while (gi < groups.length) {
-        if (!cur) newPage();
-        /* عنوان القسم: مرة واحدة في الصفحة، ومش بيتكرر لو هو نفسه عنوان الصفحة */
-        let titleEl = null;
-        if (sec.title !== secTitle && sec.title !== titleOnPage) {
-          titleEl = bookEl('h4', 'book-page-sec-title', sec.title);
-          _packBody.appendChild(titleEl);
-          if (packOverflow()) { _packBody.removeChild(titleEl); titleEl = null; }
-          else titleOnPage = sec.title;
-        }
-        const wrap = bookEl('div', 'book-content-items' + (isText ? ' is-text' : ''));
-        _packBody.appendChild(wrap);
-        let added = 0;
-        const group = groups[gi];
-        for (let k = 0; k < group.length; k++) {
-          const node = bookContentItem(group[k]);
-          wrap.appendChild(node);
-          if (packOverflow()) { wrap.removeChild(node); break; }
-          added++;
-        }
-        if (added === 0) {
-          if (titleEl) { _packBody.removeChild(titleEl); titleOnPage = ''; }
-          wrap.parentNode && wrap.parentNode.removeChild(wrap);
-          if (!cur.blocks.length && !cur.intro.length) {
-            /* عنصر واحد أكبر من صفحة: نحطه غصباً عشان ميتوهش */
-            const solo = bookEl('div', 'book-content-items' + (isText ? ' is-text' : ''));
-            solo.appendChild(bookContentItem(group[0]));
-            cur.blocks.push({ titleEl: null, wrap: solo });
-            gi++;
-            newPage();
-          } else {
-            newPage();
-          }
-          continue;
-        }
-        cur.blocks.push({ titleEl, wrap });
-        gi++;
-        if (gi < groups.length) newPage();
-      }
+      const cap = CAP[items[0].type] || 30;
+      chunk(items, cap).forEach((group, gi) => blocks.push({ sec, gi, items: group, weight: group.length / cap }));
     });
-    packEnd();
-    pages.forEach(pg => {
-      addPage('t' + t.id, secTitle, pg.isFirst ? (t.goal || '') : '', body => {
-        pg.intro.forEach(n => body.appendChild(n));
+    const pages = [];
+    let cur = { weight: 0, blocks: [] };
+    blocks.forEach(b2 => {
+      if (cur.blocks.length && cur.weight + b2.weight > 1.02) { pages.push(cur); cur = { weight: 0, blocks: [] }; }
+      cur.blocks.push(b2); cur.weight += b2.weight;
+    });
+    if (cur.blocks.length) pages.push(cur);
+    pages.forEach((pg, pi) => {
+      const isFirst = pi === 0;
+      const headSec = pg.blocks[0].sec;
+      const sub = isFirst ? (t.goal || '') : (headSec.title + (headSec.gi === 0 && headSec.intro ? ' — ' + headSec.intro : ''));
+      addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, sub, body => {
+        if (isFirst) {
+          const list = bookEl('div', 'book-topic-sections');
+          t.sections.forEach(s2 => list.appendChild(bookEl('span', 'book-topic-sec-name', s2.title)));
+          body.appendChild(list);
+        }
+        const headTitle = 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title;
+        let lastTitle = '';
         pg.blocks.forEach(bl => {
-          if (bl.titleEl) body.appendChild(bl.titleEl);
-          body.appendChild(bl.wrap);
+          const ttl = String(bl.sec.title || '');
+          if (ttl && ttl !== lastTitle && ttl !== headTitle) {
+            body.appendChild(bookEl('h4', 'book-page-sec-title', ttl));
+            lastTitle = ttl;
+          }
+          const isText = bl.items[0] && (bl.items[0].type === 'sentence' || bl.items[0].type === 'text');
+          const wrap = bookEl('div', 'book-content-items' + (isText ? ' is-text' : ''));
+          bl.items.forEach(it => wrap.appendChild(bookContentItem(it)));
+          body.appendChild(wrap);
         });
       });
     });
@@ -757,63 +689,26 @@ function pagesNumbers() {
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     const items = t.items || [];
     items.forEach((it, i) => { it.n = bookNum(i + 1); });
-    const secTitle = 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title;
-    const pages = [];
-    let cur = null, firstOfTopic = true;
-    const newPage = () => {
-      const isFirst = firstOfTopic;
-      const body = packBegin(secTitle, isFirst ? (t.goal || '') : '');
-      const intro = [];
-      if (isFirst) {
-        if ((t.explain || []).length) {
-          const ex = bookEl('div', 'bk-num-explain');
-          t.explain.forEach(line => ex.appendChild(bookEl('p', 'bk-num-explain-line', line)));
-          body.appendChild(ex); intro.push(ex);
-        }
-        if ((t.examples || []).length) {
-          const row = bookEl('div', 'bk-num-examples');
-          t.examples.forEach(e => row.appendChild(numExample(e)));
-          body.appendChild(row); intro.push(row);
-        }
-      }
-      cur = { intro, cards: [], isFirst };
-      pages.push(cur);
-      firstOfTopic = false;
-      return body;
-    };
-    newPage();
-    let i = 0;
-    while (i < items.length) {
-      if (!cur) newPage();
-      const wrap = bookEl('div', 'bk-num-items');
-      _packBody.appendChild(wrap);
-      let added = 0;
-      while (i < items.length) {
-        const card = numExercise(items[i]);
-        wrap.appendChild(card);
-        if (packOverflow()) { wrap.removeChild(card); break; }
-        i++; added++;
-      }
-      if (added === 0) {
-        wrap.parentNode && wrap.parentNode.removeChild(wrap);
-        if (!cur.cards.length && !cur.intro.length) {
-          const solo = bookEl('div', 'bk-num-items');
-          solo.appendChild(numExercise(items[i]));
-          cur.cards.push(solo);
-          i++;
-        }
-        newPage();
-        continue;
-      }
-      cur.cards.push(wrap);
-      if (i < items.length) newPage();
-    }
-    packEnd();
-    pages.forEach(pg => {
-      addPage('n' + t.id, secTitle, pg.isFirst ? (t.goal || '') : '', body => {
-        pg.intro.forEach(n => body.appendChild(n));
-        pg.cards.forEach(n => body.appendChild(n));
-      });
+    const per = 9;
+    chunk(items, per).forEach((group, gi) => {
+      addPage('n' + t.id, 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title,
+        gi === 0 ? (t.goal || '') : '', body => {
+          if (gi === 0) {
+            if ((t.explain || []).length) {
+              const ex = bookEl('div', 'bk-num-explain');
+              t.explain.forEach(line => ex.appendChild(bookEl('p', 'bk-num-explain-line', line)));
+              body.appendChild(ex);
+            }
+            if ((t.examples || []).length) {
+              const row = bookEl('div', 'bk-num-examples');
+              t.examples.forEach(e => row.appendChild(numExample(e)));
+              body.appendChild(row);
+            }
+          }
+          const wrap = bookEl('div', 'bk-num-items');
+          group.forEach(it => wrap.appendChild(numExercise(it)));
+          body.appendChild(wrap);
+        });
     });
   });
   /* مفتاح الإجابة للمعلم — صفحات في آخر الكتاب */
@@ -821,31 +716,28 @@ function pagesNumbers() {
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     keyPages.push({ t, rows: (t.items || []).map((it, i) => ({ n: bookNum(i + 1), ans: it.ans || '—' })) });
   });
-  const keyTitle = 'مِفْتَاحُ الْإِجَابَةِ لِلْمُعَلِّم';
-  const keySub = 'أَرْقَامُ التَّدْرِيبَاتِ كَمَا فِي صَفَحَاتِ التِّلْمِيذ.';
-  const kpages = [];
-  let kcur = null;
-  const kNew = () => { const body = packBegin(keyTitle, keySub); const wrap = bookEl('div', 'bk-key'); body.appendChild(wrap); kcur = { wrap, boxes: [] }; kpages.push(kcur); return body; };
-  kNew();
-  keyPages.forEach(g => {
-    const box = bookEl('div', 'bk-key-topic');
-    box.appendChild(bookEl('div', 'bk-key-title', 'الْأَرْقَام ' + bookNum(g.t.order) + ' — ' + g.t.title));
-    const grid = bookEl('div', 'bk-key-grid');
-    g.rows.forEach(r => {
-      const cell = bookEl('span', 'bk-key-cell');
-      cell.appendChild(bookEl('span', 'bk-key-n', r.n));
-      const a = bookEl('span', 'bk-key-a', r.ans);
-      a.setAttribute('dir', 'rtl');
-      cell.appendChild(a);
-      grid.appendChild(cell);
+  chunk(keyPages, 6).forEach(group => {
+    addPage('answer-key', 'مِفْتَاحُ الْإِجَابَةِ لِلْمُعَلِّم', 'أَرْقَامُ التَّدْرِيبَاتِ كَمَا فِي صَفَحَاتِ التِّلْمِيذ.', body => {
+      const wrap = bookEl('div', 'bk-key');
+      group.forEach(g => {
+        const box = bookEl('div', 'bk-key-topic');
+        box.appendChild(bookEl('div', 'bk-key-title', 'الْأَرْقَام ' + bookNum(g.t.order) + ' — ' + g.t.title));
+        const grid = bookEl('div', 'bk-key-grid');
+        g.rows.forEach(r => {
+          const cell = bookEl('span', 'bk-key-cell');
+          cell.appendChild(bookEl('span', 'bk-key-n', r.n));
+          /* الترتيب الطبيعي للعربية: أول رقم على اليمين — من غير قلب */
+          const a = bookEl('span', 'bk-key-a', r.ans);
+          a.setAttribute('dir', 'rtl');
+          cell.appendChild(a);
+          grid.appendChild(cell);
+        });
+        box.appendChild(grid);
+        wrap.appendChild(box);
+      });
+      body.appendChild(wrap);
     });
-    box.appendChild(grid);
-    kcur.wrap.appendChild(box);
-    if (packOverflow() && kcur.boxes.length) { kcur.wrap.removeChild(box); kNew(); kcur.wrap.appendChild(box); }
-    kcur.boxes.push(box);
   });
-  packEnd();
-  kpages.forEach(pg => addPage('answer-key', keyTitle, keySub, body => { body.appendChild(pg.wrap); }));
   return true;
 }
 
@@ -960,7 +852,6 @@ function renderBook() {
     all.forEach((pg, k) => {
       const numEl = pg.querySelector('.book-page-num');
       if (!numEl) return;
-      /* الغلاف من غير رقم، والفهرس بياخد رقمه الحقيقي */
       if (pg.id === 'book-cover') { numEl.textContent = ''; return; }
       numEl.textContent = bookNum(k + 1);
     });
