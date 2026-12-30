@@ -625,8 +625,9 @@ function pagesFromContent() {
           bl.items.forEach(it => wrap.appendChild(bookContentItem(it)));
           body.appendChild(wrap);
         });
-        /* بلوك ختامي في آخر صفحة من الموضوع: مساحة كتابة بدل البياض */
-        if (pi === pages.length - 1) {
+        /* بلوك ختامي اختياري: بيظهر بس لو الصفحة فيها مكان حقيقي فاضي */
+        const pageIsLoose = (pg.weight || 0) <= 0.78;
+        if (pi === pages.length - 1 && pageIsLoose) {
           const end = bookEl('div', 'book-end-wrap');
           end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
           end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
@@ -739,8 +740,8 @@ function pagesNumbers() {
           const wrap = bookEl('div', 'bk-num-items');
           group.forEach(it => wrap.appendChild(numExercise(it)));
           body.appendChild(wrap);
-          /* آخر صفحة في الموضوع: مساحة كتابة بدل البياض */
-          if (gi === numGroups.length - 1) {
+          /* آخر صفحة في الموضوع: مساحة كتابة بس لو فيها مكان فاضي */
+          if (gi === numGroups.length - 1 && group.length <= 9) {
             const end = bookEl('div', 'book-end-wrap');
             end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
             end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا تَدْرِيبًا مِنْ عِنْدِك.'));
