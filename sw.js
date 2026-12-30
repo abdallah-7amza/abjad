@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v82';
+const CACHE = 'maghamra-v83';
 const ASSETS = [
   "./assets/art/obj-apple.webp",
   "./assets/art/obj-ball.webp",
@@ -99,6 +99,9 @@ const ASSETS = [
   "./data/games.js",
   "./data/harakat.js",
   "./data/english-lessons.js",
+  "./data/english-course2.js",
+  "./data/english-course3.js",
+  "./data/english-course4.js",
   "./js/screens/course.js",
   "./data/level2.js",
   "./data/names.js",

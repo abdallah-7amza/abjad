@@ -768,7 +768,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .book-index-item { display: flex; align-items: baseline; gap: 6px; width: 100%; background: #FFF; border: 2.5px solid #DFC9AD; border-radius: 12px; padding: 9px 11px; cursor: pointer; font-family: inherit; text-align: start; }
 .book-index-item:active { transform: translateY(2px); }
 .book-index-name { font-size: 15px; font-weight: 800; color: #2E221B; }
-.book-index-dots { flex: 1 1 auto; border-bottom: 2px dotted #C9B393; }
+.book-index-dots { flex: 1 1 auto; height: 2px; align-self: center; border: 0; background-image: radial-gradient(circle, #C9B393 1px, transparent 1.15px); background-size: 7px 2px; background-repeat: repeat-x; background-position: 0 50%; }
 .book-index-num { font-size: 14px; font-weight: 800; color: #7A4A16; }
 @media (min-width: 720px) {
   .book-page { aspect-ratio: 210 / 297; overflow: hidden; }
@@ -1038,6 +1038,14 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .course-card-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .course-card-title { font-size: 16px; font-weight: 800; color: #2E221B; }
 .course-card-goal { font-size: 12px; font-weight: 700; color: #6B5A4C; }
+.course-card-lvl { font-size: 11px; font-weight: 800; color: #FFF; background: #B4611F; border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
+.lesson-phenom { font-size: 12px; font-weight: 800; color: #7A4A16; background: #FBF0DD; border: 1px solid #E7CFA6; border-radius: 10px; padding: 3px 10px; margin: 0 auto 6px; text-align: center; max-width: 96%; }
+.lesson-btn-lbl { display: block; font-size: 10px; font-weight: 800; color: #2E221B; margin-top: -2px; }
+.lesson-btn.is-natural { background: #F3E4CB; }
+.course-card-lvl { font-size: 11px; font-weight: 800; color: #FFF; background: #B4611F; border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
+.lesson-phenom { font-size: 12px; font-weight: 800; color: #7A4A16; background: #FBF0DD; border: 1px solid #E7CFA6; border-radius: 10px; padding: 3px 10px; margin: 0 auto 6px; text-align: center; max-width: 96%; }
+.lesson-btn-lbl { display: block; font-size: 10px; font-weight: 800; color: #2E221B; margin-top: -2px; }
+.lesson-btn.is-natural { background: #F3E4CB; }
 .course-card-stars { font-size: 14px; }
 .lesson-body { padding: 4px 2px 18px; display: flex; flex-direction: column; gap: 10px; }
 .lesson-dots { display: flex; gap: 6px; justify-content: center; }

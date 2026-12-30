@@ -51,6 +51,8 @@ function courseList() {
   const out = [];
   try { if (typeof ENGLISH_COURSE !== 'undefined' && ENGLISH_COURSE) out.push(ENGLISH_COURSE); } catch (_) {}
   try { if (typeof ENGLISH_COURSE2 !== 'undefined' && ENGLISH_COURSE2) out.push(ENGLISH_COURSE2); } catch (_) {}
+  try { if (typeof ENGLISH_COURSE3 !== 'undefined' && ENGLISH_COURSE3) out.push(ENGLISH_COURSE3); } catch (_) {}
+  try { if (typeof ENGLISH_COURSE4 !== 'undefined' && ENGLISH_COURSE4) out.push(ENGLISH_COURSE4); } catch (_) {}
   return out;
 }
 function activeCourse() {
@@ -104,6 +106,19 @@ function enPlay(path, onDone) {
   });
 }
 
+/* النسخة الواضحة: نفس المسار + حرف c قبل .mp3 — en/sent/en4-l05-s1.mp3 → en/sent/en4-l05-s1c.mp3 */
+function enClearOf(path) { return path ? String(path).replace(/\.mp3$/i, 'c.mp3') : ''; }
+function enPlaySeq(paths, onDone) {
+  const q = (paths || []).filter(Boolean);
+  if (!q.length) { if (onDone) setTimeout(onDone, 60); return; }
+  let i = 0;
+  const step = () => {
+    if (i >= q.length) { if (onDone) onDone(); return; }
+    enPlay(q[i++], () => setTimeout(step, 260));
+  };
+  step();
+}
+
 function renderCourses() {
   const host = document.getElementById('courses-body');
   if (!host) return;
@@ -134,7 +149,7 @@ function renderCourses() {
 
   const head = document.createElement('div');
   head.className = 'course-head';
-  head.innerHTML = '<h2 class="course-title">' + course.title + '</h2><p class="course-sub">' + (course.subtitle || '') +
+  head.innerHTML = '<h2 class="course-title">' + course.title + (course.level ? ' <span class="course-card-lvl">' + course.level + '</span>' : '') + '</h2><p class="course-sub">' + (course.subtitle || '') +
     ' — ' + arNum(done) + ' / ' + arNum(course.lessons.length) + ' دُرُوس</p>';
   host.appendChild(head);
 
@@ -146,6 +161,7 @@ function renderCourses() {
     card.className = 'course-card';
     const st = (prog[l.id] && prog[l.id].stars) || 0;
     card.innerHTML = '<span class="course-card-num">' + arNum(l.order) + '</span>' +
+      (l.level ? '<span class="course-card-lvl">' + l.level + '</span>' : '') +
       '<span class="course-card-main"><span class="course-card-title">' + (l.title_ar || l.id) + '</span>' +
       '<span class="course-card-goal">' + (l.goal_ar || '') + '</span></span>' +
       '<span class="course-card-stars">' + (st ? '⭐'.repeat(Math.min(5, st)) : '') + '</span>';
@@ -166,7 +182,11 @@ function lessonSteps(l) {
   const steps = [];
   (l.key_words || []).forEach(w => steps.push({ kind: 'word', word: w }));
   (l.minimal_pairs || []).forEach(p => steps.push({ kind: 'pair', pair: p }));
-  (l.sentences || []).forEach(s => steps.push({ kind: 'sent', sent: s }));
+  const sents = l.sentences || [];
+  const prof = sents.filter(s => s.kind === 'profile');
+  sents.filter(s => s.kind !== 'profile').forEach(s => steps.push({ kind: 'sent', sent: s }));
+  /* جمل البروفايل (p1…p5) تتقرا بالترتيب وتتعرض كفقرة واحدة */
+  if (prof.length) steps.push({ kind: 'profile', items: prof });
   if (l.question && l.answer) steps.push({ kind: 'qa', q: l.question, a: l.answer });
   return steps;
 }
@@ -198,6 +218,14 @@ function renderLesson() {
   const line = document.createElement('div');
   line.className = 'lesson-line';
   let audioPath = '';
+  let clearPath = '';
+  let seq = [];
+  if (l.phenomenon && step && (step.kind === 'sent' || step.kind === 'profile' || step.kind === 'qa')) {
+    const ph = document.createElement('div');
+    ph.className = 'lesson-phenom';
+    ph.textContent = l.phenomenon;
+    board.appendChild(ph);
+  }
   if (step && step.kind === 'word') {
     pic.textContent = step.word.emoji || String(step.word.word || '?').charAt(0).toUpperCase();
     pic.classList.toggle('is-letter', !step.word.emoji);
@@ -211,10 +239,20 @@ function renderLesson() {
     pic.textContent = '💬';
     line.innerHTML = step.sent.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
     audioPath = enPathOf(step.sent.audio);
+    clearPath = step.sent.audio_clear ? enPathOf(step.sent.audio_clear) : enClearOf(audioPath);
+    seq = [audioPath];
+  } else if (step && step.kind === 'profile') {
+    pic.textContent = '👤';
+    line.innerHTML = step.items.map(it => it.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>')).join(' ');
+    audioPath = enPathOf(step.items[0].audio);
+    clearPath = step.items[0].audio_clear ? enPathOf(step.items[0].audio_clear) : enClearOf(audioPath);
+    seq = step.items.map(it => enPathOf(it.audio));
   } else if (step && step.kind === 'qa') {
     pic.textContent = '❓';
     line.innerHTML = step.q.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
     audioPath = enPathOf(step.q.audio);
+    clearPath = step.q.audio_clear ? enPathOf(step.q.audio_clear) : enClearOf(audioPath);
+    seq = [audioPath];
   }
   board.appendChild(pic);
   board.appendChild(line);
@@ -229,14 +267,18 @@ function renderLesson() {
     b.addEventListener('click', fn);
     return b;
   };
-  const playBtn = mk(SVG_PLAY, 'is-play', 'اسمع', () => { enPlay(audioPath); courseBump(l); });
+  const playBtn = mk(SVG_PLAY + (clearPath ? '<span class="lesson-btn-lbl">واضحة</span>' : ''), 'is-play',
+    clearPath ? 'اسمعها واضحة' : 'اسمع',
+    () => { if (seq.length > 1) enPlaySeq(seq); else enPlay(clearPath || audioPath); courseBump(l); });
+  const natBtn = clearPath ? mk(SVG_PLAY + '<span class="lesson-btn-lbl">طبيعية</span>', 'is-play is-natural',
+    'اسمعها طبيعية', () => { if (seq.length > 1) enPlaySeq(seq); else enPlay(audioPath); courseBump(l); }) : null;
   const repBtn = mk(SVG_MIC, 'is-rep', 'كرر', () => { enPlay(audioPath, () => setTimeout(() => enPlay(audioPath), 2000)); });
   const nextBtn = mk(SVG_NEXT, 'is-next', 'التالي', () => {
     courseState.step = Math.min(courseState.step + 1, steps.length - 1);
     try { AudioEngine.play('pop'); } catch (_) {}
     renderLesson();
   });
-  bar.appendChild(playBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
+  bar.appendChild(playBtn); if (natBtn) bar.appendChild(natBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
   host.appendChild(bar);
 
   const stripHead = document.createElement('div');
@@ -292,7 +334,15 @@ function renderLesson() {
     b.addEventListener('click', () => jump('pair', p2));
     return b;
   }));
-  mkGroup('الْجُمَل', (l.sentences || []).map(sn => {
+  const profChip = (l.sentences || []).filter(sn => sn.kind === 'profile');
+  if (profChip.length) {
+    const pb = document.createElement('button');
+    pb.type = 'button'; pb.className = 'lesson-chip lesson-chip-sent';
+    pb.textContent = 'الفقرة كاملة (' + arNum(profChip.length) + ')';
+    pb.addEventListener('click', () => { const idx = steps.findIndex(st => st.kind === 'profile'); if (idx >= 0) { courseState.step = idx; try { AudioEngine.play('pop'); } catch (_) {} renderLesson(); } });
+    mkGroup('الْفِقْرَة', [pb]);
+  }
+  mkGroup('الْجُمَل', (l.sentences || []).filter(sn => sn.kind !== 'profile').map(sn => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'lesson-chip lesson-chip-sent';
     b.textContent = sn.en;
@@ -302,8 +352,9 @@ function renderLesson() {
   host.appendChild(map);
 
   enAvailable(audioPath).then(ok => {
-    if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); }
+    if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); if (natBtn) natBtn.classList.add('no-audio'); }
   });
+  if (clearPath) enAvailable(clearPath).then(ok => { if (!ok) playBtn.classList.add('no-audio'); });
 }
 
 function courseBump(l) {
