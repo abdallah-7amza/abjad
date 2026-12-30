@@ -28,7 +28,7 @@ function emojiRenders(em) {
   try {
     if (!_emojiCtx) _emojiCtx = document.createElement('canvas').getContext('2d');
     const ctx = _emojiCtx;
-    ctx.font = '32px sans-serif';
+    ctx.font = "32px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
     const w = ctx.measureText(em).width;
     const tofu = ctx.measureText('\uFFFF').width;
     return w > 0 && Math.abs(w - tofu) > 0.6;
