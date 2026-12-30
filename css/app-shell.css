@@ -1131,7 +1131,8 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 
 .bk-pic { display: flex; justify-content: center; margin: .6mm 0 1.2mm; }
 .bk-dots { display: flex; flex-wrap: wrap; gap: 1.2mm; justify-content: center; max-width: 100%; }
-.bk-dot { font-size: 15pt; line-height: 1; }
+.bk-dot { font-size: 15pt; line-height: 1;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif; }
 .bk-dots-more { font-size: 10pt; align-self: center; }
 .bk-frames { display: flex; flex-wrap: wrap; gap: 1.6mm; justify-content: center; }
 .bk-frame { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4mm; border: 1.4px solid #2E221B;
@@ -1160,3 +1161,9 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .course-tab { border: 2px solid #2E221B; border-radius: 999px; padding: 1.4mm 5mm; font-weight: 800;
   background: #FFFDF8; color: #2E221B; font-size: 11pt; }
 .course-tab.is-on { background: #2E7D5B; color: #FFF; border-color: #1F5C42; }
+
+/* كل عنصر بيعرض إيموجي لازم ياخد خط الإيموجي المضمّن */
+.bk-dot, .bk-num-ex-glyph, .lesson-pic, .lesson-chip-emoji, .book-emoji, .course-card-stars {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif;
+}
+.bk-num-ex-glyph { font-variant-numeric: normal; }
