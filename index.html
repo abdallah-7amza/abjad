@@ -19,6 +19,81 @@
 <link rel="stylesheet" href="css/adult-games.css" />
 </head>
 <body class="storybook-bg">
+<script id="abjad-selfheal">
+/* حرس التشغيل: لو الكاش القديم خلّى الشاشة فاضية، ننضّف ونحدّث مرة واحدة */
+(function () {
+  var GUARD = 'abjad_heal_at';
+  var overlay = null;
+  function showOverlay(retry) {
+    try {
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.setAttribute('style', 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#FFF8EC;color:#2E221B;font-family:system-ui,sans-serif;font-size:20px;text-align:center;padding:24px');
+        document.body.appendChild(overlay);
+      }
+      overlay.innerHTML = '<div style="font-size:40px">✨</div>' +
+        '<div>لحظة، بنحدّث التطبيق…</div>' +
+        (retry ? '<button type="button" style="margin-top:10px;font:inherit;font-size:18px;padding:12px 22px;border-radius:16px;border:2px solid #2E221B;background:#F7B538;color:#2E221B">إعادة المحاولة</button>' : '');
+      if (retry) {
+        var b = overlay.querySelector('button');
+        if (b) b.addEventListener('click', function () {
+          try { sessionStorage.removeItem(GUARD); } catch (_) {}
+          hardReload();
+        });
+      }
+    } catch (_) {}
+  }
+  function hardReload() {
+    try { location.reload(); } catch (_) {}
+  }
+  function heal() {
+    try {
+      var last = Number(sessionStorage.getItem(GUARD) || 0);
+      if (Date.now() - last < 120000) { showOverlay(true); return false; }
+      sessionStorage.setItem(GUARD, String(Date.now()));
+    } catch (_) { showOverlay(true); return false; }
+    showOverlay(false);
+    var jobs = [];
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister().catch(function () {}); }));
+        }).catch(function () {}));
+      }
+    } catch (_) {}
+    try {
+      if (window.caches && caches.keys) {
+        jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k).catch(function () {}); }));
+        }).catch(function () {}));
+      }
+    } catch (_) {}
+    Promise.all(jobs).then(function () { setTimeout(hardReload, 250); });
+    setTimeout(hardReload, 1800);
+    return true;
+  }
+  window.__abjadHeal = heal;
+  function broken() {
+    if (window.HoroufUI) {
+      var tiles = document.querySelectorAll('#home-letter-strip .strip-tile');
+      return tiles.length === 0;
+    }
+    return true;
+  }
+  window.addEventListener('error', function (ev) {
+    var t = ev && ev.target;
+    if (t && t.tagName === 'SCRIPT') { heal(); return; }
+    if (!window.HoroufUI) heal();
+  }, true);
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (broken()) heal(); }, 1200);
+  });
+  setTimeout(function () {
+    if (document.readyState === 'complete' && broken()) heal();
+  }, 9000);
+})();
+</script>
+
 <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
 <!-- شريط التطبيق العلوي -->

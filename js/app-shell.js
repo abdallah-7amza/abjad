@@ -186,8 +186,24 @@
 
   /* ---------- عمل أوفلاين (Service Worker) ---------- */
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const hadController = !!navigator.serviceWorker.controller;
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(r => { try { r.update(); } catch (_) {} })
+        .catch(() => {});
+      /* نسخة جديدة مسكت التطبيق؟ نعمل ريفريش مرة واحدة عشان الكود الجديد يشتغل */
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) return;
+        try {
+          if (sessionStorage.getItem('abjad_sw_reloaded') === '1') return;
+          sessionStorage.setItem('abjad_sw_reloaded', '1');
+        } catch (_) {}
+        location.reload();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        try { navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); } catch (_) {}
+      });
     });
   }
 
