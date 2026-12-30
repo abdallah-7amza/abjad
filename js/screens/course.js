@@ -56,6 +56,7 @@ function courseList() {
   try { if (typeof ENGLISH_COURSE4 !== 'undefined' && ENGLISH_COURSE4) out.push(ENGLISH_COURSE4); } catch (_) {}
   try { if (typeof ENGLISH_COURSE5 !== 'undefined' && ENGLISH_COURSE5) out.push(ENGLISH_COURSE5); } catch (_) {}
   try { if (typeof ENGLISH_COURSE6 !== 'undefined' && ENGLISH_COURSE6) out.push(ENGLISH_COURSE6); } catch (_) {}
+  try { if (typeof ENGLISH_COURSE7 !== 'undefined' && ENGLISH_COURSE7) out.push(ENGLISH_COURSE7); } catch (_) {}
   return out;
 }
 function activeCourse() {
@@ -158,6 +159,12 @@ function renderCourses() {
   head.innerHTML = '<h2 class="course-title">' + course.title + (course.level ? ' <span class="course-card-lvl">' + course.level + '</span>' : '') + '</h2><p class="course-sub">' + (course.subtitle || '') +
     ' — ' + arNum(done) + ' / ' + arNum(course.lessons.length) + ' دُرُوس</p>';
   host.appendChild(head);
+  if (course.attribution) {
+    const at = document.createElement('p');
+    at.className = 'course-attr';
+    at.textContent = course.attribution;
+    host.appendChild(at);
+  }
 
   const list = document.createElement('div');
   list.className = 'course-list';
@@ -207,7 +214,9 @@ function lessonSteps(l) {
   sents.filter(s => s.kind !== 'profile').forEach(s => steps.push({ kind: 'sent', sent: s }));
   /* جمل البروفايل (p1…p5) تتقرا بالترتيب وتتعرض كفقرة واحدة */
   if (prof.length) steps.push({ kind: 'profile', items: prof });
-  if (l.question && l.answer) steps.push({ kind: 'qa', q: l.question, a: l.answer });
+  /* سؤال بصورتين: question.choices — كل اختيار بيشغّل تسجيل الكلمة بتاعه */
+  if (l.question && (l.question.choices || []).length) steps.push({ kind: 'choice', q: l.question });
+  else if (l.question && l.answer) steps.push({ kind: 'qa', q: l.question, a: l.answer });
   return steps;
 }
 
@@ -279,6 +288,9 @@ function renderLesson() {
     line.innerHTML = '<span class="lesson-target">' + step.sit.word + '</span>';
     audioPath = enPathOf(step.sit.audio);
     sitHTML = '<div class="lesson-ex">' + (step.sit.example_en || '') + '</div><div class="lesson-sit">' + (step.sit.situation_ar || '') + '</div>';
+  } else if (step && step.kind === 'choice') {
+    pic.textContent = '\uD83D\uDC42';
+    line.innerHTML = '<span class="lesson-target">' + (step.q.ar || step.q.en || '') + '</span>';
   } else if (step && step.kind === 'qa') {
     pic.textContent = '❓';
     line.innerHTML = step.q.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
@@ -302,6 +314,31 @@ function renderLesson() {
     host.appendChild(sc);
   }
   host.appendChild(board);
+
+  if (step && step.kind === 'choice') {
+    const box = document.createElement('div');
+    box.className = 'lesson-choices';
+    (step.q.choices || []).forEach(ch => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lesson-choice';
+      const em = document.createElement('span');
+      em.className = 'lesson-choice-emoji';
+      em.textContent = ch.emoji || '';
+      const wd = document.createElement('span');
+      wd.className = 'lesson-choice-word';
+      wd.textContent = ch.word || '';
+      b.appendChild(em); b.appendChild(wd);
+      b.addEventListener('click', () => {
+        enPlay(enPathOf(ch.audio));
+        courseBump(l);
+        b.classList.remove('is-wrong');
+        b.classList.add(ch.correct ? 'is-right' : 'is-wrong');
+      });
+      box.appendChild(b);
+    });
+    host.appendChild(box);
+  }
 
   const bar = document.createElement('div');
   bar.className = 'lesson-buttons';
@@ -329,6 +366,8 @@ function renderLesson() {
   bar.appendChild(playBtn); bar.appendChild(repBtn); bar.appendChild(nextBtn);
   host.appendChild(bar);
 
+  const noStrip = !!(activeCourse() && activeCourse().hideSoundStrip);
+  if (noStrip) { try { if (typeof latinizeNumbers === 'function') latinizeNumbers(host); } catch (_) {} return; }
   const stripHead = document.createElement('div');
   stripHead.className = 'lesson-strip-head';
   stripHead.innerHTML = '<span>الْأَصْوَات ٤٤</span><span class="lesson-count">التَّدْرِيبَات ' + drillCountHTML(courseState.drills) + '</span>';
