@@ -1145,3 +1145,8 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .bk-key-n { color: #8A7458; font-size: 9.5pt; min-width: 7mm; }
 .bk-key-a { font-weight: 700; text-align: left; }
 .bk-key-topic { page-break-inside: avoid; break-inside: avoid; }
+
+.course-tabs { display: flex; gap: 2mm; justify-content: center; margin: 0 0 3mm; flex-wrap: wrap; }
+.course-tab { border: 2px solid #2E221B; border-radius: 999px; padding: 1.4mm 5mm; font-weight: 800;
+  background: #FFFDF8; color: #2E221B; font-size: 11pt; }
+.course-tab.is-on { background: #2E7D5B; color: #FFF; border-color: #1F5C42; }

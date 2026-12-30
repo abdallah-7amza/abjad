@@ -21,7 +21,7 @@ const SVG_MIC = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" str
 const SVG_NEXT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>';
 
 const PH_ALIAS = { j: 'dj', dh: 'th-dh' };
-const courseState = { lessonId: null, step: 0, drills: 0 };
+const courseState = { lessonId: null, step: 0, drills: 0, courseId: null };
 const enCache = new Map();
 let enAudioEl = null;
 
@@ -29,18 +29,39 @@ function courseProgress() {
   try { return JSON.parse(localStorage.getItem('maghamra_course_progress') || '{}'); } catch (_) { return {}; }
 }
 function courseSaveProgress(p) { try { localStorage.setItem('maghamra_course_progress', JSON.stringify(p)); } catch (_) {} }
-function courseLessons() {
-  try { return (typeof ENGLISH_COURSE !== 'undefined' && ENGLISH_COURSE && ENGLISH_COURSE.lessons) || []; } catch (_) { return []; }
+function courseList() {
+  const out = [];
+  try { if (typeof ENGLISH_COURSE !== 'undefined' && ENGLISH_COURSE) out.push(ENGLISH_COURSE); } catch (_) {}
+  try { if (typeof ENGLISH_COURSE2 !== 'undefined' && ENGLISH_COURSE2) out.push(ENGLISH_COURSE2); } catch (_) {}
+  return out;
 }
-function courseLesson(id) { return courseLessons().find(l => l.id === id) || null; }
+function activeCourse() {
+  const list = courseList();
+  if (!list.length) return null;
+  const want = courseState.courseId || (list[0] && list[0].id);
+  return list.find(c => c.id === want) || list[0];
+}
+function courseLessons() {
+  const c = activeCourse();
+  return (c && c.lessons) || [];
+}
+function courseLesson(id) {
+  for (const c of courseList()) {
+    const l = (c.lessons || []).find(x => x.id === id);
+    if (l) return l;
+  }
+  return null;
+}
 
 function enPathOf(key) {
   if (!key) return '';
-  if (key.indexOf('/') !== -1) return key;
-  if (key.indexOf('ph.') === 0) return 'en/phoneme/' + key.slice(3) + '.mp3';
-  if (key.indexOf('w.') === 0) return 'en/word/' + key.slice(2) + '.mp3';
-  if (key.indexOf('s.') === 0) return 'en/sent/' + key.slice(2) + '.mp3';
-  return 'en/' + key + '.mp3';
+  /* قاعدة الصوت: الأبوستروف بيتشال من اسم الملف — can't → cant.mp3 */
+  if (key.indexOf('/') !== -1) return key.replace(/['\u2019]/g, '');
+  const clean = key.replace(/['\u2019]/g, '');
+  if (key.indexOf('ph.') === 0) return 'en/phoneme/' + clean.slice(3) + '.mp3';
+  if (key.indexOf('w.') === 0) return 'en/word/' + clean.slice(2) + '.mp3';
+  if (key.indexOf('s.') === 0) return 'en/sent/' + clean.slice(2) + '.mp3';
+  return 'en/' + clean + '.mp3';
 }
 function enAvailable(path) {
   if (!path) return Promise.resolve(false);
@@ -69,9 +90,28 @@ function renderCourses() {
   const host = document.getElementById('courses-body');
   if (!host) return;
   host.innerHTML = '';
-  const course = (typeof ENGLISH_COURSE !== 'undefined') ? ENGLISH_COURSE : null;
+  const course = activeCourse();
   if (!course) return;
   const prog = courseProgress();
+  const all = courseList();
+  if (all.length > 1) {
+    const tabs = document.createElement('div');
+    tabs.className = 'course-tabs';
+    all.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'course-tab' + (c.id === course.id ? ' is-on' : '');
+      b.textContent = c.title;
+      b.addEventListener('click', () => {
+        if (c.id === course.id) return;
+        courseState.courseId = c.id;
+        try { AudioEngine.play('pop'); } catch (_) {}
+        renderCourses();
+      });
+      tabs.appendChild(b);
+    });
+    host.appendChild(tabs);
+  }
   const done = Object.keys(prog).filter(k => prog[k] && prog[k].stars > 0).length;
 
   const head = document.createElement('div');
