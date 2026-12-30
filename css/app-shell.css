@@ -1244,3 +1244,27 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif;
 }
 .bk-num-ex-glyph { font-variant-numeric: normal; }
+
+/* بلوك ختامي لآخر صفحة في كل موضوع */
+.book-end-title { margin: 6mm 0 2mm; font-size: 15px; font-weight: 800; color: #7A4A16; text-align: center; }
+.book-write-lines { display: flex; flex-direction: column; gap: 7mm; margin: 3mm 0 2mm; }
+.book-write-line { border-bottom: 1.5px dashed #C9B393; height: 6mm; }
+.book-end-note { font-size: 12px; font-weight: 700; color: #6B5A4C; text-align: center; }
+@media print {
+  .book-end-title { font-size: 12pt !important; margin: 5mm 0 2mm !important; }
+  .book-write-lines { gap: 9mm !important; }
+  .book-write-line { border-bottom: 1px dashed #999 !important; height: 7mm !important; }
+  .book-end-note { font-size: 9pt !important; }
+}
+
+/* بلوك ختامي لآخر صفحة في كل موضوع */
+.book-end-title { margin: 6mm 0 2mm; font-size: 15px; font-weight: 800; color: #7A4A16; text-align: center; }
+.book-write-lines { display: flex; flex-direction: column; gap: 7mm; margin: 3mm 0 2mm; }
+.book-write-line { border-bottom: 1.5px dashed #C9B393; height: 6mm; }
+.book-end-note { font-size: 12px; font-weight: 700; color: #6B5A4C; text-align: center; }
+@media print {
+  .book-end-title { font-size: 12pt !important; margin: 5mm 0 2mm !important; }
+  .book-write-lines { gap: 9mm !important; }
+  .book-write-line { border-bottom: 1px dashed #999 !important; height: 7mm !important; }
+  .book-end-note { font-size: 9pt !important; }
+}

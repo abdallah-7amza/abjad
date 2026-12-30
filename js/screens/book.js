@@ -591,7 +591,7 @@ function pagesFromContent() {
     pages.forEach((pg, pi) => {
       const isFirst = pi === 0;
       const headSec = pg.blocks[0].sec;
-      const sub = isFirst ? (t.goal || '') : (headSec.title + (headSec.gi === 0 && headSec.intro ? ' — ' + headSec.intro : ''));
+      const sub = isFirst ? (t.goal || '') : '';
       addPage('t' + t.id, 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title, sub, body => {
         if (isFirst) {
           const list = bookEl('div', 'book-topic-sections');
@@ -599,6 +599,20 @@ function pagesFromContent() {
           body.appendChild(list);
         }
         const headTitle = 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title;
+        if (pi === pages.length - 1) {
+          body.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
+          const lines = bookEl('div', 'book-write-lines');
+          for (let li = 0; li < 4; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+          body.appendChild(lines);
+          body.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
+        }
+        if (pi === pages.length - 1) {
+          body.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
+          const lines = bookEl('div', 'book-write-lines');
+          for (let li = 0; li < 4; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+          body.appendChild(lines);
+          body.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
+        }
         let lastTitle = '';
         pg.blocks.forEach(bl => {
           const ttl = String(bl.sec.title || '');
