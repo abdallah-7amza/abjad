@@ -83,6 +83,8 @@
 
 html, body { height: 100%; }
 body {
+  /* خط الإيموجي المضمّن كاحتياطي عام: أي إيموجي في أي مكان يرسم من الريبو */
+  font-family: 'Baloo Bhaijaan 2', 'EmojiFallback', system-ui, sans-serif;
   padding-top: calc(var(--ab-h) + env(safe-area-inset-top, 0px));
   padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
   overscroll-behavior-y: contain;
