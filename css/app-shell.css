@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'EmojiFallback';
-  src: url('https://cdn.jsdelivr.net/npm/@fontsource/noto-color-emoji@5.0.0/files/noto-color-emoji-emoji-400-normal.woff2') format('woff2');
+  src: url('../assets/fonts/emoji-fallback.ttf') format('truetype');
   font-display: swap;
 }
 /* ============================================================

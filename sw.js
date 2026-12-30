@@ -1,7 +1,7 @@
 /* ============================================================
    Service Worker — يجعل اللعبة تعمل وتُثبَّت بدون إنترنت
    ============================================================ */
-const CACHE = 'maghamra-v80';
+const CACHE = 'maghamra-v81';
 const ASSETS = [
   "./assets/art/obj-apple.webp",
   "./assets/art/obj-ball.webp",
@@ -17,6 +17,7 @@ const ASSETS = [
   "./assets/art/obj-orange.webp",
   "./assets/art/obj-star.webp",
   "./assets/fonts/baloo-arabic.woff2",
+  "./assets/fonts/emoji-fallback.ttf",
   "./assets/fonts/baloo-latin.woff2",
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/icon-192.png",
