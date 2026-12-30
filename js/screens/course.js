@@ -170,6 +170,7 @@ function renderCourses() {
     list.appendChild(card);
   });
   host.appendChild(list);
+  try { if (typeof latinizeNumbers === 'function') latinizeNumbers(host); } catch (_) {}
 }
 
 function openLesson(id) {
@@ -395,6 +396,7 @@ function renderLesson() {
     if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); }
   });
   /* النسخة الواضحة: لو الملف موجود نضيف الزر التاني ونحوّل الأول لـ«واضحة» */
+  try { if (typeof latinizeNumbers === 'function') latinizeNumbers(host); } catch (_) {}
   if (clearPath) enAvailable(clearPath).then(ok => {
     if (!ok || !playBtn.parentNode) return;
     useClear = true;
