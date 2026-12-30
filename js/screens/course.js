@@ -179,6 +179,12 @@ function openLesson(id) {
   showScreen('lesson');
 }
 
+/* عدّاد التدريبات: الحالي ثم الكلي، باتجاه LTR معزول عشان الأرقام متتقلبش */
+function drillCountHTML(done) {
+  const cur = Math.min(3, done || 0);
+  return '<bdi class="lesson-count-num" dir="ltr">' + cur + ' / 3</bdi>' + (cur >= 3 ? ' <span class="lesson-count-ok">✓</span>' : '');
+}
+
 function lessonSteps(l) {
   const steps = [];
   /* حقل situations: مثال إنجليزي + سطر عربي بيقول مين بيقولها ولمين وفين */
@@ -243,7 +249,11 @@ function renderLesson() {
     if (step.sit) sitHTML = '<div class="lesson-ex">' + (step.sit.example_en || '') + '</div><div class="lesson-sit">' + (step.sit.situation_ar || '') + '</div>';
   } else if (step && step.kind === 'pair') {
     pic.textContent = '👂';
-    line.innerHTML = '<span class="lesson-target">' + step.pair.a + '</span> · <span class="lesson-target">' + step.pair.b + '</span>';
+    line.innerHTML = '<span class="lesson-pair-cell"><span class="lesson-target">' + step.pair.a + '</span>' +
+      (step.pair.a_ar ? '<span class="lesson-pair-ar">' + step.pair.a_ar + '</span>' : '') + '</span>' +
+      '<span class="lesson-pair-sep">·</span>' +
+      '<span class="lesson-pair-cell"><span class="lesson-target">' + step.pair.b + '</span>' +
+      (step.pair.b_ar ? '<span class="lesson-pair-ar">' + step.pair.b_ar + '</span>' : '') + '</span>';
     audioPath = enPathOf(step.pair.audio_a);
   } else if (step && step.kind === 'sent') {
     pic.textContent = '💬';
@@ -302,7 +312,7 @@ function renderLesson() {
 
   const stripHead = document.createElement('div');
   stripHead.className = 'lesson-strip-head';
-  stripHead.innerHTML = '<span>الْأَصْوَات ٤٤</span><span class="lesson-count">التَّدْرِيبَات ' + arNum(Math.min(3, courseState.drills)) + ' / ' + arNum(3) + (courseState.drills >= 3 ? ' ✓' : '') + '</span>';
+  stripHead.innerHTML = '<span>الْأَصْوَات ٤٤</span><span class="lesson-count">التَّدْرِيبَات ' + drillCountHTML(courseState.drills) + '</span>';
   host.appendChild(stripHead);
   const strip = document.createElement('div');
   strip.className = 'lesson-strip';
@@ -349,7 +359,8 @@ function renderLesson() {
   mkGroup('أَزْوَاجٌ مُتَقَارِبَة', (l.minimal_pairs || []).map(p2 => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'lesson-chip';
-    b.textContent = p2.a + ' · ' + p2.b;
+    b.innerHTML = p2.a + (p2.a_ar ? ' <span class="lesson-pair-ar-in">' + p2.a_ar + '</span>' : '') +
+      ' · ' + p2.b + (p2.b_ar ? ' <span class="lesson-pair-ar-in">' + p2.b_ar + '</span>' : '');
     b.addEventListener('click', () => jump('pair', p2));
     return b;
   }));
@@ -408,7 +419,7 @@ function courseBump(l) {
   p[l.id] = rec;
   courseSaveProgress(p);
   document.querySelectorAll('.lesson-count').forEach(c => {
-    c.textContent = 'التَّدْرِيبَات ' + arNum(Math.min(3, rec.drills)) + ' / ' + arNum(3) + (rec.drills >= 3 ? ' ✓' : '');
+    c.innerHTML = 'التَّدْرِيبَات ' + drillCountHTML(rec.drills);
   });
 }
 
