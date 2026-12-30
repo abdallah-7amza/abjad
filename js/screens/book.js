@@ -571,24 +571,21 @@ function bookContentItem(it) {
 function pagesFromContent() {
   const C = (typeof BOOK_CONTENT !== 'undefined' && BOOK_CONTENT && BOOK_CONTENT.topics) ? BOOK_CONTENT.topics : null;
   if (!C || !C.length) return false;
-  /* وزن كل نوع عشان الصفحة تتملي من غير ما تتعدى */
-  const W = { word: 1, syllable: 1, dictation: 1.1, letter: 1.5, letter_name: 1.5, letter_form: 1.3, task: 1.4, phrase: 2.4, sentence: 2.6, text: 6 };
-  const BUDGET = 26;
+  /* سعة الصفحة لكل نوع (عدد العناصر اللي بتتسع فعلاً) — والوزن = العناصر ÷ السعة */
+  const CAP = { word: 40, syllable: 48, dictation: 32, letter: 28, letter_name: 28, letter_form: 30, task: 32, phrase: 12, sentence: 10, text: 3 };
   C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
     const blocks = [];
     t.sections.forEach(sec => {
       const items = sec.items || [];
       if (!items.length) return;
-      const w = W[items[0].type] || 1;
-      const per = Math.max(1, Math.floor(BUDGET / w));
-      chunk(items, per).forEach((group, gi) => blocks.push({ sec, gi, items: group, w }));
+      const cap = CAP[items[0].type] || 30;
+      chunk(items, cap).forEach((group, gi) => blocks.push({ sec, gi, items: group, weight: group.length / cap }));
     });
     const pages = [];
     let cur = { weight: 0, blocks: [] };
     blocks.forEach(b2 => {
-      const bw = b2.w * b2.items.length;
-      if (cur.blocks.length && cur.weight + bw > BUDGET * 1.05) { pages.push(cur); cur = { weight: 0, blocks: [] }; }
-      cur.blocks.push(b2); cur.weight += bw;
+      if (cur.blocks.length && cur.weight + b2.weight > 1.02) { pages.push(cur); cur = { weight: 0, blocks: [] }; }
+      cur.blocks.push(b2); cur.weight += b2.weight;
     });
     if (cur.blocks.length) pages.push(cur);
     pages.forEach((pg, pi) => {
