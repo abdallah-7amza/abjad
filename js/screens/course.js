@@ -199,8 +199,8 @@ function renderLesson() {
   line.className = 'lesson-line';
   let audioPath = '';
   if (step && step.kind === 'word') {
-    pic.textContent = lessonPicContent(step.word.emoji, step.word.word);
-    pic.classList.toggle('is-letter', !emojiRenders(step.word.emoji || ''));
+    pic.textContent = step.word.emoji || String(step.word.word || '?').charAt(0).toUpperCase();
+    pic.classList.toggle('is-letter', !step.word.emoji);
     line.innerHTML = '<span class="lesson-target">' + step.word.word + '</span>';
     audioPath = enPathOf(step.word.audio);
   } else if (step && step.kind === 'pair') {
@@ -281,7 +281,7 @@ function renderLesson() {
   mkGroup('الْكَلِمَات', (l.key_words || []).map(w => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'lesson-chip';
-    b.innerHTML = '<span class="lesson-chip-emoji">' + (w.emoji && emojiRenders(w.emoji) ? w.emoji : '') + '</span><span>' + w.word + '</span>';
+    b.innerHTML = '<span class="lesson-chip-emoji">' + (w.emoji || '') + '</span><span>' + w.word + '</span>';
     b.addEventListener('click', () => jump('word', w));
     return b;
   }));
