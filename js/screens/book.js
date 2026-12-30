@@ -741,7 +741,7 @@ function pagesNumbers() {
           group.forEach(it => wrap.appendChild(numExercise(it)));
           body.appendChild(wrap);
           /* آخر صفحة في الموضوع: مساحة كتابة بس لو فيها مكان فاضي */
-          if (gi === numGroups.length - 1 && group.length <= 9) {
+          if (gi === numGroups.length - 1 && group.length <= 10) {
             const end = bookEl('div', 'book-end-wrap');
             end.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
             end.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا تَدْرِيبًا مِنْ عِنْدِك.'));
