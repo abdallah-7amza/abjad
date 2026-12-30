@@ -264,7 +264,10 @@
       const f = SLICE_BANKS[name];
       if (!f) return null;
       const parts = f();
-      return Array.isArray(parts) && parts.length ? parts : null;
+      if (!parts) return null;
+      /* بنك الحروف بيجي ككائن {"0": "...", "1": "..."} والباقي مصفوفة */
+      const n = Array.isArray(parts) ? parts.length : Object.keys(parts).length;
+      return n ? parts : null;
     }
     function sliceHas(sprite, part) {
       const parts = sliceBankParts(sprite);
