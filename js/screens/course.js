@@ -54,6 +54,7 @@ function courseList() {
   try { if (typeof ENGLISH_COURSE3 !== 'undefined' && ENGLISH_COURSE3) out.push(ENGLISH_COURSE3); } catch (_) {}
   try { if (typeof ENGLISH_COURSE4 !== 'undefined' && ENGLISH_COURSE4) out.push(ENGLISH_COURSE4); } catch (_) {}
   try { if (typeof ENGLISH_COURSE5 !== 'undefined' && ENGLISH_COURSE5) out.push(ENGLISH_COURSE5); } catch (_) {}
+  try { if (typeof ENGLISH_COURSE6 !== 'undefined' && ENGLISH_COURSE6) out.push(ENGLISH_COURSE6); } catch (_) {}
   return out;
 }
 function activeCourse() {
@@ -212,6 +213,7 @@ function renderLesson() {
   const l = courseLesson(courseState.lessonId);
   host.innerHTML = '';
   if (!l) return;
+  recReset();
   const steps = lessonSteps(l);
   const step = steps[Math.min(courseState.step, steps.length - 1)] || null;
 
@@ -283,6 +285,18 @@ function renderLesson() {
   board.appendChild(pic);
   board.appendChild(line);
   if (sitHTML) { const sw = document.createElement('div'); sw.className = 'lesson-sit-wrap'; sw.innerHTML = sitHTML; board.appendChild(sw); }
+  /* سطر المشهد: مين وفين وبيعمل إيه — فوق العناصر */
+  if (l.scene) {
+    const sc = document.createElement('div');
+    sc.className = 'lesson-scene';
+    const ico = document.createElement('span');
+    ico.className = 'lesson-scene-ico';
+    ico.textContent = '\uD83C\uDFAC';
+    const txt = document.createElement('span');
+    txt.textContent = l.scene;
+    sc.appendChild(ico); sc.appendChild(txt);
+    host.appendChild(sc);
+  }
   host.appendChild(board);
 
   const bar = document.createElement('div');
@@ -391,6 +405,7 @@ function renderLesson() {
     return b;
   }));
   host.appendChild(map);
+  if (l.task_ar) host.appendChild(taskBlock(l));
 
   enAvailable(audioPath).then(ok => {
     if (!ok) { playBtn.classList.add('no-audio'); repBtn.classList.add('no-audio'); }
@@ -410,6 +425,161 @@ function renderLesson() {
     natBtn.addEventListener('click', () => { if (seq.length > 1) enPlaySeq(seq); else enPlay(audioPath); courseBump(l); });
     playBtn.parentNode.insertBefore(natBtn, playBtn.nextSibling);
   });
+}
+
+/* ============================================================
+   تسجيل صوت الطالب — محلي بالكامل.
+   مفيش رفع لأي سيرفر: الـBlob بيتخزن في الذاكرة بس،
+   والرابط بيتشال أول ما الطالب يمسح أو يغيّر الدرس.
+   ============================================================ */
+const recState = { state: 'idle', mr: null, stream: null, chunks: [], url: null, timer: null, secs: 0 };
+
+function recSupported() {
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+}
+
+function recReset() {
+  if (recState.timer) { clearInterval(recState.timer); recState.timer = null; }
+  if (recState.mr) { try { if (recState.mr.state !== 'inactive') recState.mr.stop(); } catch (_) {} recState.mr = null; }
+  if (recState.stream) { try { recState.stream.getTracks().forEach(t => t.stop()); } catch (_) {} recState.stream = null; }
+  if (recState.url) { try { URL.revokeObjectURL(recState.url); } catch (_) {} recState.url = null; }
+  recState.chunks = []; recState.secs = 0; recState.state = 'idle';
+}
+
+function recMime() {
+  const cands = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  for (let i = 0; i < cands.length; i++) {
+    try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (_) {}
+  }
+  return '';
+}
+
+/* بلوك «المخرج» آخر الدرس + أزرار التسجيل */
+function taskBlock(l) {
+  const box = document.createElement('div');
+  box.className = 'lesson-task';
+  const h = document.createElement('div');
+  h.className = 'lesson-task-h';
+  h.textContent = '\uD83C\uDFAF الْمَخْرَج';
+  const t = document.createElement('p');
+  t.className = 'lesson-task-t';
+  t.textContent = l.task_ar || '';
+  box.appendChild(h); box.appendChild(t);
+
+  const row = document.createElement('div');
+  row.className = 'lesson-rec';
+
+  const mic = document.createElement('button');
+  mic.type = 'button'; mic.className = 'rec-btn rec-mic';
+  const micLbl = document.createElement('span');
+  micLbl.className = 'rec-lbl'; micLbl.textContent = 'سجّل';
+  mic.innerHTML = SVG_MIC;
+  mic.appendChild(micLbl);
+
+  const clock = document.createElement('span');
+  clock.className = 'rec-clock'; clock.setAttribute('dir', 'ltr');
+
+  const play = document.createElement('button');
+  play.type = 'button'; play.className = 'rec-btn rec-play';
+  play.innerHTML = SVG_PLAY;
+  const playLbl = document.createElement('span');
+  playLbl.className = 'rec-lbl'; playLbl.textContent = 'اسمع نفسك';
+  play.appendChild(playLbl);
+
+  const del = document.createElement('button');
+  del.type = 'button'; del.className = 'rec-btn rec-del';
+  const delLbl = document.createElement('span');
+  delLbl.className = 'rec-lbl'; delLbl.textContent = 'امسح';
+  del.appendChild(delLbl);
+
+  const note = document.createElement('p');
+  note.className = 'rec-note';
+
+  const supported = recSupported();
+  const baseNote = 'التسجيل على جهازك بس — مش بيترفع لأي مكان.';
+  if (supported) note.textContent = baseNote;
+  else { note.textContent = 'المتصفح ده مش بيسجل صوت. جرّب Chrome أو Safari.'; mic.disabled = true; mic.classList.add('is-off'); }
+
+  function paint() {
+    if (recState.state === 'recording') {
+      mic.classList.add('is-rec'); micLbl.textContent = 'وقّف';
+      clock.hidden = false; clock.textContent = recState.secs + ' ث';
+      play.hidden = true; del.hidden = true;
+    } else if (recState.state === 'ready') {
+      mic.classList.remove('is-rec'); micLbl.textContent = 'سجّل تاني';
+      clock.hidden = true;
+      play.hidden = false; del.hidden = false;
+    } else {
+      mic.classList.remove('is-rec'); micLbl.textContent = 'سجّل';
+      clock.hidden = true;
+      play.hidden = true; del.hidden = true;
+    }
+  }
+
+  function stopRec() {
+    if (recState.timer) { clearInterval(recState.timer); recState.timer = null; }
+    if (recState.mr && recState.mr.state !== 'inactive') {
+      try { recState.mr.stop(); } catch (_) { recState.state = 'idle'; paint(); }
+    }
+  }
+
+  mic.addEventListener('click', () => {
+    try { AudioEngine.play('pop'); } catch (_) {}
+    if (!supported) return;
+    if (recState.state === 'recording') { stopRec(); return; }
+    recReset();
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+      .then(stream => {
+        recState.stream = stream;
+        const mime = recMime();
+        let mr;
+        try {
+          mr = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 64000 }) : new MediaRecorder(stream);
+        } catch (e) {
+          mr = new MediaRecorder(stream);
+        }
+        recState.mr = mr; recState.chunks = [];
+        mr.ondataavailable = e => { if (e.data && e.data.size) recState.chunks.push(e.data); };
+        mr.onstop = () => {
+          const type = (recState.chunks[0] && recState.chunks[0].type) || 'audio/webm';
+          const blob = new Blob(recState.chunks, { type: type });
+          if (recState.url) { try { URL.revokeObjectURL(recState.url); } catch (_) {} }
+          recState.url = blob.size ? URL.createObjectURL(blob) : null;
+          if (recState.stream) { try { recState.stream.getTracks().forEach(tk => tk.stop()); } catch (_) {} recState.stream = null; }
+          recState.state = recState.url ? 'ready' : 'idle';
+          if (box.isConnected) paint();
+        };
+        mr.start();
+        recState.state = 'recording'; recState.secs = 0;
+        recState.timer = setInterval(() => {
+          recState.secs += 1;
+          if (box.isConnected) clock.textContent = recState.secs + ' ث';
+        }, 1000);
+        paint();
+      })
+      .catch(err => {
+        recState.state = 'idle'; paint();
+        note.textContent = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError'))
+          ? 'المتصفح رافض المايك. افتح إعدادات الموقع في المتصفح واسمح بالميكروفون.'
+          : 'مش عارف أفتح المايك. اتأكد إن الجهاز فيه مايك وإن المتصفح سامح.';
+      });
+  });
+
+  play.addEventListener('click', () => {
+    if (!recState.url) return;
+    try { new Audio(recState.url).play().catch(() => {}); } catch (_) {}
+  });
+
+  del.addEventListener('click', () => {
+    recReset();
+    note.textContent = supported ? baseNote : note.textContent;
+    paint();
+  });
+
+  row.appendChild(mic); row.appendChild(clock); row.appendChild(play); row.appendChild(del);
+  box.appendChild(row); box.appendChild(note);
+  paint();
+  return box;
 }
 
 function courseBump(l) {

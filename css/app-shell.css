@@ -1276,3 +1276,25 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
   .book-write-line { border-bottom: 1px dashed #999 !important; height: 7mm !important; }
   .book-end-note { font-size: 9pt !important; }
 }
+
+/* ---------- الكورس ٦: سطر المشهد + بلوك المخرج + تسجيل الطالب ---------- */
+.lesson-scene { display: flex; align-items: flex-start; gap: 8px; direction: rtl;
+  background: #EFF6FF; border: 2.5px solid #BFD7EE; border-radius: 14px; padding: 9px 12px;
+  font-size: 14px; font-weight: 800; color: #23445E; line-height: 1.6; }
+.lesson-scene-ico { flex: 0 0 auto; font-size: 16px; line-height: 1.5;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'EmojiFallback', sans-serif; }
+.lesson-task { background: #FFF6E6; border: 3px dashed #E0B36A; border-radius: 16px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 8px; }
+.lesson-task-h { font-size: 14px; font-weight: 800; color: #8A4B12; }
+.lesson-task-t { font-size: 15px; font-weight: 800; color: #2E221B; line-height: 1.7; margin: 0; }
+.lesson-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rec-btn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; font-weight: 800;
+  color: #2E221B; background: #FFF; border: 2.5px solid #2E221B; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(46,34,27,.25); }
+.rec-btn svg { width: 22px; height: 22px; display: block; }
+.rec-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(46,34,27,.25); }
+.rec-btn.is-rec { background: #D64545; border-color: #8E2A2A; color: #FFF; animation: recPulse 1s ease-in-out infinite; }
+.rec-btn.is-off { opacity: .5; cursor: not-allowed; }
+.rec-clock { font-size: 14px; font-weight: 800; color: #B4611F; font-variant-numeric: tabular-nums; }
+.rec-note { font-size: 12px; font-weight: 700; color: #6B5A4C; margin: 0; }
+@keyframes recPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }

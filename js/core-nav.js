@@ -23,6 +23,7 @@
     if (typeof cancelTraceAutoAdvance === 'function') cancelTraceAutoAdvance();
     if (typeof l2SentSource !== 'undefined' && l2SentSource) { try { l2SentSource.stop(); } catch (_) {} l2SentSource = null; }
     AudioEngine.cancelSequence();
+    try { if (typeof recReset === 'function') recReset(); } catch (_) {}
     currentScreen = name;
     for (const s of SCREENS) {
       const el = document.getElementById(`screen-${s}`);
