@@ -290,7 +290,7 @@ function renderLesson() {
     sitHTML = '<div class="lesson-ex">' + (step.sit.example_en || '') + '</div><div class="lesson-sit">' + (step.sit.situation_ar || '') + '</div>';
   } else if (step && step.kind === 'choice') {
     pic.textContent = '\uD83D\uDC42';
-    line.innerHTML = '<span class="lesson-target">' + (step.q.ar || step.q.en || '') + '</span>';
+    line.innerHTML = '<span class="lesson-target">' + bidiText(step.q.ar || step.q.en || '') + '</span>';
   } else if (step && step.kind === 'qa') {
     pic.textContent = '❓';
     line.innerHTML = step.q.en.replace(/[A-Za-z']+/g, m => '<span class="lesson-word">' + m + '</span>');
@@ -367,7 +367,7 @@ function renderLesson() {
   host.appendChild(bar);
 
   const noStrip = !!(activeCourse() && activeCourse().hideSoundStrip);
-  if (noStrip) { try { if (typeof latinizeNumbers === 'function') latinizeNumbers(host); } catch (_) {} return; }
+  if (!noStrip) {
   const stripHead = document.createElement('div');
   stripHead.className = 'lesson-strip-head';
   stripHead.innerHTML = '<span>الْأَصْوَات ٤٤</span><span class="lesson-count">التَّدْرِيبَات ' + drillCountHTML(courseState.drills) + '</span>';
@@ -387,6 +387,7 @@ function renderLesson() {
     strip.appendChild(b);
   });
   host.appendChild(strip);
+  }
 
 
   /* خريطة الدرس: كل عناصره تحت، والضغط على عنصر ينقلك له */
