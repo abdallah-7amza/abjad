@@ -1054,7 +1054,7 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .ph-chip { font-size: 10px; font-weight: 800; padding: 5px 0; border-radius: 8px; border: 2px solid #DFC9AD;
   background: #FFF; color: #5C4B3F; cursor: pointer; direction: ltr; }
 .ph-chip.is-lesson { border-color: #1F6F5C; background: #DCFCE7; color: #124B3E; animation: phPulse 1.4s ease-in-out infinite; }
-.ph-chip.no-audio { opacity: .5; }
+.ph-chip.no-audio { opacity: .38; border-style: dashed; border-color: #C9B79E; }
 @keyframes phPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 .lesson-count { text-align: center; font-size: 14px; font-weight: 800; color: #5C4B3F; }
 .nav-courses-hot { position: relative; }
