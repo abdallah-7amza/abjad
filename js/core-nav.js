@@ -56,7 +56,13 @@
       }
     } catch (_) {}
     /* كل الأرقام لاتينية: تحويل أي أرقام عربية-هندية جوه الشاشة اللي اتقفلت */
-    try { if (typeof latinizeNumbers === 'function') latinizeNumbers(document.getElementById('screen-' + name)); } catch (_) {}
+    try {
+      if (typeof latinizeNumbers === 'function') {
+        latinizeNumbers(document.body);
+        /* بعض الشاشات بتبني محتواها بعد الرسم — مسح تاني بعد لحظة */
+        setTimeout(() => { try { latinizeNumbers(document.body); } catch (_) {} }, 500);
+      }
+    } catch (_) {}
     window.scrollTo(0, 0);   // فوري: العنوان ميتقطعش تحت الشريط العلوي
   }
 
