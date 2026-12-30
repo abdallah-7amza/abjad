@@ -611,7 +611,62 @@ function pagesFromContent() {
   return true;
 }
 
-const BOOK_PAGE_BUILDERS = [pagesFromContent];
+
+/* ---------- صفحات كتاب الأرقام ---------- */
+function numExample(ex) {
+  const cell = bookEl('div', 'num-ex');
+  cell.appendChild(bookEl('span', 'num-ex-glyph', ex.g || ''));
+  cell.appendChild(bookEl('span', 'num-ex-word', ex.w || ''));
+  if (ex.em) cell.appendChild(bookEl('span', 'book-emoji', ex.em));
+  if (ex.say) bookMute(cell);
+  return cell;
+}
+function numExercise(it) {
+  const card = bookEl('div', 'num-item');
+  const head = bookEl('div', 'num-ask');
+  if (it.g) head.appendChild(bookEl('span', 'num-item-glyph', it.g));
+  head.appendChild(bookEl('span', 'num-ask-text', it.ask || ''));
+  card.appendChild(head);
+  if (it.o && it.o.length) {
+    const opts = bookEl('div', 'num-opts');
+    it.o.forEach(o => opts.appendChild(bookEl('span', 'num-opt', String(o))));
+    card.appendChild(opts);
+  }
+  return card;
+}
+function pagesNumbers() {
+  const C = (typeof NUMBERS_BOOK !== 'undefined' && NUMBERS_BOOK && NUMBERS_BOOK.topics) ? NUMBERS_BOOK.topics : null;
+  if (!C || !C.length) return false;
+  C.slice().sort((a, b2) => a.order - b2.order).forEach(t => {
+    const items = t.items || [];
+    const per = 12;
+    chunk(items, per).forEach((group, gi) => {
+      addPage('n' + t.id, 'الْأَرْقَام ' + bookNum(t.order) + ' — ' + t.title,
+        gi === 0 ? (t.goal || '') : t.title, body => {
+          if (gi === 0) {
+            if ((t.explain || []).length) {
+              const ex = bookEl('div', 'num-explain');
+              t.explain.forEach(line => ex.appendChild(bookEl('p', 'num-explain-line', line)));
+              body.appendChild(ex);
+            }
+            if ((t.examples || []).length) {
+              const row = bookEl('div', 'num-examples');
+              t.examples.forEach(e => row.appendChild(numExample(e)));
+              body.appendChild(row);
+            }
+          }
+          const wrap = bookEl('div', 'num-items');
+          group.forEach(it => wrap.appendChild(numExercise(it)));
+          body.appendChild(wrap);
+        });
+    });
+  });
+  return true;
+}
+
+let bookMode = 'letters';
+function bookBuilders() { return bookMode === 'numbers' ? [pagesNumbers] : [pagesFromContent]; }
+const BOOK_PAGE_BUILDERS = [];
 
 function bookPageShell(cls) {
   const page = bookEl('div', 'book-page' + (cls ? ' ' + cls : ''));
@@ -659,7 +714,8 @@ function renderBook() {
   if (!host) return;
   host.innerHTML = '';
   BOOK_PAGES.length = 0;
-  BOOK_PAGE_BUILDERS.forEach(fn => { try { fn(); } catch (err) { console.warn('book pages failed', fn.name, err); } });
+  const builders = bookBuilders();
+  builders.forEach(fn => { try { fn(); } catch (err) { console.warn('book pages failed', fn.name, err); } });
 
   /* الغلاف */
   const cover = bookPageShell('book-cover');
@@ -725,6 +781,16 @@ function renderBook() {
   if (zin) zin.addEventListener('click', () => bookSetUserZoom((window.__bookUserZoom || 1) + 0.5));
   if (zout) zout.addEventListener('click', () => bookSetUserZoom((window.__bookUserZoom || 1) - 0.5));
   window.addEventListener('resize', () => bookFitZoom());
+  const modes = document.getElementById('book-modes');
+  if (modes) {
+    modes.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mode]');
+      if (!btn) return;
+      bookMode = btn.dataset.mode === 'numbers' ? 'numbers' : 'letters';
+      modes.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('is-on', x === btn));
+      renderBook();
+    });
+  }
   const jump = document.getElementById('book-jump');
   if (jump) {
     jump.addEventListener('click', (e) => {
