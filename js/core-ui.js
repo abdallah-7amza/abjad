@@ -3,9 +3,24 @@
    الملف: js/core-ui.js
    ============================================================ */
 'use strict';
-  /* أرقام عربية-هندية لأي رقم بيظهر على الشاشة (نتايج، عدّادات، نقاط) */
-  function arNum(n) {
-    return String(n).split('').map(c => '٠١٢٣٤٥٦٧٨٩'[+c] ?? c).join('');
+  /* كل الأرقام في الواجهة لاتينية (0-9) — بناءً على طلب ولي الأمر */
+  function arNum(n) { return String(n); }
+  /* تحويل أي أرقام عربية-هندية جوه نص لعناصر البيانات لأرقام لاتينية */
+  function toLatinDigits(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0660-\u0669]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[\u06F0-\u06F9]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  }
+  /* مسح أي شاشة بعد رسمها وتحويل أرقامها للاتينية */
+  function latinizeNumbers(root) {
+    if (!root || !document.createTreeWalker) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let n = w.nextNode();
+    while (n) {
+      const t = n.nodeValue;
+      if (t && /[\u0660-\u0669\u06F0-\u06F9]/.test(t)) n.nodeValue = toLatinDigits(t);
+      n = w.nextNode();
+    }
   }
   // === 4. CONFETTI & UI HELPERS ===
   function announce(text) {
