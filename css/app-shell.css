@@ -802,6 +802,8 @@ body.mode-adult .tab-bar { background: rgba(244,241,234,.98); }
 .sayable:active { transform: scale(.96); }
 .sayable.is-saying { background: rgba(247,181,56,.45); transform: scale(1.04); }
 .no-audio { opacity: .82; }
+.lesson-btn.no-audio { opacity: .42; border-style: dashed; border-color: #B9A68E; box-shadow: none; }
+.lesson-btn.no-audio.is-play { background: #F1E7D6; }
 
 
 /* ---------- زر الطباعة + نسخة الورق ---------- */
