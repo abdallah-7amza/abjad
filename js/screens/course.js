@@ -18,6 +18,7 @@ const EN_PHONEMES = [
 
 const SVG_PLAY = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#2E221B" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const SVG_MIC = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M9 21h6"/></svg>';
+const SVG_REPEAT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2E221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 12a8.4 8.4 0 0 1 14.3-6"/><path d="M18.6 2.3v4.2h-4.2"/><path d="M20.4 12a8.4 8.4 0 0 1-14.3 6"/><path d="M5.4 21.7v-4.2h4.2"/></svg>';
 const SVG_NEXT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>';
 
 const PH_ALIAS = { j: 'dj', dh: 'th-dh' };
@@ -319,7 +320,7 @@ function renderLesson() {
     courseBump(l);
   });
   let natBtn = null;
-  const repBtn = mk(SVG_MIC, 'is-rep', 'كرر', () => { enPlay(audioPath, () => setTimeout(() => enPlay(audioPath), 2000)); });
+  const repBtn = mk(SVG_REPEAT, 'is-rep', 'كرر التسجيل', () => { enPlay(audioPath, () => setTimeout(() => enPlay(audioPath), 2000)); });
   const nextBtn = mk(SVG_NEXT, 'is-next', 'التالي', () => {
     courseState.step = Math.min(courseState.step + 1, steps.length - 1);
     try { AudioEngine.play('pop'); } catch (_) {}
@@ -383,14 +384,16 @@ function renderLesson() {
     return b;
   }));
   if ((l.situations || []).length) {
-    const sb = document.createElement('button');
-    sb.type = 'button'; sb.className = 'lesson-chip lesson-chip-sent';
-    sb.textContent = 'المواقف (' + arNum((l.situations || []).length) + ')';
-    sb.addEventListener('click', () => {
-      const idx = steps.findIndex(st => st.sit && st.sit === (l.situations || [])[0]);
-      if (idx >= 0) { courseState.step = idx; try { AudioEngine.play('pop'); } catch (_) {} renderLesson(); }
-    });
-    mkGroup('الْمَوَاقِف', [sb]);
+    mkGroup('الْمَوَاقِف', (l.situations || []).map(sit => {
+      const sb = document.createElement('button');
+      sb.type = 'button'; sb.className = 'lesson-chip lesson-chip-sent';
+      sb.textContent = sit.example_en || sit.word || '';
+      sb.addEventListener('click', () => {
+        const idx = steps.findIndex(st => st.sit === sit);
+        if (idx >= 0) { courseState.step = idx; try { AudioEngine.play('pop'); } catch (_) {} renderLesson(); }
+      });
+      return sb;
+    }));
   }
   const profChip = (l.sentences || []).filter(sn => sn.kind === 'profile');
   if (profChip.length) {
