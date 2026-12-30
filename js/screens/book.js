@@ -599,24 +599,10 @@ function pagesFromContent() {
           body.appendChild(list);
         }
         const headTitle = 'الْمَوْضُوعُ ' + bookNum(t.order) + ' — ' + t.title;
-        if (pi === pages.length - 1) {
-          body.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
-          const lines = bookEl('div', 'book-write-lines');
-          for (let li = 0; li < 4; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
-          body.appendChild(lines);
-          body.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
-        }
-        if (pi === pages.length - 1) {
-          body.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
-          const lines = bookEl('div', 'book-write-lines');
-          for (let li = 0; li < 4; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
-          body.appendChild(lines);
-          body.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
-        }
         let lastTitle = '';
         pg.blocks.forEach(bl => {
           const ttl = String(bl.sec.title || '');
-          if (ttl && ttl !== lastTitle && ttl !== headTitle) {
+          if (ttl && ttl !== lastTitle && ttl !== headTitle && ttl !== sub) {
             body.appendChild(bookEl('h4', 'book-page-sec-title', ttl));
             lastTitle = ttl;
           }
@@ -625,6 +611,14 @@ function pagesFromContent() {
           bl.items.forEach(it => wrap.appendChild(bookContentItem(it)));
           body.appendChild(wrap);
         });
+        /* بلوك ختامي في آخر صفحة من الموضوع: مساحة كتابة بدل البياض */
+        if (pi === pages.length - 1) {
+          body.appendChild(bookEl('div', 'book-end-title', 'تَمَّ الْمَوْضُوعُ ✓'));
+          body.appendChild(bookEl('div', 'book-end-note', 'اُكْتُبْ هُنَا مَا تَعَلَّمْتَهُ فِي هَذَا الْمَوْضُوعِ.'));
+          const lines = bookEl('div', 'book-write-lines');
+          for (let li = 0; li < 4; li++) lines.appendChild(bookEl('div', 'book-write-line', ''));
+          body.appendChild(lines);
+        }
       });
     });
   });
